@@ -39,9 +39,9 @@ sql-problems/            # SQL practice queries
 ## Beyond DSA
 
 - **[multithreading](src/main/java/multithreading/README.md)**: basics, primitives (locks, semaphores, latches, barriers), producer-consumer, ordering puzzles (FooBar, H2O, ZeroEvenOdd), classic problems (Dining Philosophers, Barber Shop), concurrent design (rate limiter, hit counter), and parallel algorithms.
-- **internals**: HashMap (incl. Java 8 treeification), ConcurrentHashMap, LinkedHashMap, SkipList, QuadTree, ThreadPool, BlockingQueue, Snowflake ID.
-- **distributedpatterns/wal**: a write-ahead log with segments, snapshots, and log cleaning behind a KV store.
-- **machinecoding**: Snakes & Ladders LLD.
+- **[internals](src/main/java/internals/README.md)**: JDK internals rebuilt with tests. `maps` (HashMap, Java 8 treeification, LinkedHashMap/LRU, lock-striped ConcurrentHashMap), `structures` (ArrayList, SkipList, QuadTree), `concurrent` (ArrayBlockingQueue, ThreadPool with graceful shutdown), `ids` (Snowflake).
+- **[distributedpatterns/wal](src/main/java/distributedpatterns/README.md)**: a crash-safe KV store built on a segmented write-ahead log, with CRC-checked records, torn-write recovery, snapshots and snapshot- or time-based log cleaning.
+- **[machinecoding](src/main/java/machinecoding/README.md)**: Snakes & Ladders LLD with an immutable board, injected dice, and configurable rules (extra turn on six, play until last).
 - **sql-problems**: joins, window functions, top-N per group, deduplication.
 
 ## Approach to a New Problem

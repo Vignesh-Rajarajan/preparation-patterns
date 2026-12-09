@@ -4,33 +4,28 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-public class Driver {
+/**
+ * Reads from stdin:
+ * <pre>
+ * S            number of snakes, then S lines "head tail"
+ * L            number of ladders, then L lines "bottom top"
+ * P            number of players, then P names
+ * </pre>
+ * and plays a classic game on a 100-cell board.
+ */
+public final class Driver {
+
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+        Scanner in = new Scanner(System.in);
+        List<Jump> jumps = new ArrayList<>();
+        for (int i = in.nextInt(); i > 0; i--) jumps.add(Jump.snake(in.nextInt(), in.nextInt()));
+        for (int i = in.nextInt(); i > 0; i--) jumps.add(Jump.ladder(in.nextInt(), in.nextInt()));
+        List<Player> players = new ArrayList<>();
+        for (int i = in.nextInt(); i > 0; i--) players.add(new Player(in.next()));
 
-        int noOfSnakes = scanner.nextInt();
-        List<Snake> snakes = new ArrayList<Snake>();
-        for (int i = 0; i < noOfSnakes; i++) {
-            snakes.add(new Snake(scanner.nextInt(), scanner.nextInt()));
-        }
-
-        int noOfLadders = scanner.nextInt();
-        List<Ladder> ladders = new ArrayList<Ladder>();
-        for (int i = 0; i < noOfLadders; i++) {
-            ladders.add(new Ladder(scanner.nextInt(), scanner.nextInt()));
-        }
-
-        int noOfPlayers = scanner.nextInt();
-        List<Player> players = new ArrayList<Player>();
-        for (int i = 0; i < noOfPlayers; i++) {
-            players.add(new Player(scanner.next()));
-        }
-
-        SnakeAndLadderService snakeAndLadderService = new SnakeAndLadderService();
-        snakeAndLadderService.setPlayers(players);
-        snakeAndLadderService.setSnakes(snakes);
-        snakeAndLadderService.setLadders(ladders);
-
-        snakeAndLadderService.startGame();
+        Game game = new Game(new Board(100, jumps), players, Dice.standard(1), Game.Rules.classic(),
+                m -> System.out.printf("%s rolled a %d and moved from %d to %d%n",
+                        m.player().name(), m.roll(), m.from(), m.to()));
+        System.out.println(game.play().getFirst().name() + " wins the game");
     }
 }

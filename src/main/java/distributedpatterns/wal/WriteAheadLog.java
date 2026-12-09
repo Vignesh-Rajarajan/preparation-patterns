@@ -1,141 +1,138 @@
 package distributedpatterns.wal;
 
-import java.io.File;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
+import java.util.function.LongSupplier;
+import java.util.function.Predicate;
+import java.util.stream.Stream;
 
-public class WriteAheadLog {
-    private final Config config;
-    private WALSegment openSegment;
-    final List<WALSegment> sortedSavedSegments = new ArrayList<>();
-    private long entryIndex = 0;
-    private final LogCleaner logCleaner;
+/**
+ * PATTERN   : Write-Ahead Log. Append every change to a durable, sequential log BEFORE applying
+ *             it to in-memory state. After a crash, replay the log to rebuild the state.
+ *             (Postgres WAL, MySQL redo log, Kafka, etcd/Raft, RocksDB.)
+ * WHY FAST  : appends are sequential I/O, and one fsync can cover many writes (group commit).
+ * STRUCTURE : SEGMENTED LOG. The log is a list of files, each named by its first index. Only the
+ *             last one is open. A full segment is rolled over and becomes immutable, so old data
+ *             can be dropped one file at a time (see LogCleaner).
+ * INDEX     : monotonically increasing, starting at 1. Indexes are never reused, even after old
+ *             segments are deleted, because the next index is recovered from the newest entry.
+ * RECOVERY  : list the segments in name order, scan each one, and check the CRC of every
+ *             record. A torn tail (crash in the middle of a write) is truncated.
+ * PITFALL   : the old version always reopened segment 0 and recovered nextIndex from file NAMES
+ *             rather than contents, so after a restart new entries reused old indexes.
+ */
+public final class WriteAheadLog implements AutoCloseable {
 
-    private WriteAheadLog(Config config) {
+    /** What a retention policy is allowed to see about a closed segment. */
+    public record SegmentInfo(long baseIndex, long lastIndex, long lastTimestamp) { }
+
+    private final WalConfig config;
+    private final LongSupplier clock;
+    private final List<WalSegment> closed = new ArrayList<>();
+    private WalSegment open;
+    private long nextIndex = 1;
+
+    private WriteAheadLog(WalConfig config, LongSupplier clock) {
         this.config = config;
-        this.logCleaner = createLogCleaner(config);
+        this.clock = clock;
     }
 
-    private LogCleaner createLogCleaner(Config config) {
-        if (config.getLogMaxDurationMs() > 0) {
-            return new TimeBasedLogCleaner(this, config);
-        }
-        return new SnapshotBasedLogCleaner(this, config);
+    public static WriteAheadLog open(WalConfig config) {
+        return open(config, System::currentTimeMillis);
     }
 
-    public static WriteAheadLog openWAL(Config config) {
-        WriteAheadLog wal = new WriteAheadLog(config);
-        wal.openSegment = WALSegment.open(0, config.getWalDir());
-        wal.recoverSegments();
-        wal.logCleaner.startup();
+    public static WriteAheadLog open(WalConfig config, LongSupplier clock) {
+        WriteAheadLog wal = new WriteAheadLog(config, clock);
+        wal.recover();
         return wal;
     }
 
-    private void recoverSegments() {
-        File dir = new File(config.getWalDir());
-        if (!dir.exists()) return;
-        File[] files = dir.listFiles((d, name) -> name.startsWith(WALSegment.logPrefix) && name.endsWith(WALSegment.logSuffix));
-        if (files == null) return;
-        List<WALSegment> segments = new ArrayList<>();
-        long maxBaseOffset = 0;
-        for (File file : files) {
-            Long baseOffset = WALSegment.getBaseOffsetFromFileName(file.getName());
-            if (baseOffset != null && baseOffset >= 0) {
-                WALSegment segment = WALSegment.open(baseOffset, config.getWalDir());
-                if (baseOffset > 0) {
-                    segments.add(segment);
-                }
-                maxBaseOffset = Math.max(maxBaseOffset, segment.getLastLogEntryIndex());
+    private void recover() {
+        try {
+            Files.createDirectories(config.dir());
+            List<Path> files;
+            try (Stream<Path> s = Files.list(config.dir())) {
+                files = s.filter(WalSegment::isSegmentFile).sorted().toList();
+            }
+            for (Path f : files) {
+                WalSegment seg = WalSegment.recover(f, new ArrayList<>());
+                closed.add(seg);
+                if (seg.lastIndex() >= seg.baseIndex()) nextIndex = seg.lastIndex() + 1;
+                else nextIndex = Math.max(nextIndex, seg.baseIndex());
+            }
+            // reopen the newest segment for appends, or start a fresh one
+            open = closed.isEmpty() ? WalSegment.create(config.dir(), nextIndex) : closed.removeLast();
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    /** Appends a record durably (subject to config.fsyncEveryWrite) and returns its index. */
+    public synchronized long append(byte[] payload) {
+        if (open.size() >= config.maxSegmentBytes()) roll();
+        long index = nextIndex++;
+        open.append(new WalEntry(index, clock.getAsLong(), payload), config.fsyncEveryWrite());
+        return index;
+    }
+
+    /** All entries with index >= fromIndex, in order. */
+    public synchronized List<WalEntry> readFrom(long fromIndex) {
+        List<WalEntry> out = new ArrayList<>();
+        for (WalSegment s : allSegments()) {
+            if (s.lastIndex() < fromIndex) continue; // skip whole segments: a cheap seek
+            for (WalEntry e : s.readAll()) if (e.index() >= fromIndex) out.add(e);
+        }
+        return out;
+    }
+
+    /** The index of the newest entry, or 0 if nothing was ever written. */
+    public synchronized long lastIndex() {
+        return nextIndex - 1;
+    }
+
+    /** Deletes CLOSED segments that match. The open segment is never deleted. Returns how many were removed. */
+    public synchronized int deleteSegmentsWhere(Predicate<SegmentInfo> shouldDelete) {
+        int removed = 0;
+        var it = closed.iterator();
+        while (it.hasNext()) {
+            WalSegment s = it.next();
+            if (shouldDelete.test(new SegmentInfo(s.baseIndex(), s.lastIndex(), s.lastTimestamp()))) {
+                s.delete();
+                it.remove();
+                removed++;
             }
         }
-        Collections.sort(segments, (a, b) -> Long.compare(a.getBaseOffset(), b.getBaseOffset()));
-        sortedSavedSegments.addAll(segments);
-        if (!segments.isEmpty()) {
-            entryIndex = maxBaseOffset + 1;
-            openSegment = WALSegment.open(entryIndex, config.getWalDir());
-        }
+        return removed;
     }
 
-    public Long writeEntry(WALEntry entry) {
-        maybeRoll();
-        long currentIndex = entryIndex++;
-        WALEntry indexedEntry = new WALEntry(currentIndex, entry.getData(), entry.getEntryType(), entry.getTimeStamp());
-        return openSegment.writeEntry(indexedEntry);
+    public synchronized int segmentCount() {
+        return closed.size() + 1;
     }
 
-    private void maybeRoll() {
-        if (openSegment.size() >= config.getMaxLogSize()) {
-            openSegment.flush();
-            sortedSavedSegments.add(openSegment);
-            long lastId = openSegment.getLastLogEntryIndex();
-            openSegment = WALSegment.open(lastId + 1, config.getWalDir());
-        }
+    public synchronized void flush() {
+        open.flush();
     }
 
-    public Long getLastLogIndex() {
-        if (openSegment != null) {
-            return openSegment.getLastLogEntryIndex();
-        }
-        if (!sortedSavedSegments.isEmpty()) {
-            return sortedSavedSegments.get(sortedSavedSegments.size() - 1).getLastLogEntryIndex();
-        }
-        return 0L;
+    private void roll() {
+        open.flush();
+        closed.add(open);
+        open = WalSegment.create(config.dir(), nextIndex);
     }
 
-    public void removeAndDeleteSegment(WALSegment segment) {
-        sortedSavedSegments.remove(segment);
-        segment.close();
-        segment.delete();
+    private List<WalSegment> allSegments() {
+        List<WalSegment> all = new ArrayList<>(closed);
+        all.add(open);
+        return all;
     }
 
-    public List<WALSegment> getSortedSavedSegments() {
-        return new ArrayList<>(sortedSavedSegments);
-    }
-
-    public List<WALEntry> readAll() {
-        List<WALEntry> allEntries = new ArrayList<>();
-        for (WALSegment segment : sortedSavedSegments) {
-            allEntries.addAll(segment.readAll());
-        }
-        allEntries.addAll(openSegment.readAll());
-        return allEntries;
-    }
-
-    public List<WALEntry> readFrom(Long startIndex) {
-        List<WALSegment> segments = getAllSegmentsContainingLogGreaterThan(startIndex);
-        return readWalEntriesFrom(startIndex, segments);
-    }
-
-    private List<WALSegment> getAllSegmentsContainingLogGreaterThan(Long startIndex) {
-        List<WALSegment> segments = new ArrayList<>();
-        for (int i = sortedSavedSegments.size() - 1; i >= 0; i--) {
-            WALSegment walSegment = sortedSavedSegments.get(i);
-            segments.add(walSegment);
-            if (walSegment.getBaseOffset() <= startIndex) {
-                break;
-            }
-        }
-        if (openSegment.getBaseOffset() <= startIndex) {
-            segments.add(openSegment);
-        }
-        Collections.sort(segments, (a, b) -> Long.compare(a.getBaseOffset(), b.getBaseOffset()));
-        return segments;
-    }
-
-    private List<WALEntry> readWalEntriesFrom(Long startIndex, List<WALSegment> segments) {
-        List<WALEntry> entries = new ArrayList<>();
-        for (WALSegment segment : segments) {
-            entries.addAll(segment.readFrom(startIndex));
-        }
-        return entries;
-    }
-
-    public void close() {
-        logCleaner.shutdown();
-        for (WALSegment segment : sortedSavedSegments) {
-            segment.close();
-        }
-        openSegment.close();
+    @Override
+    public synchronized void close() {
+        closed.forEach(WalSegment::close);
+        open.flush();
+        open.close();
     }
 }

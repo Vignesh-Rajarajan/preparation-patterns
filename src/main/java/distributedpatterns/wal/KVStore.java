@@ -1,110 +1,136 @@
 package distributedpatterns.wal;
 
-import java.io.*;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
-public class KVStore {
-    private Map<String, String> kv = new HashMap<>();
-    private WriteAheadLog wal;
-    private Config config;
+/**
+ * A durable key-value store built on the WAL. It ties the three patterns together:
+ *
+ *   write : 1. append the Command to the WAL   2. apply it to the in-memory map.
+ *           Doing it in that order means an acknowledged write is never lost.
+ *   read  : served from memory.
+ *   start : load the latest SNAPSHOT (state as of index S), then replay only the WAL entries
+ *           with index > S, in LOG ORDER. (The old version replayed every single-key set first
+ *           and every batch second, so a later set could be overwritten by an earlier batch.)
+ *   snapshot : write the map plus S to a temp file, then atomically rename it over the old
+ *           snapshot (a crash in the middle never leaves a half-written snapshot). Every segment
+ *           fully <= S can then be deleted (snapshot-based log cleaning).
+ */
+public final class KVStore implements AutoCloseable {
 
-    public KVStore(Config config) {
+    private static final String SNAPSHOT = "snapshot.bin";
+
+    private final WalConfig config;
+    private final WriteAheadLog wal;
+    private final Map<String, String> data = new HashMap<>();
+    private long appliedIndex;
+    private long snapshotIndex;
+
+    private KVStore(WalConfig config) {
         this.config = config;
-        this.wal = WriteAheadLog.openWAL(config);
-        this.applyLog();
+        this.wal = WriteAheadLog.open(config);
     }
 
-    public String get(String key) {
-        return kv.get(key);
-    }
-
-    public void put(String key, String value) {
-        appendLog(key, value);
-        kv.put(key, value);
-    }
-
-    public void put(WriteBatch batch) {
-        appendLog(batch);
-        kv.putAll(batch.getKv());
-    }
-
-    private Long appendLog(String key, String value) {
-        return wal.writeEntry(new WALEntry(null, new SetValueCommand(key, value).serialize(), EntryType.DATA, System.currentTimeMillis()));
-    }
-
-    private Long appendLog(WriteBatch batch) {
-        return wal.writeEntry(new WALEntry(null, new WriteBatchCommand(batch).serialize(), EntryType.DATA, System.currentTimeMillis()));
-    }
-
-    public void applyLog() {
-        List<WALEntry> walEntries = wal.readAll();
-        applyEntries(walEntries);
-        applyBatchLogEntries(walEntries);
-    }
-
-    private void applyEntries(List<WALEntry> walEntries) {
-        for (WALEntry walEntry : walEntries) {
-            Command command = deserialize(walEntry);
-            if (command instanceof SetValueCommand) {
-                SetValueCommand setValueCommand = (SetValueCommand) command;
-                kv.put(setValueCommand.getKey(), setValueCommand.getValue());
-            }
+    public static KVStore open(WalConfig config) {
+        KVStore store = new KVStore(config);
+        store.loadSnapshot();
+        for (WalEntry e : store.wal.readFrom(store.snapshotIndex + 1)) {
+            store.apply(Command.deserialize(e.payload()));
+            store.appliedIndex = e.index();
         }
+        return store;
     }
 
-    private void applyBatchLogEntries(List<WALEntry> walEntries) {
-        for (WALEntry walEntry : walEntries) {
-            Command command = deserialize(walEntry);
-            if (command instanceof WriteBatchCommand) {
-                WriteBatchCommand batchCommand = (WriteBatchCommand) command;
-                WriteBatch batch = batchCommand.getBatch();
-                kv.putAll(batch.getKv());
-            }
-        }
+    public synchronized String get(String key) {
+        return data.get(key);
     }
 
-    public SnapShot takeSnapshot() {
-        Long snapShotTakenAtLogIndex = wal.getLastLogIndex();
-        return new SnapShot(serializeState(kv), snapShotTakenAtLogIndex);
+    public synchronized void put(String key, String value) {
+        execute(new Command.Set(key, value));
     }
 
-    private byte[] serializeState(Map<String, String> kv) {
+    public synchronized void delete(String key) {
+        execute(new Command.Delete(key));
+    }
+
+    /** Atomic multi-key write: one log record. */
+    public synchronized void putAll(Map<String, String> batch) {
+        execute(new Command.Batch(batch));
+    }
+
+    public synchronized int size() {
+        return data.size();
+    }
+
+    /** Persists the current state and drops the log segments it covers. Returns the snapshot index. */
+    public synchronized long takeSnapshot() {
+        wal.flush();
+        Path tmp = config.dir().resolve(SNAPSHOT + ".tmp");
         try {
-            ByteArrayOutputStream baos = new ByteArrayOutputStream();
-            DataOutputStream dos = new DataOutputStream(baos);
-            dos.writeInt(kv.size());
-            for (Map.Entry<String, String> entry : kv.entrySet()) {
-                dos.writeUTF(entry.getKey());
-                dos.writeUTF(entry.getValue());
-            }
-            dos.flush();
-            return baos.toByteArray();
+            Files.write(tmp, encode(appliedIndex, data));
+            Files.move(tmp, config.dir().resolve(SNAPSHOT), StandardCopyOption.ATOMIC_MOVE,
+                    StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new UncheckedIOException(e);
+        }
+        snapshotIndex = appliedIndex;
+        wal.deleteSegmentsWhere(LogCleaner.snapshotBased(() -> snapshotIndex));
+        return snapshotIndex;
+    }
+
+    WriteAheadLog wal() {
+        return wal;
+    }
+
+    private void execute(Command c) {
+        appliedIndex = wal.append(c.serialize()); // 1. log first
+        apply(c);                                 // 2. then apply
+    }
+
+    private void apply(Command c) {
+        switch (c) {
+            case Command.Set s -> data.put(s.key(), s.value());
+            case Command.Delete d -> data.remove(d.key());
+            case Command.Batch b -> data.putAll(b.puts());
         }
     }
 
-    private Command deserialize(WALEntry walEntry) {
-        ByteArrayInputStream bais = new ByteArrayInputStream(walEntry.getData());
-        DataInputStream dis = new DataInputStream(bais);
-        try {
-            int commandType = dis.readInt();
-            switch (commandType) {
-                case Command.SetValueType:
-                    return SetValueCommand.deserialize(dis);
-                case Command.WriteBatchType:
-                    return WriteBatchCommand.deserialize(dis);
-                default:
-                    throw new IllegalArgumentException("Unknown command type: " + commandType);
-            }
+    private void loadSnapshot() {
+        Path f = config.dir().resolve(SNAPSHOT);
+        if (!Files.exists(f)) return;
+        try (var in = new DataInputStream(new ByteArrayInputStream(Files.readAllBytes(f)))) {
+            snapshotIndex = appliedIndex = in.readLong();
+            int n = in.readInt();
+            for (int i = 0; i < n; i++) data.put(in.readUTF(), in.readUTF());
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new UncheckedIOException(e);
         }
     }
 
-    public void close() {
+    private static byte[] encode(long index, Map<String, String> state) throws IOException {
+        var bytes = new ByteArrayOutputStream();
+        try (var out = new DataOutputStream(bytes)) {
+            out.writeLong(index);
+            out.writeInt(state.size());
+            for (var e : state.entrySet()) {
+                out.writeUTF(e.getKey());
+                out.writeUTF(e.getValue());
+            }
+        }
+        return bytes.toByteArray();
+    }
+
+    @Override
+    public synchronized void close() {
         wal.close();
     }
 }

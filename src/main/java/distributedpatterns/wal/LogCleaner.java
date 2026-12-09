@@ -1,43 +1,60 @@
 package distributedpatterns.wal;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.time.Duration;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.util.function.LongSupplier;
+import java.util.function.Predicate;
 
-public abstract class LogCleaner {
-    protected final WriteAheadLog wal;
-    protected final Config config;
-    private final ScheduledExecutorService singleThreadedExecutor;
+/**
+ * PATTERN   : Low-Water Mark / log retention. A log cannot grow forever, so a background task
+ *             deletes whole closed segments that are no longer needed.
+ * POLICIES  : - snapshotBased: a segment is safe to delete once EVERY entry in it is covered by a
+ *               durable snapshot (lastIndex <= snapshotIndex). Used by Raft/etcd, ZooKeeper.
+ *             - timeBased: delete a segment whose newest entry is older than the retention
+ *               period, whether or not anyone has consumed it (Kafka's retention.ms).
+ * WHY WHOLE SEGMENTS : deleting a file is O(1) and needs no rewriting. Trimming inside a file
+ *             would mean copying it.
+ * FOLLOW-UP : Kafka's log COMPACTION keeps the latest value per key instead of deleting by age.
+ */
+public final class LogCleaner implements AutoCloseable {
 
-    public LogCleaner(WriteAheadLog wal, Config config) {
+    private final WriteAheadLog wal;
+    private final Predicate<WriteAheadLog.SegmentInfo> policy;
+    private ScheduledExecutorService scheduler;
+
+    public LogCleaner(WriteAheadLog wal, Predicate<WriteAheadLog.SegmentInfo> policy) {
         this.wal = wal;
-        this.config = config;
-        this.singleThreadedExecutor = Executors.newSingleThreadScheduledExecutor();
+        this.policy = policy;
     }
 
-    public void startup() {
-        scheduleLogCleaning();
+    public static Predicate<WriteAheadLog.SegmentInfo> snapshotBased(LongSupplier snapshotIndex) {
+        return seg -> seg.lastIndex() <= snapshotIndex.getAsLong();
     }
 
-    public void shutdown() {
-        singleThreadedExecutor.shutdown();
+    public static Predicate<WriteAheadLog.SegmentInfo> timeBased(Duration retention, LongSupplier clock) {
+        return seg -> clock.getAsLong() - seg.lastTimestamp() > retention.toMillis();
     }
 
-    private void scheduleLogCleaning() {
-        singleThreadedExecutor.schedule(() -> {
-            cleanLogs();
-            scheduleLogCleaning();
-        }, config.getCleanTaskIntervalMs(), TimeUnit.MILLISECONDS);
+    /** One cleaning pass. Returns the number of segments deleted. */
+    public int runOnce() {
+        return wal.deleteSegmentsWhere(policy);
     }
 
-    public void cleanLogs() {
-        List<WALSegment> segmentsTobeDeleted = getSegmentsToBeDeleted();
-        for (WALSegment walSegment : segmentsTobeDeleted) {
-            wal.removeAndDeleteSegment(walSegment);
-        }
+    public synchronized void start(Duration interval) {
+        if (scheduler != null) return;
+        scheduler = Executors.newSingleThreadScheduledExecutor(r -> {
+            Thread t = new Thread(r, "wal-log-cleaner");
+            t.setDaemon(true);
+            return t;
+        });
+        scheduler.scheduleWithFixedDelay(this::runOnce, interval.toMillis(), interval.toMillis(),
+                TimeUnit.MILLISECONDS);
     }
 
-    protected abstract List<WALSegment> getSegmentsToBeDeleted();
+    @Override
+    public synchronized void close() {
+        if (scheduler != null) scheduler.shutdownNow();
+    }
 }
