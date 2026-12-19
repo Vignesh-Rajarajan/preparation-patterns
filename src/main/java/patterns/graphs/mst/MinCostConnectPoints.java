@@ -9,6 +9,32 @@ import java.util.List;
 /**
  * https://leetcode.com/problems/min-cost-to-connect-all-points
  */
+/**
+ * https://leetcode.com/problems/min-cost-to-connect-all-points
+ * Problem: Connect all points with minimum total Manhattan distance.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Enumerate all spanning trees over the points.
+ *  - Sum Manhattan distances for each.
+ *  - Return the minimum.
+ * Time: O(n^(n-2) * n), Space: O(n)
+ * Why not enough: astronomical count; Kruskal's/Prim's give the MST directly.
+ *
+ * Approach 2: Kruskal's MST with DSU
+ * Algorithm:
+ *  - Build an Edge for every pair (i, j) using Manhattan distance and add it to edges.
+ *  - Sort edges by dist.
+ *  - For each edge call dsu.union(edge.p1, edge.p2) and add edge.dist to minCost on success.
+ *  - Stop early when dsu.componentSize(edge.p1) == points.length; return minCost.
+ * Time: O(n^2 log n), Space: O(n^2)
+ *
+ * Follow-ups / Watch out:
+ *  - The graph is complete: n^2 edges, so Kruskal's needs O(n^2) memory - Prim's O(n^2) without a heap uses O(n) memory.
+ *  - Duplicate points cost 0 to connect.
+ *  - One point costs 0.
+ *  - Early stop when n - 1 edges are used saves time.
+ */
 public class MinCostConnectPoints {
 
     public int minCostConnectPoints(int[][] points) {

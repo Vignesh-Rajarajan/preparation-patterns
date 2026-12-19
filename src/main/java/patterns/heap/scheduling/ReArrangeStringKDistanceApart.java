@@ -7,6 +7,33 @@ import java.util.PriorityQueue;
 /**
  * https://leetcode.com/problems/rearrange-string-k-distance-apart/
  */
+/**
+ * https://leetcode.com/problems/rearrange-string-k-distance-apart/
+ * Problem: Rearrange s so that equal characters are at least k apart, or return "".
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Build the answer position by position with backtracking.
+ *  - At each position try every letter that still has a count and was not used in the last k - 1 positions.
+ *  - Backtrack on dead ends and succeed when all letters are placed (otherwise return "").
+ * Time: O(n!) worst case (about 26^n), Space: O(n)
+ * Why not enough: explodes for long strings; the greedy heap + wait queue is O(n log 26).
+ *
+ * Approach 2: Max-Heap + Wait Queue (Greedy)
+ * Algorithm:
+ *  - Count letters in freq[] and push {letter, count} into pq (max-heap by count).
+ *  - Poll the top current, append its letter to ans, decrement current[1].
+ *  - Offer current to the wait queue q; once q.size() == k, poll front and push it back into pq if front[1] > 0.
+ *  - Repeat until pq is empty.
+ *  - Return ans if ans.length() == s.length(), else "".
+ * Time: O(n log 26), Space: O(26 + k)
+ *
+ * Follow-ups / Watch out:
+ *  - k == 0 (and k == 1) means no restriction, so the string is returned as is.
+ *  - Impossible case: the heap becomes empty while the wait queue still holds letters, so the result is shorter than s and "" is returned.
+ *  - Input is assumed lowercase a-z (int[26]); widen the count array for other alphabets.
+ *  - Any valid arrangement is accepted; ties in count are broken arbitrarily by the heap.
+ */
 public class ReArrangeStringKDistanceApart {
 
     /**

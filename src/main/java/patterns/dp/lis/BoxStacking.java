@@ -19,6 +19,50 @@ import java.util.Arrays;
  *         http://www.geeksforgeeks.org/dynamic-programming-set-21-box-stacking-problem/
  *         http://people.cs.clemson.edu/~bcdean/dp_practice/
  */
+/**
+ * Problem: Stack boxes (rotations allowed, each strictly/non-strictly smaller base on top) to reach the maximum total height.
+ *
+ * Method: maxHeight(int[][] cuboids)
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Try every box as the bottom of the stack.
+ *  - Recursively try every other box that can legally sit on top of the current one (all dimensions fit).
+ *  - Add the height of the chosen box to the best stack above it.
+ *  - Return the best total height.
+ * Time: O(n!) worst case without memo, Space: O(n)
+ * Why not enough: the same 'top box' states repeat; sorting plus LIS DP gives O(n^2).
+ *
+ * Approach 2: LIS-style DP on sorted cuboids
+ * Algorithm:
+ *  - Sort each cuboid's dimensions, then sort cuboids by sum of dimensions.
+ *  - State: dp[i] = max stack height with cuboids[i] at the top; base case dp[i] = cuboids[i][2].
+ *  - Transition: if cuboids[j][0..2] <= cuboids[i][0..2] for j < i, dp[i] = max(dp[i], dp[j] + cuboids[i][2]).
+ *  - Answer = res = max over dp[i].
+ * Time: O(n^2), Space: O(n)
+ *
+ * Method: maxHeight(Dimension[] input)
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Generate all 3 rotations of every box.
+ *  - Recurse: choose a box as the top, then any rotation whose length and width are both smaller to go beneath/above.
+ *  - Sum heights and keep the best stack.
+ * Time: Exponential, Space: O(n)
+ * Why not enough: overlapping choices; the sorted T[] table avoids recomputation.
+ *
+ * Approach 2: LIS-style DP on all rotations
+ * Algorithm:
+ *  - createAllRotation builds 3 rotations per box (length >= width); sort by base area.
+ *  - State: T[i] = max height of a stack ending with allRotationInput[i] on top; base case T[i] = its height; result[i] tracks the predecessor.
+ *  - Transition: if box i's length and width are both smaller than box j's, T[i] = max(T[i], T[j] + height_i).
+ *  - Answer = max value in T.
+ * Time: O(n^2), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Sorting dimensions then boxes (by sum or base area) turns it into a longest-weighted-increasing-subsequence problem.
+ *  - Strict vs non-strict fits change the comparison (<= vs <).
+ *  - Print the stack by following the result[] predecessor indices (done in the Dimension version).
+ *  - Rotations multiply the input size by 3, so the O(n^2) cost grows accordingly.
+ */
 public class BoxStacking {
 	//We can use multiple instances of boxes. What it means is, we can have two different rotations of a box as part of our maximum height stack.
 

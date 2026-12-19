@@ -8,6 +8,33 @@ import java.util.Queue;
  *
  * You can save memory by changing the grid - when visiting a point, set it to X, so that "being an obstacle" it will not be visited again.
  */
+/**
+ * https://leetcode.com/problems/shortest-path-to-get-food/
+ * Problem: Shortest number of steps from the start '*' to any food cell '#' in a grid with obstacles 'X', or -1.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Find the start '*' and run DFS/backtracking over non-'X' cells in 4 directions.
+ *  - Track the number of steps on the current path with a path-visited set.
+ *  - Record the minimum steps whenever a '#' is reached; -1 if never.
+ * Time: O(4^(m * n)), Space: O(m * n)
+ * Why not enough: exponential; BFS reaches the nearest food first
+ *
+ * Approach 2: BFS
+ * Algorithm:
+ *  - Use findStart() to locate '*' and offer it into q; keep visited[][] and step = 0.
+ *  - For each level, poll pos; if grid[x][y] == '#', return step.
+ *  - For each dir in dirs, compute newX, newY.
+ *  - If isValid() (in bounds, not 'X') and not visited, mark visited and offer it.
+ *  - Increment step after each level; return -1 if food is unreachable.
+ * Time: O(m * n), Space: O(m * n)
+ *
+ * Follow-ups / Watch out:
+ *  - Multiple food cells: BFS stops at the first, which is the nearest.
+ *  - Food is unreachable behind walls: return -1.
+ *  - Mutating the grid saves memory but ask before changing input.
+ *  - Weighted cells would require Dijkstra.
+ */
 public class ShortestPathToGetFood {
 
     int[][] dirs = new int[][]{{1, 0}, {0, 1}, {-1, 0}, {0, -1}};

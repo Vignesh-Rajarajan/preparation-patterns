@@ -4,6 +4,56 @@ package patterns.dp.fibonacci;
  * https://leetcode.com/problems/house-robber/
  * https://leetcode.com/problems/house-robber-ii/
  */
+/**
+ * Problem: Maximum money robbed from houses without robbing two adjacent ones (also circular variant).
+ * https://leetcode.com/problems/house-robber/
+ * https://leetcode.com/problems/house-robber-ii/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - At house i recursively choose to rob it (then move to i+2) or skip it (move to i+1).
+ *  - Add nums[i] when robbing.
+ *  - Return the maximum of the two choices; base is index past the end returns 0.
+ * Time: O(2^n), Space: O(n)
+ * Why not enough: the best loot from each suffix is recomputed along many paths.
+ *
+ * Method: rob()   (Space-Optimised DP)
+ * Algorithm:
+ *  - State: incl = best money if current house is robbed; excl = best if it is not.
+ *  - Base: incl = nums[0], excl = 0.
+ *  - Transition: temp = max(incl, excl + nums[i]); excl = incl; incl = temp.
+ *  - Answer: incl.
+ * Time: O(n), Space: O(1)
+ *
+ * Method: robCircular()
+ * Algorithm:
+ *  - Houses 0 and n-1 are adjacent, so they cannot both be robbed.
+ *  - Run helperFn() (same incl/excl rolling DP) on range [0, n-2] and on [1, n-1].
+ *  - Answer: max of the two results (n == 1 returns nums[0]).
+ * Time: O(n), Space: O(1)
+ *
+ * Method: robBottomUp()   (Memoization)
+ * Algorithm:
+ *  - State: cache[index] = max money from index onward.
+ *  - Base: index >= nums.length returns 0.
+ *  - Transition: max(nums[index] + rec(index+2), rec(index+1)).
+ *  - Answer: recursionHelper(nums, 0).
+ * Time: O(n), Space: O(n)
+ *
+ * Method: robExtraSpace()   (Tabulation)
+ * Algorithm:
+ *  - State: dp[i] = max money from houses 0..i.
+ *  - Base: dp[0] = nums[0], dp[1] = max(nums[0], nums[1]).
+ *  - Transition: dp[i] = max(dp[i-2] + nums[i], dp[i-1]).
+ *  - Answer: dp[n-1].
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Circular variant: run the DP twice, once excluding the first house and once excluding the last (robCircular).
+ *  - Follow-up: return which houses were robbed by backtracking through dp.
+ *  - Pitfall: n == 1 must be special-cased in the circular version, otherwise both ranges are empty.
+ *  - Variation: House Robber III on a binary tree, or with a cooldown of k houses.
+ */
 public class HouseRobber {
 
     Integer[] cache;

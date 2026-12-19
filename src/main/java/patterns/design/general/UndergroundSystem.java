@@ -8,6 +8,33 @@ import java.util.Map;
  *
  * tricky
  */
+/**
+ * https://leetcode.com/problems/design-underground-system/
+ * Problem: Design an underground system tracking check-ins/check-outs and average travel times between stations.
+ *
+ * Approach 1: Brute Force - List of Completed Trips (not implemented here)
+ * Algorithm:
+ *  - Keep a HashMap id -> (station, time) for passengers currently in the system.
+ *  - checkIn: store the entry.
+ *  - checkOut: remove the entry and append a trip record (start, end, duration) to a list.
+ *  - getAverageTime: scan all trips, sum the durations that match start and end, and divide by the count.
+ * Time: checkIn/out O(1), average O(trips), Space: O(trips)
+ * Why not enough: each average query scans the full trip history.
+ *
+ * Approach 2: Two HashMaps (Passengers and Routes)
+ * Algorithm:
+ *  - passengerDetails maps id -> Passenger (start station/time); routeDetails maps "start , end" -> Route (total time, trips).
+ *  - checkIn(id, stationName, t): create/get the Passenger and record the start station and time.
+ *  - checkOut(id, stationName, t): record the end, build routeKey, and call Route.addTotalTiming(startTime, endTime); then remove the passenger.
+ *  - getAverageTime(start, end): return totalTravelTime / numberOfTravels of that Route.
+ * Time: O(1) per operation, Space: O(passengers + routes)
+ *
+ * Follow-ups / Watch out:
+ *  - Keep running total and count per route instead of all trips.
+ *  - Use double division for the average; a passenger checks in only once before checking out.
+ *  - Route key like "A,B" can collide if names contain the separator - use a pair key.
+ *  - Duplicate check-in without check-out, and concurrency on shared route totals.
+ */
 public class UndergroundSystem {
 
     Map<Integer, Passenger> passengerDetails;

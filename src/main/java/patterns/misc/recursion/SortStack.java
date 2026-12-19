@@ -2,6 +2,41 @@ package patterns.misc.recursion;
 
 import java.util.Stack;
 
+/**
+ * Problem: Sort a stack of integers using only stack operations (and recursion or one extra stack).
+ *
+ * Method: sort()
+ * Brute Force (not implemented here):
+ *  - Pop all elements into an array or list.
+ *  - Sort the list with a standard sort.
+ *  - Push the elements back in sorted order.
+ * Time: O(n log n), Space: O(n)  (not allowed when only stack operations are permitted)
+ * Approach 1: Auxiliary Stack
+ * Algorithm:
+ *  - While s is not empty, pop currentElem.
+ *  - While tempStack.peek() > currentElem, pop from tempStack and push back onto s.
+ *  - Push currentElem onto tempStack.
+ *  - Return tempStack (sorted, largest on top).
+ * Time: O(n^2), Space: O(n)
+ *
+ * Method: sortRecursion()
+ * Brute Force (not implemented here):
+ *  - Same: dump to a list, sort, and push back; recursion avoids the extra container.
+ * Time: O(n log n), Space: O(n)
+ * Approach 2: Recursion
+ * Algorithm:
+ *  - If s is not empty, pop temp and recursively sort the remaining stack.
+ *  - Call rec(s, temp) to insert temp in sorted position.
+ *  - rec(): if stack is empty or stack.peek() <= n, push n.
+ *  - Otherwise pop top, recurse rec(stack, n), then push the popped top back.
+ * Time: O(n^2), Space: O(n) recursion
+ *
+ * Follow-ups / Watch out:
+ *  - Follow-up: no explicit extra stack and no loops - the recursion (insert in sorted position) uses call stack space O(n).
+ *  - Edge: empty stack, single element, duplicates (peek <= n keeps it stable-ish).
+ *  - Pitfall: the sort-to-auxiliary-stack version leaves the biggest element on top; mind the required order.
+ *  - Pitfall: deep recursion can cause StackOverflowError for very large stacks.
+ */
 public class SortStack {
     public Stack<Integer> sort(Stack<Integer> s) {
         Stack<Integer> tempStack = new Stack<>();

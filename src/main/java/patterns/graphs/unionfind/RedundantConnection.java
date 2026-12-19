@@ -19,6 +19,33 @@ import java.util.List;
  * |   |
  * 4 - 3
  */
+/**
+ * https://leetcode.com/problems/redundant-connection/
+ * Problem: Find the edge that can be removed so the undirected graph becomes a tree.
+ *
+ * Method: findRedundantConnection()
+ * Approach 1: Union Find
+ * Algorithm:
+ *  - Create UnionFind(edges.length + 1).
+ *  - For each edge call uf.union(edge[0], edge[1]).
+ *  - The first union that returns false joins nodes already connected, so it forms a cycle.
+ *  - Return that edge.
+ * Time: O(n * alpha(n)), Space: O(n)
+ *
+ * Method: findRedundantConnectionDFS()
+ * Approach 2: Brute Force - DFS per edge (rebuild connectivity check for every new edge)
+ * Algorithm:
+ *  - For each edge create a fresh visited array and run isConnected(edge[0] - 1, edge[1] - 1, ...) on the graph built so far.
+ *  - If a path already exists, this edge is redundant and is returned.
+ *  - Otherwise add the edge to adjList in both directions.
+ * Time: O(n^2), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Graph is undirected and has exactly one extra edge; if multiple answers exist return the last one in the input.
+ *  - The first failing union is the answer because edges are processed in input order.
+ *  - Nodes are 1-indexed (hence edges.length + 1).
+ *  - Redundant Connection II (directed) is harder: you must handle nodes with two parents and cycles together.
+ */
 public class RedundantConnection {
     public int[] findRedundantConnection(int[][] edges) {
 

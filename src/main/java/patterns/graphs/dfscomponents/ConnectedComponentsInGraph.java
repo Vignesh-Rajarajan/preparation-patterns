@@ -24,6 +24,39 @@ import java.util.List;
 //     1 --- 2 --- 3
 //
 //Output:  1
+/**
+ * Problem: Count the number of connected components in an undirected graph of n nodes.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Keep a label[] array where label[i] = i initially.
+ *  - For every edge (u, v), relabel every node having label[u] to label[v] by scanning all n nodes.
+ *  - After all edges, count the distinct labels.
+ * Time: O(e * n), Space: O(n)
+ * Why not enough: each edge triggers an O(n) relabel scan; DFS or Union Find handles it in near linear time.
+ *
+ * Approach 2: DFS (countComponentsDFS)
+ * Algorithm:
+ *  - Build adjList with both directions for every edge.
+ *  - Loop i from 0 to n-1; if visited[i] is false, increment count.
+ *  - Call dfs(i, adjList, visited) to mark every node reachable from i.
+ *  - Return count.
+ * Time: O(n + e), Space: O(n + e)
+ *
+ * Approach 3: Union Find (countComponents)
+ * Algorithm:
+ *  - Initialise roots[i] = i for every node.
+ *  - For each edge find the roots r1 and r2 of both endpoints.
+ *  - If r1 != r2, set roots[r1] = r2 and decrement n (one fewer component).
+ *  - Return n.
+ * Time: O(e * n) worst case (no path compression), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Graph is undirected: add both directions when building the adjacency list.
+ *  - Isolated nodes (no edges) are components of their own.
+ *  - Duplicate edges and self-loops must not change the answer.
+ *  - If edges arrive as a stream, Union Find is the right choice; DFS needs the full graph.
+ */
 public class ConnectedComponentsInGraph {
 
     public int countComponentsDFS(int n, int[][] edges) {

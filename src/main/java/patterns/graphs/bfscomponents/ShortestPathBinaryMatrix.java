@@ -6,6 +6,33 @@ import java.util.Deque;
 /**
  * https://leetcode.com/problems/shortest-path-in-binary-matrix/
  */
+/**
+ * https://leetcode.com/problems/shortest-path-in-binary-matrix/
+ * Problem: Length of the shortest 8-directional clear path from top-left to bottom-right of a binary grid, or -1.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Run DFS/backtracking from (0, 0) in all 8 directions over cells equal to 0.
+ *  - Track the path length and keep a visited set for the current path.
+ *  - Record the minimum length whenever (m - 1, n - 1) is reached.
+ * Time: O(8^(m * n)), Space: O(m * n)
+ * Why not enough: exponential; BFS finds the shortest path the first time the target is reached
+ *
+ * Approach 2: Level-order BFS
+ * Algorithm:
+ *  - Return -1 if grid[0][0] or grid[m - 1][n - 1] is 1.
+ *  - Offer {0, 0} into queue and mark visited[0][0]; steps = 0.
+ *  - Poll temp per level; if it is the bottom-right cell, return steps + 1.
+ *  - For each of the 8 dirs, skip out-of-bounds, visited or blocked cells; else mark visited and offer.
+ *  - Increment steps after each level; return -1 if the queue empties.
+ * Time: O(m * n), Space: O(m * n)
+ *
+ * Follow-ups / Watch out:
+ *  - Length counts cells, not edges (hence steps + 1).
+ *  - Blocked start or end returns -1 immediately.
+ *  - A* with a Chebyshev heuristic helps on very large grids.
+ *  - Return the path itself? Store a parent per cell.
+ */
 public class ShortestPathBinaryMatrix {
     public int shortestPathBinaryMatrix(int[][] grid) {
 

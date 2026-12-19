@@ -5,6 +5,33 @@ import java.util.LinkedList;
 /**
  * tricky Linkedlist
  */
+/**
+ * Problem: Design the Snake game on a grid: move(direction) returns the score or -1 on game over.
+ *
+ * Approach 1: Brute Force - Grid Board Simulation (not implemented here)
+ * Algorithm:
+ *  - Keep an n x m boolean grid marking snake cells and a queue of the body.
+ *  - move: compute the next head cell and check bounds.
+ *  - Scan the body list/grid for a collision with the new head (excluding the tail that will move).
+ *  - Update the body and the grid, grow when eating food.
+ * Time: O(snake length) per move for the collision scan, Space: O(n * m)
+ * Why not enough: scanning the body each move is O(length); a HashSet of body cells makes the check O(1).
+ *
+ * Approach 2: LinkedList Body Simulation
+ * Algorithm:
+ *  - snake is a LinkedList of Node(x, y) with the head at the front, starting at (0, 0).
+ *  - move(direction): copy the head into nxt and adjust x/y for U, D, L, R.
+ *  - Return -1 if nxt is outside the grid, or equals any body node except the tail (the tail will move away).
+ *  - If nxt is the current food food[score], score++ and addFirst(nxt) (snake grows).
+ *  - Otherwise addFirst(nxt) and removeLast(); return score.
+ * Time: O(snake length) per move, Space: O(snake length)
+ *
+ * Follow-ups / Watch out:
+ *  - The tail cell is vacated when the snake moves without eating, so moving into the tail cell is legal - remove the tail before the collision test.
+ *  - Food eaten means no tail removal; food appears in order from the given list.
+ *  - Use a HashSet/grid for O(1) body lookups with a deque for ordering.
+ *  - Game-over state must persist; further moves keep returning -1.
+ */
 public class SnakeGame {
 
     // used to verify boundary conditions

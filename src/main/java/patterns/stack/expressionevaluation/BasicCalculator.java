@@ -5,6 +5,34 @@ import java.util.Deque;
 
 // Input: "(1+(4+5+2)-3)+(6+8)"
 // Output: 23
+/**
+ * Problem: Evaluate an expression with +, - and brackets; also reverse substrings inside parentheses.
+ *
+ * Method: calculate()
+ * Approach 1: Stack (save result and sign)
+ * Algorithm:
+ *  - Build number from digits; on + or - add sign * number to result and set the new sign.
+ *  - On "(", push result and sign to the deque, then reset result = 0, sign = 1.
+ *  - On ")", add the pending number, multiply result by the popped sign and add the popped result.
+ *  - Add any leftover number and return result.
+ * Time: O(n), Space: O(n)
+ *  - Brute force (not implemented here): repeatedly find the innermost "(...)" with no brackets inside, evaluate it left to right, replace it with the number and repeat. Time: O(n^2), Space: O(n).
+ *
+ * Method: reverseParentheses()
+ * Approach 2: Stack of start indices
+ * Algorithm:
+ *  - Append normal chars to sb; on "(" push sb.length() on the stack.
+ *  - On ")", pop the start index and reverse the tail of sb from that index.
+ *  - Return sb.toString().
+ * Time: O(n^2), Space: O(n)
+ *  - Brute force (not implemented here): repeatedly find the innermost pair, reverse its content, remove the brackets and rescan. Time: O(n^2), Space: O(n).
+ *
+ * Follow-ups / Watch out:
+ *  - Unary minus such as "-(2+3)" or "(-2)": the sign handling must treat a leading minus as sign * number.
+ *  - Spaces must be skipped and multi-digit numbers built from digits.
+ *  - Nested brackets multiply signs: pop the outer sign when closing.
+ *  - Overflow: use long if intermediate sums can exceed int.
+ */
 public class BasicCalculator {
 
     public static void main(String[] args) {

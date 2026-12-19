@@ -1,6 +1,32 @@
 package patterns.graphs.dfscomponents;
 
 //https://leetcode.com/problems/count-the-number-of-complete-components/
+/**
+ * https://leetcode.com/problems/count-the-number-of-complete-components/
+ * Problem: Count connected components in which every pair of vertices is directly connected.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Find every connected component with a DFS/BFS over an adjacency list.
+ *  - For each component collect its vertex count v and sum the degrees of its vertices.
+ *  - The component is complete if degreeSum / 2 == v * (v - 1) / 2 (or every vertex has degree v - 1).
+ * Time: O(n + e), Space: O(n + e)
+ * Why not enough: not worse in complexity, but needs an adjacency list and per-component bookkeeping; this file shows the Union Find alternative.
+ *
+ * Approach 2: Union Find with node/edge counts
+ * Algorithm:
+ *  - Create UnionFind(n) tracking nodeCount[] and edgeCount[] per root.
+ *  - For each edge, union(edge[0], edge[1]); a merge sums counts and adds 1 edge, an edge inside a component only increments edgeCount[root].
+ *  - Loop over all i; for roots (parent[i] == i) read v = nodeCount[i] and e = edgeCount[i].
+ *  - If e == v * (v - 1) / 2 the component is complete, so increment count.
+ * Time: O(n + e * alpha(n)), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - A single isolated vertex is a complete component (0 edges == 1 * 0 / 2).
+ *  - Watch out for duplicate edges - they would break the edge count formula.
+ *  - Use long for v * (v - 1) / 2 when n is large to avoid overflow.
+ *  - Edges are counted per root, so count them after all unions or on the final root.
+ */
 public class CountCompleteComponents {
     public int countCompleteComponents(int n, int[][] edges) {
         UnionFind uf = new UnionFind(n);

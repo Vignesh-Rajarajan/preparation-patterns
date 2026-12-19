@@ -19,6 +19,35 @@ import static patterns.stack.histogram.MaxHistogram.largestRectangleArea;
  * 0 0 1 2 1 0 0
  * 0 1 2 3 2 1 0
  */
+/**
+ * https://www.youtube.com/watch?v=-FgseNO-6Gk
+ *
+ * Problem: Largest rectangle of 1s in a binary matrix.
+ *
+ * Method: maximalRectangleBruteForce()
+ * Approach 1: Brute Force
+ * Algorithm:
+ *  - For every cell (row, col) holding '1', set rightMostCol = colLength - 1.
+ *  - For each r1 from row down, scan c1 from col to rightMostCol.
+ *  - On a '0', set rightMostCol = c1 - 1 and break.
+ *  - Otherwise maxA = Math.max(maxA, (r1 - row + 1) * (c1 - col + 1)).
+ * Time: O(m^2 * n^2), Space: O(1)
+ *
+ * Method: maximalRectangle()
+ * Approach 2: Histogram per Row + Monotonic Stack
+ * Algorithm:
+ *  - Build hist[i][j]: consecutive 1s ending at row i (0 if matrix[i][j] is not '1').
+ *  - Treat each row of hist as a histogram.
+ *  - Compute largestRectangleArea(hist[i]) for each row.
+ *  - Keep the maximum as result.
+ * Time: O(m * n), Space: O(m * n)
+ *
+ * Follow-ups / Watch out:
+ *  - Matrix contains chars "0" and "1", not ints; comparing with 1 is a common bug.
+ *  - Empty matrix or empty row returns 0.
+ *  - The histogram can be reused row by row in O(n) space.
+ *  - Maximal square is a different problem (DP on min of three neighbours).
+ */
 public class MaximumRectangle {
 
     public static int maximalRectangle(char[][] matrix) {

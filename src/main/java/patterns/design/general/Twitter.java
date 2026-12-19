@@ -6,6 +6,42 @@ import java.util.*;
  * https://leetcode.com/problems/design-twitter/discuss/82825/Java-OO-Design-with-most-efficient-function-getNewsFeed
  *
  **/
+/**
+ * https://leetcode.com/problems/design-twitter/discuss/82825/Java-OO-Design-with-most-efficient-function-getNewsFeed
+ * Problem: Design a simplified Twitter with postTweet, getNewsFeed (10 most recent), follow and unfollow.
+ *
+ * Approach 1: Brute Force - Scan All Tweets and Sort (not implemented here)
+ * Algorithm:
+ *  - Keep a global list of all tweets (userId, tweetId, time) and a followees set per user.
+ *  - postTweet: append a tweet with an increasing time.
+ *  - getNewsFeed: filter all tweets by userId in followees (including self).
+ *  - Sort by time descending and return the first 10 ids.
+ * Time: post O(1), feed O(T log T), Space: O(T + follows)
+ * Why not enough: every feed request touches every tweet in the system.
+ *
+ * Approach 2: Linked List of Tweets + Max Heap Merge (Twitter)
+ * Algorithm:
+ *  - Each User keeps a followers set (including itself) and a tweetHead linked list, newest first; Tweet has a global time.
+ *  - postTweet(): prepend a new Tweet to the user's list.
+ *  - getNewsFeed(): push the head tweet of each followed user into a max heap ordered by time.
+ *  - Poll the heap up to 10 times, adding t.id to the result and pushing t.next if non-null.
+ * Time: O(f + 10 log f) per feed, Space: O(tweets + follows)
+ *
+ * Approach 3: Per-User Tweet Lists + K-Way Merge (TwitterEff)
+ * Algorithm:
+ *  - tweetMap stores userId -> list of [timestamp, tweetId]; followMap stores follower -> followees.
+ *  - postTweet(): append [timeStamp++, tweetId] to the user's list.
+ *  - getNewsFeed(): for the user and each followee, offer the last tweet (index size - 1) into a max heap.
+ *  - Poll up to 10 entries and offer the previous tweet (index - 1) of the same owner.
+ *  - follow()/unfollow() add/remove from the followee set.
+ * Time: O(f + 10 log f) per feed, Space: O(tweets + follows)
+ *
+ * Follow-ups / Watch out:
+ *  - A user always sees their own tweets; unfollow must not remove self-follow, and following oneself is a no-op.
+ *  - Feed size is 10 - a k-way merge with a heap only visits the top tweets of each followee.
+ *  - Celebrity problem: fan-out on write (push to follower feeds) vs fan-out on read (this design) - discuss hybrid.
+ *  - Pagination, deleting tweets, and sharding by user id for scale.
+ */
 public class Twitter {
     private static int timeStamp = 0;
     private Map<Integer, User> userMap;

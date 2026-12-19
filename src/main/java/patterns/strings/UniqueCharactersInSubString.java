@@ -8,6 +8,46 @@ import java.util.*;
  * <p>
  * https://www.youtube.com/watch?v=JT1NDR-M_8A&t=1212s
  */
+/**
+ * https://leetcode.com/problems/count-unique-characters-of-all-substrings-of-a-given-string/
+ * Problem: Sum the number of unique characters over all substrings of s.
+ *
+ * Method: uniqueLetterString()
+ * Brute Force (not implemented here):
+ * Algorithm:
+ *  - Enumerate every substring with indices i and j.
+ *  - For each substring count characters that occur exactly once.
+ *  - Sum the counts over all substrings.
+ * Time: O(n^3) naive, O(n^2) with incremental counts, Space: O(1)
+ * Why not enough: n can be 10^5, so quadratic is too slow; counting each character's contribution is linear.
+ * Approach 1: Position Lists per Character
+ * Algorithm:
+ *  - Build cache mapping each letter 0..25 to a list of positions, with -1 at the start and s.length() at the end.
+ *  - Record every index i of s under cache.get(s.charAt(i) - 'A').
+ *  - For each letter, for each middle occurrence j, take prev = list[j-1], curr = list[j], next = list[j+1].
+ *  - Add (curr - prev) * (next - curr) to result.
+ * Time: O(n), Space: O(n)
+ *
+ * Method: uniqueLetterStringOptimised()
+ * Brute Force (not implemented here):
+ * Algorithm:
+ *  - Same substring enumeration with incremental frequency arrays.
+ *  - Add the number of unique characters per extension.
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: still quadratic.
+ * Approach 2: Last Two Occurrences Array
+ * Algorithm:
+ *  - Keep index[26][2] with the last two occurrences of each character, initialised to -1.
+ *  - For each i, add (i - index[c][1]) * (index[c][1] - index[c][0]) to res (mod 1e9+7).
+ *  - Shift index[c][0] = index[c][1] and set index[c][1] = i.
+ *  - Finally add (n - index[i][1]) * (index[i][1] - index[i][0]) for every letter.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Contribution technique: each occurrence contributes (curr - prev) * (next - curr) substrings.
+ *  - Use long for the sum; the optimised version applies mod 1e9+7 - confirm if a modulus is required.
+ *  - Duplicate substrings count separately (by position, not by distinct value).
+ */
 public class UniqueCharactersInSubString {
 
     public int uniqueLetterString(String s) {

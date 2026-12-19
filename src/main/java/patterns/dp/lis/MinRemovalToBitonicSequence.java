@@ -3,6 +3,34 @@ package patterns.dp.lis;
 import java.util.Arrays;
 
 // https://leetcode.com/problems/minimum-number-of-removals-to-make-mountain-array
+/**
+ * https://leetcode.com/problems/minimum-number-of-removals-to-make-mountain-array
+ *
+ * Problem: Minimum number of removals to turn nums into a mountain array.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Try every subset of elements to keep (2^n).
+ *  - Check whether the kept subsequence is a mountain (strictly up then strictly down, peak not at an end).
+ *  - Maximise the kept size.
+ *  - Answer = n - maximum kept.
+ * Time: O(2^n * n), Space: O(n)
+ * Why not enough: exponential; LIS from the left plus LDS from the right does it in O(n^2).
+ *
+ * Approach 2: LIS from left + LIS from right (Tabulation)
+ * Algorithm:
+ *  - State: left[i] = longest increasing subsequence ending at i; right[i] = longest decreasing subsequence starting at i; base case 1.
+ *  - Compute left with j < i (nums[j] < nums[i]) and right with j > i (nums[j] < nums[i]).
+ *  - For each valid peak i (left[i] > 1 and right[i] > 1): max = max(max, left[i] + right[i] - 1).
+ *  - Answer = n - max.
+ * Time: O(n^2), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - The peak cannot be the first or last element, hence left[i] > 1 and right[i] > 1.
+ *  - Answer is n - max(left[i] + right[i] - 1).
+ *  - Use binary-search LIS for O(n log n).
+ *  - Return which elements are removed by tracking predecessors on both sides.
+ */
 public class MinRemovalToBitonicSequence {
     //Concept: We need to find the maximum number of elements of the array that can be
     //	involved in a mountain array. We know, that a mountain array contains a peak element

@@ -46,6 +46,33 @@ import java.util.List;
  * they have multiple possible subtrees! Thus, we should return all possible left and right subtrees.
  * That is, the recursive function returns a list! I'll call this list all_trees.
  */
+/**
+ * Problem: Generate all structurally unique BSTs that store values 1..n.
+ * https://leetcode.com/problems/unique-binary-search-trees-ii/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Try every value i in start..end as the root.
+ *  - Recursively generate all left subtrees from start..i-1 and all right subtrees from i+1..end.
+ *  - Combine every left and right pair under root i and add it to the result list.
+ * Time: O(Catalan(n) * n), Space: O(Catalan(n) * n) (the output itself)
+ * Why not enough: the output size is the bottleneck; the same (start, end) ranges are rebuilt repeatedly, which memoisation avoids by sharing subtrees.
+ *
+ * Approach 2: Recursion + Memoization (interval DP)
+ * Algorithm:
+ *  - State: cache[start][end] = list of all BSTs built from values start..end.
+ *  - Base: start > end returns a list containing null (so empty subtrees still combine).
+ *  - Transition: for each root i in start..end, leftTree = build(start, i-1), rightTree = build(i+1, end).
+ *  - For every (left, right) pair create TreeNode(i) with those children and add it to result.
+ *  - Answer: recursiveTreeBuilder(1, n).
+ * Time: O(Catalan(n) * n), Space: O(Catalan(n) * n)
+ *
+ * Follow-ups / Watch out:
+ *  - Pitfall: memoised subtrees are SHARED between results, so mutating one tree changes others; clone if the caller needs independent trees.
+ *  - Follow-up: only count the trees (Unique BSTs I), which is the Catalan DP in O(n^2).
+ *  - Base case must return a list containing null, not an empty list, otherwise no combinations are produced.
+ *  - Edge case: n == 0 returns an empty list.
+ */
 public class GenerateAllPossibleBST {
     List<TreeNode>[][] cache;
 

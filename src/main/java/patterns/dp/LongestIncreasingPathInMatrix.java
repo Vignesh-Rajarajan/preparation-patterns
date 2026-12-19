@@ -16,6 +16,32 @@ package patterns.dp;
  * Traverse all points in matrix, use every point as starting point to do dfs traversal. DFS function returns max increasing
  * path after comparing four max return distance from four directions.
  */
+/**
+ * Problem: Length of the longest strictly increasing path in a matrix moving in 4 directions.
+ * https://leetcode.com/problems/longest-increasing-path-in-a-matrix
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Start a DFS from every cell.
+ *  - From a cell move to each of the 4 neighbours whose value is strictly larger.
+ *  - The path length from a cell is 1 + the best of its neighbours; track the maximum over all starts.
+ * Time: O(4^(m*n)) worst case (exponential), Space: O(m * n) recursion stack
+ * Why not enough: cells are re-explored from many different starting cells without caching.
+ *
+ * Approach 2: DFS + Memoization
+ * Algorithm:
+ *  - State: cache[i][j] = longest increasing path starting at cell (i, j).
+ *  - Base: out of bounds or matrix[i][j] <= previous value (data) returns 0.
+ *  - Transition: cache[i][j] = 1 + max(dfsUtil(neighbor)) over the 4 directions in dirs.
+ *  - Answer: max of dfsUtil over all cells (i, j).
+ * Time: O(m * n), Space: O(m * n)
+ *
+ * Follow-ups / Watch out:
+ *  - Alternative: topological sort (Kahn's algorithm) on the DAG of increasing edges, also O(m * n) and avoids deep recursion.
+ *  - No visited array is needed because the path is strictly increasing, so cycles are impossible.
+ *  - Follow-up: return the actual path by following the best neighbour in cache.
+ *  - Pitfall: deep recursion can overflow the stack on large matrices (e.g. a 200 x 200 spiral); the empty matrix case must return 0.
+ */
 public class LongestIncreasingPathInMatrix {
 
     int[][] dirs = new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}};

@@ -15,6 +15,33 @@ package patterns.strings;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * https://www.geeksforgeeks.org/check-given-sentence-given-set-simple-grammer-rules/
+ * Problem: Validate that a sentence follows simple grammar rules (capital start, single spaces, ends with a full stop).
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Split the sentence into words and characters.
+ *  - Check the first character is uppercase and the last is a full stop.
+ *  - Check every other uppercase letter appears only at a sentence start (after a space).
+ *  - Check no two consecutive spaces exist, one rule per pass over the string.
+ * Time: O(n), Space: O(1)
+ * Why not enough: several passes are still O(n) but the single pass version is simpler to reason about and avoids extra copies.
+ *
+ * Approach 2: Single Pass Character Checks
+ * Algorithm:
+ *  - Return false if chars[0] is lowercase.
+ *  - Loop index over chars; for an uppercase char, return false if the next char is also uppercase.
+ *  - Return false if an uppercase char is not at the start or preceded by a space.
+ *  - Return false if chars[index] and chars[index+1] are both spaces.
+ *  - After the loop, return true only if chars[index-2] != ' ' and chars[index-1] == '.'.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Clarify the exact rule set: multiple sentences, abbreviations, and other punctuation.
+ *  - Guard against empty strings and length 1 inputs before touching chars[index - 2].
+ *  - Trailing space before the full stop ("word .") must be rejected.
+ */
 public class GrammarMistake {
     public static boolean validateSentence(char[] chars) {
         int index = 0;

@@ -17,6 +17,31 @@ import java.util.Set;
  * between which an edge is currently broken and the cost of repearing that edge,
  * respectively (e.g. [1, 2, 12] means to repair an edge between nodes 1 and 2, the cost would be 12).
  */
+/**
+ * Problem: Find the minimum cost to repair broken edges so that all n nodes become connected again.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Enumerate every subset of broken edges to repair.
+ *  - Check whether the working edges plus the repaired subset connect all n nodes.
+ *  - Return the cheapest subset that connects the graph.
+ * Time: O(2^R * (n + E)), Space: O(n + E)
+ * Why not enough: exponential; treating working edges as cost 0 inside Kruskal's picks the needed repairs greedily.
+ *
+ * Approach 2: Kruskal's MST with zero-cost working edges
+ * Algorithm:
+ *  - Add every edge in edgesToRepair to the min-heap pq by cost and remember it in hset.
+ *  - Add every other edge from edges with cost 0 (it is not broken).
+ *  - Poll edges in increasing cost and compute up = find(u, parent), vp = find(v, parent).
+ *  - If up != vp, union them and add w to sum; return sum.
+ * Time: O(E log E), Space: O(n + E)
+ *
+ * Follow-ups / Watch out:
+ *  - If the graph is disconnected even with all repairs, there is no valid answer - check connectivity.
+ *  - Working edges are free and must be unioned first (cost 0).
+ *  - Edges to repair may appear in both lists - make sure they are not treated as free.
+ *  - Only the cost matters, not which edges - if asked, record the repaired ones.
+ */
 public class MinCostRepairEdges {
     public static void main(String[] args) {
         int n = 5;

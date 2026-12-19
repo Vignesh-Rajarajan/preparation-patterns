@@ -1,5 +1,30 @@
 package patterns.strings;
 
+/**
+ * Problem: Crop a message to at most K characters without cutting a word, and trim trailing spaces.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Return the message directly if its length is at most K.
+ *  - Scan from index K downward looking for the nearest space.
+ *  - Cut the message at that space.
+ *  - Trim trailing spaces and return the result.
+ * Time: O(n), Space: O(n)
+ * Why not enough: this is already linear; the work is only about handling boundary cases correctly.
+ *
+ * Approach 2: Backtrack to Last Space
+ * Algorithm:
+ *  - If message is null/empty return ""; if message.length() <= K return trim(message).
+ *  - Take sb = message.substring(0, K+1) so a word ending exactly at K is detected by the next space.
+ *  - Delete characters from the end of sb until the last character is a space.
+ *  - Return trim(sb), which strips trailing spaces (or "" if only spaces remain).
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Word ending exactly at K: need to look at character K (the next char) to know whether it is a space.
+ *  - A single word longer than K gives an empty string - confirm that is the expected output.
+ *  - Multiple consecutive spaces and leading spaces must be trimmed; clarify whether inner spaces are preserved.
+ */
 public class CropWords {
 
     public static String cropWords(String message, int K){

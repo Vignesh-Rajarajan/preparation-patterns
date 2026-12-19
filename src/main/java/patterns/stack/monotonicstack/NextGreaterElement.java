@@ -2,6 +2,74 @@ package patterns.stack.monotonicstack;
 
 import java.util.*;
 
+/**
+ * Problem: Next greater / smaller element variants using stacks.
+ *
+ * Method: nextGreaterElementBruteForce()
+ * Approach 1: Brute Force
+ * Algorithm:
+ *  - Map each value of nums2 to its index in hash.
+ *  - For each nums1[i], scan j from hash.get(nums1[i]) + 1 to the end of nums2.
+ *  - First nums2[j] > nums1[i] is the answer, else -1.
+ * Time: O(n * m), Space: O(m)
+ *
+ * Method: nextGreaterElementCircularBruteForce()
+ * Approach 2: Brute Force (doubled array)
+ * Algorithm:
+ *  - Copy nums twice into doublenums.
+ *  - For each i, scan j from i + 1 over doublenums.
+ *  - First doublenums[j] > doublenums[i] is res[i]; default -1.
+ * Time: O(n^2), Space: O(n)
+ *
+ * Method: printNGE()
+ * Approach 3: Monotonic Stack (right to left)
+ * Algorithm:
+ *  - Iterate i from n-1 to 0.
+ *  - Pop while s.peek() <= arr[i].
+ *  - nge[i] = stack empty ? -1 : s.peek(); push arr[i].
+ * Time: O(n), Space: O(n)
+ *  - Brute force (not implemented here): for each i scan right until a larger element is found. Time: O(n^2), Space: O(1).
+ *
+ * Method: nextGreaterElementCircular()
+ * Approach 4: Monotonic Stack (circular, 2n pass)
+ * Algorithm:
+ *  - Iterate i from 2n-1 down to 0 using index i % nums.length.
+ *  - Pop while nums[deque.peek()] <= nums[i % nums.length].
+ *  - result[i % n] = deque empty ? -1 : nums[deque.peek()]; push i % n.
+ * Time: O(n), Space: O(n)
+ *
+ * Method: prevSmallerElement()
+ * Approach 5: Monotonic Stack (left to right)
+ * Algorithm:
+ *  - Pop while nums[stack.peek() % n] > nums[i % n].
+ *  - res[i % n] = stack empty ? -1 : nums[stack.peek() % n].
+ *  - Push i.
+ * Time: O(n), Space: O(n)
+ *  - Brute force (not implemented here): for each i scan left until a smaller element is found. Time: O(n^2), Space: O(1).
+ *
+ * Method: count_NGEs()
+ * Approach 6: Monotonic Stack (stack size)
+ * Algorithm:
+ *  - Iterate i from N-1 to 0, popping while arr[stack.peek()] <= arr[i].
+ *  - result[i] = stack.size() (number of greater elements to the right); push i.
+ *  - Answer each query with result[indices[i]].
+ * Time: O(N + queries), Space: O(N)
+ *  - Brute force (not implemented here): for each query index scan right and count elements greater than arr[index]. Time: O(N * queries), Space: O(1).
+ *
+ * Method: nextGreaterElement()
+ * Approach 7: Monotonic Stack + HashMap
+ * Algorithm:
+ *  - Scan nums2 from the end, pop while arrayDeque.peek() <= nums2[i].
+ *  - cache.put(nums2[i], stack empty ? -1 : peek) and push nums2[i].
+ *  - result[i] = cache.get(nums1[i]).
+ * Time: O(n + m), Space: O(m)
+ *
+ * Follow-ups / Watch out:
+ *  - Strictly greater versus greater-or-equal changes the pop condition when duplicates exist.
+ *  - Circular arrays need a 2n pass with index modulo n.
+ *  - In the nums1 subset-of-nums2 variant values are distinct, so a HashMap works.
+ *  - count_NGEs relies on the stack size equalling the number of greater elements to the right.
+ */
 class NextGreaterElement {
 
     static int arr[] = {1, 3, 4, 2};

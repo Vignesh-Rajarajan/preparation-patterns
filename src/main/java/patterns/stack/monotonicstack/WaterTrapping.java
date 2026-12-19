@@ -11,6 +11,40 @@ package patterns.stack.monotonicstack;
  * total <- total+waterStored;
  * return total;
  */
+/**
+ * Problem: Compute how much rain water is trapped between bars of given heights.
+ *
+ * Method: trapBruteForce()
+ * Approach 1: Brute Force
+ * Algorithm:
+ *  - For each i, scan left for leftMax and right for rightMax.
+ *  - waterStored = Math.min(leftMax, rightMax) - height[i].
+ *  - Add it to result when positive.
+ * Time: O(n^2), Space: O(1)
+ *
+ * Method: trap()
+ * Approach 2: Prefix/Suffix Max Arrays
+ * Algorithm:
+ *  - Fill maxLeft[i] with the max height from the left up to i.
+ *  - Fill maxRight[i] with the max height from the right down to i.
+ *  - result += Math.max(0, Math.min(maxLeft[i], maxRight[i]) - height[i]).
+ * Time: O(n), Space: O(n)
+ *
+ * Method: trapAnother()
+ * Approach 3: Two Pointers
+ * Algorithm:
+ *  - left = 0, right = n - 1, track maxLeft and maxRight.
+ *  - If height[left] <= height[right], update maxLeft and add maxLeft - height[left], left++.
+ *  - Else update maxRight and add maxRight - height[right], right--.
+ *  - Stop when left meets right.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Fewer than 3 bars trap nothing.
+ *  - Two pointer version moves the side with the smaller max.
+ *  - 2D version (Trapping Rain Water II) needs a min heap.
+ *  - Streaming input is harder because future higher bars change the answer.
+ */
 class WaterTrapping {
 
     public static int trapBruteForce(int[] height) {

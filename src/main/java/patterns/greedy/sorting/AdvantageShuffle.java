@@ -18,6 +18,32 @@ import java.util.PriorityQueue;
 
 // "Am I allowed to modify the input arrays in place, or should I treat them as read-only?"
 //
+/**
+ * https://leetcode.com/problems/advantage-shuffle/
+ * Problem: Return a permutation of A that maximizes the number of indices where A[i] > B[i].
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Generate all permutations of A.
+ *  - For each permutation count indices where A[i] > B[i].
+ *  - Return the permutation with the highest count.
+ * Time: O(n! * n), Space: O(n)
+ * Why not enough: factorial; sort plus greedy matching is O(n log n).
+ *
+ * Approach 2: Sort + Max Heap Greedy
+ * Algorithm:
+ *  - Sort A ascending and push every (B[i], i) into a max-heap pq.
+ *  - Set lo = 0 and hi = A.length - 1 over sorted A.
+ *  - Poll the largest opponent; if A[hi] > opponentValue place A[hi--] at originalIndex.
+ *  - Otherwise sacrifice the weakest and place A[lo++] at originalIndex.
+ * Time: O(n log n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Why: beat each opponent with the weakest winner; if none beats the strongest remaining opponent, sacrifice the weakest card.
+ *  - Handle duplicates: ties in B are fine, A[hi] > B must be strict.
+ *  - Edge cases: all A smaller than B, equal arrays, single element.
+ *  - Sorting both sides with two pointers is an equivalent variant.
+ */
 public class AdvantageShuffle {
     public static int[] advantageCount(int[] A, int[] B) {
         //When you sort array A, you lose the original positions of those numbers—but that’s okay,

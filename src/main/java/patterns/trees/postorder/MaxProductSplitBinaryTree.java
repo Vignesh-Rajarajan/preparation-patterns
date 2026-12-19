@@ -31,6 +31,32 @@ import patterns.trees.TreeNode;
  *  We have pre-calculated all the information we need!
  *  However, we do not know which edge deletion results in the maximum product, so we need to try all the edges.
  */
+/**
+ * https://leetcode.com/problems/maximum-product-of-splitted-binary-tree/submissions/
+ * Problem: Remove one edge to split the tree into two subtrees so the product of their sums is maximized (modulo 1e9+7).
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For every edge (parent, child) remove it conceptually.
+ *  - Compute the sum of the child subtree and of the remaining tree by traversing each part.
+ *  - Take the product and keep the maximum.
+ * Time: O(n^2), Space: O(h)
+ * Why not enough: it recomputes subtree sums per edge; one post-order pass gives every subtree sum.
+ *
+ * Approach 2: Subtree Sums + Try Every Edge
+ * Algorithm:
+ *  - sum(root) adds each value to totalSum and rewrites root.val to its subtree sum (post-order).
+ *  - max(node, totalSum) visits every node and, for each child, computes sum2 = child subtree sum and sum1 = totalSum - sum2.
+ *  - Update max = Math.max(max, (long) sum1 * sum2).
+ *  - maxProduct() returns max % (1e9 + 7).
+ * Time: O(n), Space: O(h)
+ *
+ * Follow-ups / Watch out:
+ *  - Apply modulo only at the end; comparing products must use the real long value.
+ *  - Overwriting root.val mutates the input; store sums in a list/map if that is not allowed.
+ *  - Products reach roughly 2.5e17, which fits in long but not int.
+ *  - Requires at least two nodes for a split; recursion may be deep on skewed trees.
+ */
 public class MaxProductSplitBinaryTree {
     long max = Long.MIN_VALUE;
     long totalSum = 0;

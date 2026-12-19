@@ -24,6 +24,33 @@ import java.util.List;
 
 //Time Complexity: $O(N \log N + M \log M)$ due to sorting, where $N$ and $M$ are the lengths of the two lists.
 // The two-pointer walk is $O(N + M)$.
+/**
+ * https://leetcode.com/discuss/interview-question/373202
+ * Problem: Pick one pair from forwardList and returnList whose value sum is at most capacity and as close to it as possible.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Iterate over every pair (a, b) with a from forwardList and b from returnList.
+ *  - Skip pairs with sum greater than capacity.
+ *  - Track the best sum and collect all pairs achieving it.
+ *  - Return those pairs.
+ * Time: O(N * M), Space: O(1) extra
+ * Why not enough: product of both list sizes; sorted lists plus two pointers need O(N log N + M log M).
+ *
+ * Approach 2: Sort and Two Pointers
+ * Algorithm:
+ *  - Sort forwardList and returnList by their value (index 1).
+ *  - Set i = 0 on forwardList and j = returnList.size() - 1.
+ *  - Compute currentSum; if it exceeds capacity do j--.
+ *  - Otherwise, on a better sum clear result, add the pair of ids (and duplicates of returnList[j] via tempJ), then do i++.
+ *  - Return result holding all pairs with the best maxDistance.
+ * Time: O(N log N + M log M), Space: O(1) extra
+ *
+ * Follow-ups / Watch out:
+ *  - Return ALL pairs with the best sum, including duplicate values with different ids.
+ *  - If no pair fits within capacity return an empty list.
+ *  - Capacity or values can be large - use long if sums may overflow.
+ */
 public class AircraftOptimization {
 
     public static void main(String[] args) {

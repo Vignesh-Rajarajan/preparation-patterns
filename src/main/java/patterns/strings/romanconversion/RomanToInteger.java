@@ -3,6 +3,46 @@ package patterns.strings.romanconversion;
 import java.util.Map;
 // https://leetcode.com/problems/roman-to-integer/
 
+/**
+ * https://leetcode.com/problems/roman-to-integer/
+ * Problem: Convert between Roman numerals and integers.
+ *
+ * Method: romanToInt()
+ * Brute Force (not implemented here):
+ * Algorithm:
+ *  - Greedily match the longest symbol at the current position (two-letter first).
+ *  - Add its value and advance by its length.
+ * Time: O(n), Space: O(1)
+ * Why not enough: right-to-left or lookahead with subtraction is simpler, no string matching needed.
+ * Approach 1: Left to Right with Subtraction Rule
+ * Algorithm:
+ *  - Store symbol values in the map values (I=1, V=5, ... M=1000).
+ *  - For each index i, read current = values.get(roman.charAt(i)).
+ *  - If current is less than the value of the next character, subtract it from total.
+ *  - Otherwise add current to total.
+ *  - Return total.
+ * Time: O(n), Space: O(1)
+ *
+ * Method: intToRoman()
+ * Brute Force (not implemented here):
+ * Algorithm:
+ *  - Peel off digit by digit (thousands, hundreds, tens, ones).
+ *  - Look up the Roman string for each digit in precomputed tables.
+ * Time: O(1), Space: O(1)
+ * Why not enough: greedy on a value table is equally fast and easier to extend.
+ * Approach 2: Greedy with Value Table
+ * Algorithm:
+ *  - Keep parallel arrays keys (M, CM, D, ...) and values (1000, 900, 500, ...) in descending order.
+ *  - For each i, while num - values[i] >= 0, append keys[i] to sb.
+ *  - Subtract values[i] from num each time.
+ *  - Return sb.toString().
+ * Time: O(1), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Input validity: should invalid numerals ("IIII", "VX") be rejected?
+ *  - Range is 1..3999; clarify behavior outside.
+ *  - Subtraction pairs: IV, IX, XL, XC, CD, CM - the table must include them in intToRoman.
+ */
 public class RomanToInteger {
     public static void main(String[] args) {
         new RomanToInteger().romanToInt("LIX");

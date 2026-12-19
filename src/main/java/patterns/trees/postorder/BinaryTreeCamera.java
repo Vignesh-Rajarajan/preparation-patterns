@@ -6,6 +6,33 @@ import patterns.trees.TreeNode;
 /**
  * https://leetcode.com/problems/binary-tree-cameras/
  */
+/**
+ * https://leetcode.com/problems/binary-tree-cameras/
+ * Problem: Find the minimum number of cameras needed to monitor every node of a binary tree.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Enumerate every subset of nodes as camera positions.
+ *  - For each subset check that every node is covered (itself, parent or a child has a camera).
+ *  - Keep the subset with the fewest cameras.
+ * Time: O(2^n * n), Space: O(n)
+ * Why not enough: exponential; the greedy post-order / 3-state DP decides each node from its children only.
+ *
+ * Approach 2: Greedy Post-order DFS
+ * Algorithm:
+ *  - dfs() returns a state: NOT_MONITERED (0), MONITERED (1) or CAMERA (2); a null node counts as MONITERED.
+ *  - If left or right child is NOT_MONITERED, place a camera here: count++ and return CAMERA.
+ *  - Else if a child is CAMERA, this node is covered: return MONITERED.
+ *  - Otherwise return NOT_MONITERED so the parent covers it.
+ *  - In minCameraCover(), if the root is still NOT_MONITERED add one more camera.
+ * Time: O(n), Space: O(h)
+ *
+ * Follow-ups / Watch out:
+ *  - Greedy: put cameras on parents of leaves, never on leaves.
+ *  - Root can end up unmonitored; do a final check.
+ *  - Null root needs 0 cameras and a single node needs 1.
+ *  - A DP with states (camera, covered, not covered) is the proof-friendly alternative.
+ */
 public class BinaryTreeCamera {
 
     int count = 0;

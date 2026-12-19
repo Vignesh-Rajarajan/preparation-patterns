@@ -1,5 +1,40 @@
 package patterns.misc.sorting;
 
+/**
+ * Problem: Count inversions (i < j with arr[i] > arr[j]) in an array; also check if an array is sorted and rotated.
+ *
+ * Method: mergeSort()
+ * Brute Force (not implemented here):
+ *  - For each i from 0 to n-2.
+ *  - For each j from i+1 to n-1.
+ *  - If arr[i] > arr[j], increment invCount.
+ * Time: O(n^2), Space: O(1)
+ * Approach 1: Merge Sort Counting
+ * Algorithm:
+ *  - Split at mid = ((right - left) / 2) + left and recursively sum invCount from both halves.
+ *  - In merge(), when arr[i] <= arr[j] copy arr[i] into temp.
+ *  - Otherwise copy arr[j] and add (mid - i + 1) to invCount, since the left half is sorted.
+ *  - Copy leftovers and write temp back into arr.
+ * Time: O(n log n), Space: O(n)
+ *
+ * Method: check()
+ * Brute Force (not implemented here):
+ *  - Try every rotation point k, rotate the array and check whether it is sorted non-decreasing.
+ *  - Return true if any rotation is sorted.
+ * Time: O(n^2), Space: O(n) or O(1)
+ * Approach 2: Single Pass Descent Count
+ * Algorithm:
+ *  - Return true if n <= 1.
+ *  - For i from 1 to n-1, increment inversionCount when nums[i] < nums[i - 1]; return false if it exceeds 1.
+ *  - If nums[0] < nums[n - 1], increment inversionCount for the wrap-around.
+ *  - Return inversionCount <= 1.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Overflow: inversion count can reach n*(n-1)/2, so use long for n up to 10^5+.
+ *  - Edge: duplicates (arr[i] <= arr[j] is not an inversion), empty array, single element.
+ *  - Follow-up: count with a Fenwick tree over compressed values; for check(), duplicates and equal wrap-around (nums[0] < nums[n-1]) are the tricky cases.
+ */
 class CountingInversion {
 
     static int mergeSort(int[] arr, int arrSize) {

@@ -19,6 +19,32 @@ import java.util.List;
  * ["a","a","b"]
  * ]
  */
+/**
+ * https://leetcode.com/problems/palindrome-partitioning/
+ * Problem: Partition a string so that every substring is a palindrome and return all such partitions.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Enumerate all 2^(n-1) ways to cut the string.
+ *  - For each split check every piece with a palindrome test.
+ *  - Keep the splits where all pieces are palindromes.
+ * Time: O(2^n * n), Space: O(n)
+ * Why not enough: it tests full splits; backtracking cuts only at palindromic prefixes. A precomputed isPal[i][j] DP table makes each check O(1).
+ *
+ * Approach 2: Backtracking
+ * Algorithm:
+ *  - dfs(s, pos, list, res) adds a copy of list to res when pos == s.length().
+ *  - For i from pos to s.length()-1, take sub = s.substring(pos, i + 1).
+ *  - If isPal(sub), add it to list and recurse with i + 1.
+ *  - Remove the last element of list (backtrack) and try the next end index.
+ * Time: O(n * 2^n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Precompute palindrome flags with DP to avoid repeating O(n) checks; reduces the per-node cost.
+ *  - Only the minimum cuts needed: that is Palindrome Partitioning II, solved with DP in O(n^2).
+ *  - Empty string returns [[]] or []; clarify. Single chars are always palindromes so at least one partition exists.
+ *  - Copy the list when adding to res (new ArrayList<>(list)), otherwise the results mutate later.
+ */
 public class PalindromePartition {
     public static void main(String[] args) {
         new PalindromePartition().partition("aab");

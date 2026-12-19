@@ -1,5 +1,32 @@
 package patterns.misc.sorting;
 
+/**
+ * Problem: Count pairs (i, j) with i < j and nums[i] > 2 * nums[j].
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For each i from 0 to n-2.
+ *  - For each j from i+1 to n-1.
+ *  - If (long) nums[i] > 2L * nums[j], increment count.
+ *  - Return count.
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: n up to 5*10^4 makes this too slow; counting during merge sort is O(n log n).
+ *
+ * Approach 2: Modified Merge Sort
+ * Algorithm:
+ *  - mergeSort() splits arr at mid and recursively counts pairs in the left and right halves.
+ *  - With i = left and j = mid + 1, if (long) arr[i] > 2 * (long) arr[j], add (mid - i + 1) to invCount and j++.
+ *  - Otherwise i++ (both halves are already sorted, so two pointers suffice).
+ *  - Call merge(arr, left, mid, right) to sort the range using temp.
+ *  - Return invCount.
+ * Time: O(n log n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Overflow: 2 * nums[j] overflows int, cast to long.
+ *  - Pitfall: count pairs in a separate pass before merging; counting during the merge breaks because the condition differs from the sort order.
+ *  - Follow-up: BIT with coordinate compression works too.
+ *  - Edge: negatives, duplicates, single element.
+ */
 public class ReversePairs {
 
     public int reversePairs(int[] nums) {

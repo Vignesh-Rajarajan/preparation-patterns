@@ -29,6 +29,32 @@ import java.util.Arrays;
  * Time - r + n + nlog(n) + flog(f) + n -> O(nlog(n))
  * Space - O(n) for storing frequencies.
  */
+/**
+ * https://leetcode.com/problems/maximum-sum-obtained-of-any-permutation
+ * Problem: Permute nums to maximize the total sum of all request ranges.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Generate all permutations of nums.
+ *  - For each permutation compute the sum of every request range (using prefix sums).
+ *  - Return the best total modulo 1e9 + 7.
+ * Time: O(n! * (n + r)), Space: O(n)
+ * Why not enough: factorial; rearrangement inequality makes sorting optimal.
+ *
+ * Approach 2: Difference Array + Sort Greedy
+ * Algorithm:
+ *  - For each request r, do freq[r[0]] += 1 and freq[r[1] + 1] -= 1 (if in range).
+ *  - Prefix-sum freq so freq[i] is how many requests cover index i.
+ *  - Sort nums and freq ascending.
+ *  - Pair largest numbers with highest frequencies: res += nums[i] * freq[i], return res % mod.
+ * Time: O(n log n + r), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Why match largest values with highest frequencies? Rearrangement inequality maximizes the sum of products.
+ *  - Do the modulo only at the end of the maximizing; compute with long to avoid overflow before mod.
+ *  - Edge cases: requests that touch the last index (r[1] + 1 out of bounds), zero-frequency positions.
+ *  - Difference array computes coverage counts in O(n + r).
+ */
 public class MaxSumRangeQuery {
 
     public static int maxSumRangeQuery(int[] nums, int[][] requests) {

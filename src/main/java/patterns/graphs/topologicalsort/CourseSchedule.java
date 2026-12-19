@@ -3,6 +3,50 @@ package patterns.graphs.topologicalsort;
 import java.util.*;
 
 // https://leetcode.com/problems/course-schedule
+/**
+ * https://leetcode.com/problems/course-schedule
+ * Problem: Determine whether all numCourses can be finished given prerequisite pairs (detect a cycle in a directed graph).
+ *
+ * Method: canFinish()
+ *   Brute force idea: Try every permutation of the courses and check that each course appears after all its prerequisites.
+ *   Brute force: Time: O(V! * E), Space: O(V)
+ * Approach 1: Topological Sort (Kahn's BFS)
+ * Algorithm:
+ *  - Build adjList with pre[1] -> pre[0] and increment inDegree[pre[0]].
+ *  - Offer every course with inDegree 0 into the queue.
+ *  - Poll a course, count it, and decrement inDegree of its dependents, enqueueing those that reach 0.
+ *  - Return count == numCourses.
+ * Time: O(V + E), Space: O(V + E)
+ *
+ * Method: canFinishDfs() / dfs()
+ *   Brute force idea: Run a DFS from each course without memoisation (no color array) and look for a path back to itself.
+ *   Brute force: Time: O(V * (V + E)) or exponential without a visited set, Space: O(V)
+ * Approach 2: DFS cycle detection with colors
+ * Algorithm:
+ *  - Build adjList and keep color[] (0 = unvisited, 1 = visiting, 2 = done).
+ *  - For each course run dfs; reaching a node with color 1 means a cycle, return false.
+ *  - Visit neighbours that are not yet color 2, then mark the node color 2.
+ * Time: O(V + E), Space: O(V + E)
+ *
+ * Method: checkIfPrerequisite()
+ * Approach 3: Kahn's BFS with prerequisite sets
+ * Algorithm:
+ *  - Build adj (src -> dst) and indegree for each course.
+ *  - Process zero indegree courses from queue q.
+ *  - For each dependent depcrs add node and all of prerequisitesMap.get(node) into prerequisitesMap.get(depcrs).
+ *  - Answer each query by checking whether prerequisitesMap.get(qry[0]) contains qry[1].
+ * Time: O(V * (V + E)), Space: O(V^2)
+ *
+ * Method: dfs(List[], visited, result, node)
+ *  - Helper that returns a DFS finishing order of courses (post-order added to result) while detecting cycles.
+ *
+ * Follow-ups / Watch out:
+ *  - Direction of edges: [a, b] means b -> a (b is the prerequisite).
+ *  - Disconnected graph with isolated courses is fine; Kahn's counts them via in-degree 0.
+ *  - Self-loop or duplicate prerequisites: a self-loop is a cycle, duplicates inflate in-degree unless handled consistently.
+ *  - Follow-up: return the order (Course Schedule II) or the actual cycle if impossible.
+ *  - Deep chains can overflow recursive DFS; Kahn's avoids that.
+ */
 class CourseSchedule {
     public boolean canFinish(int numCourses, int[][] prerequisites) {
         //inDegree:

@@ -4,6 +4,65 @@ package patterns.linkedlist;
  * https://www.geeksforgeeks.org/top-20-linked-list-interview-question/
  *
  */
+/**
+ * https://www.geeksforgeeks.org/top-20-linked-list-interview-question/
+ * Problem: Collection of classic linked list interview questions (each method is separate).
+ *
+ * Method: reversePair()
+ * Brute Force (not implemented here):
+ *  - Copy the values into an array, swap each adjacent pair and write them back.
+ * Time: O(n), Space: O(n)
+ * Why not enough: extra space and rewrites values instead of relinking.
+ * Approach 1: Recursion
+ * Algorithm:
+ *  - Take temp = head.next, set head.next = temp.next and temp.next = head.
+ *  - Make temp the new head.
+ *  - Recurse on head.next.next = reversePair(head.next.next).
+ * Time: O(n), Space: O(n)
+ *
+ * Method: reverseKNodes()
+ * Brute Force (not implemented here):
+ *  - Copy the values into an array, reverse each block of k and write them back.
+ * Time: O(n), Space: O(n)
+ * Why not enough: extra space; pointer reversal per block is O(1) extra.
+ * Approach 2: Recursion (Reverse K Nodes)
+ * Algorithm:
+ *  - Reverse up to k nodes with prev, curr, next.
+ *  - If curr != null, set root.next = reverseKNodes(curr, k).
+ *  - Return prev as the new head.
+ * Time: O(n), Space: O(n/k)
+ *
+ * Method: removeDuplicatesFromSortedLinkedList()
+ * Brute Force (not implemented here):
+ *  - Store seen values in a HashSet and delete nodes whose value was already seen.
+ * Time: O(n), Space: O(n)
+ * Why not enough: unneeded set; the list is sorted so duplicates are adjacent.
+ * Approach 3: Single Pointer Skip
+ * Algorithm:
+ *  - Compare curr with next = curr.next.
+ *  - If next.data == curr.data, set curr.next = next.next.
+ *  - Otherwise advance curr.
+ * Time: O(n), Space: O(1)
+ *
+ * Method: printMiddleElement()
+ * Brute Force (not implemented here):
+ *  - Pass 1: count the length L.
+ *  - Pass 2: walk L / 2 nodes from head.
+ * Time: O(n) two passes, Space: O(1)
+ * Why not enough: two passes; fast/slow pointers need one.
+ * Approach 4: Fast-Slow Pointers
+ * Algorithm:
+ *  - Start slowPointer = head and fastPointer = head.next.
+ *  - Move slowPointer one step and fastPointer two steps while fastPointer and fastPointer.next exist.
+ *  - slowPointer is the middle.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Fixed: reversePair()'s base case used to return null, which dropped the last node of an odd-length list; it now returns head.
+ *  - printMiddleElement(): slow = head and fast = head.next picks the first middle for even length; know which one is expected.
+ *  - reverseKNodes() leaves a trailing group shorter than k reversed here; the LeetCode version leaves it untouched.
+ *  - Recursive versions use O(n) or O(n/k) stack; prefer iterative when lists are long.
+ */
 public class Top20LinkedListQuestions {
 
 	static Node head;
@@ -47,7 +106,7 @@ public class Top20LinkedListQuestions {
 	private Node reversePair(Node head) {
 		Node temp;
 		if (head == null || head.next == null) {
-			return null;
+			return head;
 		}
 
 		temp = head.next;

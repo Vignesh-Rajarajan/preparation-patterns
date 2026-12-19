@@ -5,7 +5,28 @@ import java.util.Map;
 import java.util.PriorityQueue;
 
 /**
+ * Problem: Rearrange the characters of S so no two adjacent characters are the same, or return "" if impossible.
  *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Generate all permutations of S.
+ *  - Return the first permutation with no two equal adjacent characters.
+ *  - Return an empty string if none exists.
+ * Time: O(n! * n), Space: O(n)
+ * Why not enough: factorial; greedy picking from the most frequent character is O(n log k).
+ *
+ * Approach 2: Greedy with Max-Heap on Frequency
+ * Algorithm:
+ *  - Count characters into a map and push all entries into pq ordered by highest count.
+ *  - Poll first; if sb is empty or first's key differs from the last char of sb, append it and decrement its count.
+ *  - Otherwise poll second (return "" if none), append it, decrement it, and push first back.
+ *  - Re-offer entries whose count is still non-zero; return sb when pq is empty.
+ * Time: O(n log k), Space: O(k)
+ *
+ * Follow-ups / Watch out:
+ *  - Feasible only if max frequency <= (n + 1) / 2; check it first for a quick empty-string answer.
+ *  - O(n) alternative: place the most frequent character at even indexes, then fill the rest.
+ *  - Variation: distance k apart (Task Scheduler style) needs a cooldown queue.
  */
 public class RearrangeCharactersInString {
 

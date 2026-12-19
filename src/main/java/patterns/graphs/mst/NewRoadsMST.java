@@ -16,6 +16,31 @@ import java.util.Queue;
  * There are 3 connected components [1, 4, 5], [2, 3] and [6].
  * We can connect these components into a single component by connecting node 1 to node 2 and node 1 to node 6 at a minimum cost of 5 + 2 = 7.
  */
+/**
+ * Problem: Find the minimum cost of new roads to add so that all nodes become connected.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Try every subset of the new roads.
+ *  - Add each subset to the existing roads and check connectivity with a DFS.
+ *  - Return the cheapest subset that connects all nodes.
+ * Time: O(2^N * (n + E)), Space: O(n + E)
+ * Why not enough: exponential; unioning the existing roads and then greedily adding the cheapest new roads is optimal.
+ *
+ * Approach 2: Kruskal's MST on components
+ * Algorithm:
+ *  - Create UF(n + 1) and union every existing edge.
+ *  - Put all newEdges into a min-heap pq ordered by cost (index 2).
+ *  - Poll edge while uf.count != 2 (one component plus unused index 0).
+ *  - If !uf.connected(edge[0], edge[1]), union them and add edge[2] to totalCost; return totalCost.
+ * Time: O((E + N) log N), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Existing roads cost nothing and are unioned first.
+ *  - Nodes are 1-indexed here (UF size n + 1), hence the stopping condition of two components.
+ *  - If the new roads cannot connect everything, return -1 - check that case.
+ *  - Cycle-forming new roads must be skipped even if they are cheap.
+ */
 public class NewRoadsMST {
     public static void main(String[] args) {
         int n = 6;

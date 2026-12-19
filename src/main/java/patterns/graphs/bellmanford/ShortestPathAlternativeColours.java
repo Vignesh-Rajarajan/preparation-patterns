@@ -4,6 +4,34 @@ import java.util.*;
 
 // https://leetcode.com/problems/shortest-path-with-alternating-colors/
 // tricky BFS
+/**
+ * https://leetcode.com/problems/shortest-path-with-alternating-colors/
+ * Problem: For each node, find the shortest path from node 0 whose edge colours alternate red/blue, or -1 if none.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For every target node, run a DFS/backtracking from node 0 that tracks the colour of the last edge used.
+ *  - From a node, only follow edges whose colour differs from the last one.
+ *  - Allow revisiting nodes (a node may be reached via a red or a blue edge) and record the shortest length when the target is reached.
+ *  - Return -1 if the target is never reached.
+ * Time: exponential, Space: O(n) recursion
+ * Why not enough: re-explores the same (node, colour) states; BFS visits each state once.
+ *
+ * Approach 2: BFS on (node, colour) states
+ * Algorithm:
+ *  - Build adj[0] (red) and adj[1] (blue) with buildAdjList(); dist[n][2] starts at Integer.MAX_VALUE.
+ *  - Set dist[0][0] = dist[0][1] = 0 and offer {0, 0} and {0, 1} into queue.
+ *  - Poll {node, color}; for each nei in adj[color][node], the next edge must use color ^ 1.
+ *  - If dist[nei][color ^ 1] > dist[node][color] + 1, update it and offer {nei, color ^ 1}.
+ *  - answer[i] = min(dist[i][0], dist[i][1]), or -1 if still Integer.MAX_VALUE.
+ * Time: O(n + E), Space: O(n + E)
+ *
+ * Follow-ups / Watch out:
+ *  - The graph is directed and may contain self-loops and parallel edges of both colours.
+ *  - Node 0 starts with no previous colour, so both colours must be seeded.
+ *  - Visited must be per (node, colour), not per node, or valid alternating paths get pruned.
+ *  - Unreachable nodes must return -1; node 0 itself is 0.
+ */
 public class ShortestPathAlternativeColours {
     public int[] shortestAlternatingPaths(int n, int[][] redEdges, int[][] blueEdges) {
         List<Integer>[][] adj = new ArrayList[2][n];

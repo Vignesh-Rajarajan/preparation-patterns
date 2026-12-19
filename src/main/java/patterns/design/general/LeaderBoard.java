@@ -8,6 +8,33 @@ import java.util.TreeSet;
 /**
  * https://leetcode.com/problems/design-a-leaderboard/
  */
+/**
+ * https://leetcode.com/problems/design-a-leaderboard/
+ * Problem: Design a leaderboard supporting addScore, top(K) sum and reset of a player.
+ *
+ * Approach 1: Brute Force - HashMap + Sort on Demand (not implemented here)
+ * Algorithm:
+ *  - Keep a HashMap playerId -> score.
+ *  - addScore: add to the player's score in the map.
+ *  - top(K): copy all scores into a list, sort descending and sum the first K.
+ *  - reset(playerId): set the score to 0 (or remove the player).
+ * Time: addScore/reset O(1), top O(n log n), Space: O(n)
+ * Why not enough: top(K) sorts every player on every call.
+ *
+ * Approach 2: HashMap + TreeSet Ordered by Score
+ * Algorithm:
+ *  - players maps playerId -> Player; scores is a TreeSet ordered by score descending, then id ascending.
+ *  - addScore: if the player exists, remove it from scores, add to cur.score and re-insert; otherwise create the Player and insert it.
+ *  - top(K): iterate scores from the highest and sum the first K scores.
+ *  - reset(playerId): remove the player from scores and set cur.score = 0.
+ * Time: addScore/reset O(log n), top O(K), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Players can be re-added after reset - reset removes the old ordering entry first.
+ *  - Equal scores need a tie-break (id) in the TreeSet or the second player is silently dropped.
+ *  - If K is small, a size-K min-heap gives O(n log K); for huge boards use a bucketed/skip-list structure (Redis sorted set).
+ *  - Negative score deltas and concurrency: updates are remove + insert, which must be atomic.
+ */
 public class LeaderBoard {
     Map<Integer, Player> players = new HashMap<>();
     TreeSet<Player> scores = new TreeSet<>((a, b) -> b.score - a.score == 0 ? a.id - b.id : b.score - a.score);

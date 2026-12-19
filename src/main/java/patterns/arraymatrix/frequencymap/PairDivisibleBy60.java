@@ -3,6 +3,32 @@ package patterns.arraymatrix.frequencymap;
 /**
  * https://leetcode.com/problems/pairs-of-songs-with-total-durations-divisible-by-60
  */
+
+/**
+ * https://leetcode.com/problems/pairs-of-songs-with-total-durations-divisible-by-60
+ * Problem: Count pairs of songs (i < j) whose total duration is divisible by 60.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Iterate i from 0 to n-2.
+ *  - For each i, iterate j from i+1 to n-1.
+ *  - Increment result when (time[i] + time[j]) % 60 == 0.
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: TLE for n up to 6 * 10^4; remainder counting is linear (this loop is kept commented out in the code).
+ *
+ * Approach 2: Remainder Counting (Two Sum with K = 60)
+ * Algorithm:
+ *  - Keep c[60] as the count of previous durations by t % 60.
+ *  - For each t, if t % 60 == 0 add c[0] to result, else add c[60 - t % 60].
+ *  - Increment c[t % 60].
+ *  - Return result.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - The same idea with any K: pairs with remainders r and (K - r) % K, with r = 0 and r = K/2 as special cases.
+ *  - Counting while scanning (previous elements only) avoids double counting; counting all then halving needs care for r = 0 and r = 30.
+ *  - Return value can reach n^2/2, check int range for very large n.
+ */
 public class PairDivisibleBy60 {
     public int numPairsDivisibleBy60(int[] time) {
         //brute force - O(n ^ 2) time - TLE

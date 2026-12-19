@@ -7,6 +7,40 @@ import java.util.List;
 /**
  * https://www.youtube.com/watch?v=0pTN0qzpt-Y
  */
+/**
+ * Problem: Count structurally unique BSTs that store values 1..n (nth Catalan number).
+ * https://www.youtube.com/watch?v=0pTN0qzpt-Y
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Try every value j as the root of a BST on n nodes.
+ *  - Recursively count BSTs for the left (j-1 nodes) and right (n-j nodes) sides.
+ *  - Multiply left and right counts and sum over all roots.
+ * Time: O(Catalan(n)) i.e. exponential, Space: O(n)
+ * Why not enough: the same sizes are recounted many times; only the node count matters, not the values.
+ *
+ * Method: countTrees() / numTreesBottomUp()   (Tabulation)
+ * Algorithm:
+ *  - State: T[i] = number of unique BSTs with i nodes.
+ *  - Base: T[0] = T[1] = 1.
+ *  - Transition: T[i] = sum over root j of T[left size] * T[right size] (e.g. T[j] * T[i-j-1]).
+ *  - Answer: T[n].
+ * Time: O(n^2), Space: O(n)
+ *
+ * Method: numTrees()   (Memoization)
+ * Algorithm:
+ *  - State: cache[n] = unique BSTs with n nodes.
+ *  - Base: n == 0 or n == 1 returns 1.
+ *  - Transition: sum numTrees(k-1) * numTrees(n-k) for root k in 1..n.
+ *  - Answer: numTrees(n).
+ * Time: O(n^2), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Closed form: C(n) = C(2n, n) / (n + 1) gives O(n) time with O(1) space.
+ *  - Overflow: int overflows quickly (n > 19); use long or BigInteger / modulo for larger n. The cache array is fixed at size 20.
+ *  - Follow-up: generate the trees instead of counting them (see GenerateAllPossibleBST).
+ *  - The same recurrence counts valid parentheses, full binary trees and polygon triangulations.
+ */
 public class CatalanNumberBinarySearchTree {
     public int countTrees(int n) {
         int[] T = new int[n + 1];

@@ -5,6 +5,34 @@ import java.util.Arrays;
 import java.util.Deque;
 
 
+/**
+ * Problem: For each day, find how many days until a warmer temperature (0 if none).
+ *
+ * Method: dailyTemperatures()
+ * Approach 1: Monotonic Stack (right to left, with counts)
+ * Algorithm:
+ *  - Iterate i from n-2 down to 0; stack holds Pair(temp, count).
+ *  - While stack.peek().temp <= temperatures[i], pop and add its count.
+ *  - If a warmer top remains add 1, if stack is empty count = 0.
+ *  - Store result[i] = count and push Pair(temperatures[i], count).
+ * Time: O(n), Space: O(n)
+ *  - Brute force (not implemented here): for each day i scan forward until a warmer day is found, answer is the distance. Time: O(n^2), Space: O(1).
+ *
+ * Method: dailyTemperaturesOptimised()
+ * Approach 2: Monotonic Stack (left to right, indices)
+ * Algorithm:
+ *  - Stack holds indices of days still waiting for a warmer day.
+ *  - While temperatures[i] > temperatures[stack.peek()], pop idx and set ret[idx] = i - idx.
+ *  - Push i.
+ * Time: O(n), Space: O(n)
+ *  - Brute force (not implemented here): for each day i scan forward until a warmer day is found, answer is the distance. Time: O(n^2), Space: O(1).
+ *
+ * Follow-ups / Watch out:
+ *  - Warmer means strictly greater; equal temperatures do not count.
+ *  - Non-increasing input is the worst case for the brute force.
+ *  - The last day always has answer 0.
+ *  - Circular version needs a 2n pass.
+ */
 public class DailyTemperature {
     public static int[] dailyTemperatures(int[] temperatures) {
         if (temperatures.length == 1) return new int[]{0};

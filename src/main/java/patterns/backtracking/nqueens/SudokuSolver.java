@@ -5,6 +5,42 @@ import java.util.Arrays;
 /**
  * tricky recursion
  */
+/**
+ * https://leetcode.com/problems/sudoku-solver/
+ * Problem: Fill the empty cells ("." ) of a 9x9 Sudoku board so every row, column and 3x3 box has digits 1-9.
+ *
+ * Method: solveSudoku()
+ * Approach 1: Brute Force: fill everything then validate (not implemented here)
+ * Algorithm:
+ *  - Collect the m empty cells.
+ *  - Assign every combination of digits 1-9 to them (9^m assignments).
+ *  - Validate the full board for each assignment and stop at the first valid one.
+ * Time: O(9^m * 81), Space: O(m)
+ * Why not enough: it checks validity only after filling all cells; backtracking checks on each placement and abandons conflicting branches immediately.
+ *
+ * Approach 2: Backtracking by (row, col)
+ * Algorithm:
+ *  - In solveBoard, wrap col to the next row when col == 9; return true when row == 9.
+ *  - Skip prefilled cells by moving to col + 1.
+ *  - Try each num from '1' to '9' that passes isValid (row, column and 3x3 box check) and recurse.
+ *  - Return true if a solution is found; otherwise reset board[row][col] = '.' and return false.
+ * Time: O(9^m) for m empty cells, Space: O(m)
+ *
+ * Method: solveSudokuDFS()
+ * Approach 3: Backtracking by flat index
+ * Algorithm:
+ *  - dfs(board, d) walks cells 0..80 with i = d / 9 and j = d % 9; return true at d == 81.
+ *  - For an empty cell, validate() fills flag[] with digits not used in the row, column and box.
+ *  - Try each k with flag[k] true, set board[i][j], and recurse to d + 1.
+ *  - If none works, reset board[i][j] = '.' and return false.
+ * Time: O(9^m), Space: O(m)
+ *
+ * Follow-ups / Watch out:
+ *  - Input is assumed to be a valid, solvable 9x9 board; invalid input may recurse through all possibilities.
+ *  - Speed-up: choose the empty cell with the fewest candidates (MRV heuristic) or use bitmasks for rows, columns, boxes.
+ *  - Uniqueness: counting solutions requires continuing after the first solution instead of returning true.
+ *  - The two methods differ only in iteration (row/col vs flat index); the board is modified in place and must be restored on failure.
+ */
 public class SudokuSolver {
     public void solveSudoku(char[][] board) {
         solveBoard(board, 0, 0);

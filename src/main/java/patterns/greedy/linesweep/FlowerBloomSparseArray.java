@@ -13,6 +13,39 @@ import java.util.*;
  * <p>
  * we can improve the above array storage space by removing 0 entries with the help of sparse array(a simple hashmap to store index and value at that place)
  */
+/**
+ * https://leetcode.com/problems/number-of-flowers-in-full-bloom/
+ * Problem: For each arrival time in people, count how many flowers are in bloom.
+ *
+ * Approach 1: Brute Force (fullBloomFlowersBrute)
+ * Algorithm:
+ *  - For each people[i], loop over every flower.
+ *  - Count the flower if flower[0] <= people[i] <= flower[1].
+ *  - Store count in res[i].
+ * Time: O(m * n), Space: O(m)
+ *
+ * Approach 2: Line Sweep + Sorted Queries (fullBloomFlowers)
+ * Algorithm:
+ *  - Create events {start, +1} and {end + 1, -1} per flower and sort by time.
+ *  - Build queries {time, index} and sort them by time.
+ *  - Keep pointer j; for each query apply all events with time <= query time to count.
+ *  - Store count in res[index].
+ * Time: O((n + m) log(n + m)), Space: O(n + m)
+ *
+ * Approach 3: TreeMap Prefix Sum (fullBloomFlowersEff)
+ * Algorithm:
+ *  - Add +1 at start and -1 at end + 1 per flower in treeMap.
+ *  - Walk treeMap in order, accumulating prev, and store running totals in sum.
+ *  - For each persons[i], take sum.floorEntry(persons[i]).
+ *  - Set result[i] to its value if the entry exists.
+ * Time: O(n log n + m log n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Binary-search alternative: sort starts and ends separately; answer = count(starts <= t) - count(ends < t).
+ *  - Bloom end is inclusive, hence the end + 1 event.
+ *  - Edge cases: query before all blooms or after all, many identical times.
+ *  - Offline sorting of queries is the key to avoid per-query O(n).
+ */
 public class FlowerBloomSparseArray {
 
     //Time complexity: m*n where m is the number of people and n is the number of flowers

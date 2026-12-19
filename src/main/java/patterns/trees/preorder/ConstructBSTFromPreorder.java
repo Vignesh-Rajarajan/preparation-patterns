@@ -13,6 +13,39 @@ import java.util.Deque;
  * Also recall that a preorder traversal displays the value of the node first,
  * then traverses node.left, then traverses node.right.)
  */
+/**
+ * https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/
+ * Problem: Construct a BST from its preorder traversal.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Create the root from preorder[0].
+ *  - For every next value do a normal BST insert from the root.
+ *  - Return the root.
+ * Time: O(n^2) worst case, Space: O(h)
+ * Why not enough: each insert walks from the root; passing bounds (upper limit with an index pointer) builds in O(n).
+ *
+ * Approach 2: Recursion with Split Index (bstFromPreorderRecursive)
+ * Algorithm:
+ *  - helper(preorder, start, end) makes node = preorder[start].
+ *  - Scan i forward to the first value greater than node.val.
+ *  - Left subtree is [start + 1, i - 1] and right subtree is [i, end].
+ * Time: O(n^2) worst case, Space: O(h)
+ *
+ * Approach 3: Stack (bstFromPreorder)
+ * Algorithm:
+ *  - Create root from preorder[0] and push it.
+ *  - For each value, create node; if it is smaller than stack.peek().val make it the left child.
+ *  - Else pop while preorder[i] > stack.peek().val, keeping the last popped as parent, and make node its right child.
+ *  - Push node on the stack.
+ * Time: O(n), Space: O(h)
+ *
+ * Follow-ups / Watch out:
+ *  - Preorder alone identifies a BST uniquely (unlike a general tree).
+ *  - O(n) recursive version: build(upperBound) with a shared index.
+ *  - Empty array returns null; values are assumed unique.
+ *  - Skewed (sorted) input makes recursion O(n) deep.
+ */
 public class ConstructBSTFromPreorder {
 
     public static void main(String[] args) {

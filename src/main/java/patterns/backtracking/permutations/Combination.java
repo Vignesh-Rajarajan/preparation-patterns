@@ -2,6 +2,31 @@ package patterns.backtracking.permutations;
 
 import java.util.*;
 
+/**
+ * Problem: Print all combinations of the characters of a string (handling repeated characters).
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Treat each position of the (multi)set as in or out and generate all 2^n subsets.
+ *  - Build the string of every subset.
+ *  - Insert each into a set to remove duplicates caused by repeated characters.
+ * Time: O(2^n * n), Space: O(2^n * n)
+ * Why not enough: it generates duplicates and needs a set; using character counts yields each distinct combination exactly once.
+ *
+ * Approach 2: Backtracking with Character Counts
+ * Algorithm:
+ *  - Count characters in a sorted TreeMap and copy them into the arrays str and count.
+ *  - combination() prints result up to the current level at every call.
+ *  - For i from pos to str.length-1 with count[i] != 0, put str[i] at result[level] and decrement count[i].
+ *  - Recurse with level + 1, then restore count[i].
+ * Time: O(2^n * n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Repeated characters: counts per distinct char avoid duplicate output, e.g. "aab" gives a, aa, aab, ab, b once each.
+ *  - Empty combination: this prints the result at each call, so decide whether the empty string should be printed.
+ *  - Order of output depends on TreeMap sorting; unsorted input would print differently.
+ *  - Combination (order does not matter) vs permutation (order matters) are produced by the pos parameter.
+ */
 public class Combination {
 
 	public void combination(char input[]) {

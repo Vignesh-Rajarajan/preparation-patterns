@@ -2,6 +2,38 @@ package patterns.trees;
 
 
 // tricky
+/**
+ * Problem: Insert a value into a BST and return the root.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Do an inorder traversal and store all values in a sorted list.
+ *  - Insert val at its sorted position in the list.
+ *  - Rebuild a BST from the list.
+ * Time: O(n), Space: O(n)
+ * Why not enough: it rebuilds the whole tree; a single root-to-leaf descent is enough.
+ *
+ * Approach 2: Recursive (insertIntoBST)
+ * Algorithm:
+ *  - If root is null return new TreeNode(val).
+ *  - If val < root.val set root.left = insertIntoBST(root.left, val); if val > root.val do the same on the right.
+ *  - Return root.
+ * Time: O(h), Space: O(h)
+ *
+ * Approach 3: Iterative (insertIntoBSTIterative)
+ * Algorithm:
+ *  - If curr is null return a new node, else walk with root starting at curr.
+ *  - Go left if val < root.val, otherwise right.
+ *  - When the chosen child is null attach new TreeNode(val) there and break.
+ *  - Return the original curr.
+ * Time: O(h), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Duplicates: the recursive version ignores val == root.val; clarify the required behaviour.
+ *  - Null root returns a new single node.
+ *  - Iterative version uses O(1) space; recursive uses O(h).
+ *  - A self-balancing tree (AVL / Red-Black) keeps O(log n) when sorted data is inserted.
+ */
 public class InsertBST {
 
     public TreeNode insertIntoBST(TreeNode root, int val) {

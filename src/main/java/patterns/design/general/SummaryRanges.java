@@ -9,6 +9,35 @@ import java.util.TreeMap;
  * // 1. If it's within 1 interval(No merge operation needed in this case)
  * // 2. If it's 1 less than left bound or 1 larger than right bound of 1 interval
  */
+/**
+ * https://leetcode.com/problems/data-stream-as-disjoint-intervals
+ * Problem: Maintain a data stream of integers and return them as sorted disjoint intervals.
+ *
+ * Approach 1: Brute Force - Store All Numbers + Rebuild (not implemented here)
+ * Algorithm:
+ *  - Keep a TreeSet (or boolean array) of all numbers added.
+ *  - addNum(val): add it to the set.
+ *  - getIntervals(): iterate the sorted numbers and group consecutive values into [start, end].
+ *  - Return the groups.
+ * Time: addNum O(log n), getIntervals O(n), Space: O(n)
+ * Why not enough: getIntervals rebuilds from every number instead of maintaining merged intervals.
+ *
+ * Approach 2: TreeMap of Start -> Interval
+ * Algorithm:
+ *  - sortedMap maps interval start -> Interval(start, end), sorted by start.
+ *  - addNum(val): return if val is already a start; get floor = lowerKey(val) and ceiling = higherKey(val).
+ *  - If floor ends at val - 1 and ceiling == val + 1, merge: extend floor's end to ceiling's end and remove ceiling.
+ *  - Else if val is inside or adjacent to floor, set floor.end = max(floor.end, val).
+ *  - Else if ceiling == val + 1, create Interval(val, ceiling end) and remove ceiling; otherwise insert Interval(val, val).
+ *  - getIntervals(): iterate sortedMap in order and output [start, end] pairs.
+ * Time: addNum O(log n), getIntervals O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Duplicate numbers must not change the intervals.
+ *  - A new value can merge two neighbours (floor.end + 1 == val == ceiling.start - 1).
+ *  - If the number of disjoint intervals is small, storing intervals is far cheaper than storing numbers.
+ *  - Frequent getIntervals calls favour caching the result list; concurrent adds need locking.
+ */
 public class SummaryRanges {
     TreeMap<Integer, Interval> sortedMap;
 

@@ -7,6 +7,40 @@ import java.util.Arrays;
  * <p>
  * https://www.techiedelight.com/pots-gold-game-dynamic-programming/
  */
+/**
+ * Problem: Two players alternately pick coins/pots from either end; maximise first player's total (or decide if player 1 can win).
+ * https://www.techiedelight.com/pots-gold-game-dynamic-programming/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Recursively let the current player pick the left or right end coin.
+ *  - The opponent then plays the best move, so the current player gets the minimum of the remaining options.
+ *  - Take the maximum of the two picks and compare totals at the end.
+ * Time: O(2^n), Space: O(n)
+ * Why not enough: the same remaining (i, j) range appears in many move orders.
+ *
+ * Method: optimalStrategy() / PredictTheWinner()   (Memoization)
+ * Algorithm:
+ *  - State: lookup/dp[i][j] = max score the current player gets from coins i..j.
+ *  - Base: i == j returns coin[i]; i + 1 == j returns max of the two.
+ *  - Transition: max(coin[i] + min(rec(i+2, j), rec(i+1, j-1)), coin[j] + min(rec(i+1, j-1), rec(i, j-2))) (opponent plays optimally).
+ *  - Answer: rec(0, n-1); PredictTheWinner returns playerA >= total - playerA.
+ * Time: O(n^2), Space: O(n^2)
+ *
+ * Method: PredictTheWinnerBottomUp()   (Tabulation)
+ * Algorithm:
+ *  - State: dp[i][j] = player 1's score from nums[i..j].
+ *  - Base: ranges with no valid sub-range use 0 for a, b, c.
+ *  - Transition: by length len, dp[i][j] = max(nums[i] + min(a, b), nums[j] + min(a, c)) with a = dp[i+1][j-1], b = dp[i+2][j], c = dp[i][j-2].
+ *  - Answer: player1Score = dp[0][n-1]; return player1Score >= total - player1Score.
+ * Time: O(n^2), Space: O(n^2)
+ *
+ * Follow-ups / Watch out:
+ *  - Alternative score-difference formulation dp[i][j] = max(nums[i] - dp[i+1][j], nums[j] - dp[i][j-1]) is simpler and O(n) space with a 1D array.
+ *  - Pitfall: PredictTheWinner returns true on a tie (player 1 wins ties).
+ *  - Follow-up: for an even number of piles with distinct sums Alice always wins (Stone Game), a math shortcut.
+ *  - Follow-up: return the sequence of optimal moves.
+ */
 public class OptimalStratergy {
     // Function to maximize the number of coins collected by a player,
     // assuming that opponent also plays optimally

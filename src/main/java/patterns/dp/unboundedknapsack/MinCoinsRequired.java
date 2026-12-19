@@ -5,6 +5,47 @@ package patterns.dp.unboundedknapsack;
 
 import java.util.Arrays;
 
+/**
+ * Problem: Fewest coins needed to make amount (unlimited coins), or -1 if impossible.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Recurse on the remaining amount.
+ *  - For each coin c <= amount compute 1 + solve(amount - c).
+ *  - Return the minimum over all coins; amount == 0 -> 0.
+ *  - Unreachable states return a large sentinel.
+ * Time: O(coins^amount), Space: O(amount) recursion stack
+ * Why not enough: exponential; amounts repeat so DP caches them.
+ *
+ * Approach 2: Memoization (coinChange / recursionUtil)
+ * Algorithm:
+ *  - State: cache[idx][amount] = min coins using coins[0..idx] to make amount.
+ *  - Base case: amount == 0 -> 0; amount < 0 or idx < 0 -> Integer.MAX_VALUE - 1 (impossible).
+ *  - Transition: min(1 + recursionUtil(idx, amount - coins[idx]), recursionUtil(idx-1, amount)).
+ *  - Answer = result, or -1 if it equals MAX_VALUE - 1.
+ * Time: O(n * amount), Space: O(n * amount)
+ *
+ * Approach 3: Tabulation (coinChangeTabulation)
+ * Algorithm:
+ *  - State: dp[i][j] = min coins using the first i coins to make j.
+ *  - Base case: dp[0][0] = 0; dp[0][j] = amount + 1 (impossible).
+ *  - Transition: dp[i][j] = min(dp[i-1][j], 1 + dp[i][j - coins[i-1]]) if j >= coins[i-1].
+ *  - Answer = dp[coins.length][amount], or -1 if it equals amount + 1.
+ * Time: O(n * amount), Space: O(n * amount)
+ *
+ * Approach 4: Space-Optimised DP (coinChangeSpaceOptimised)
+ * Algorithm:
+ *  - State: dp[a] = min coins to make a; filled with amount + 1, dp[0] = 0.
+ *  - For each coin and currentAmount >= coin: dp[currentAmount] = min(dp[currentAmount], 1 + dp[currentAmount - coin]).
+ *  - Answer = dp[amount], or -1 if dp[amount] > amount.
+ * Time: O(n * amount), Space: O(amount)
+ *
+ * Follow-ups / Watch out:
+ *  - Greedy (largest coin first) only works for special coin systems; DP is needed in general.
+ *  - Sentinel overflow: using MAX_VALUE + 1 overflows; the code uses MAX_VALUE - 1 or amount + 1.
+ *  - Return -1 when the amount is unreachable; amount == 0 returns 0.
+ *  - Recover the actual coins by recording the choice at each amount; BFS over amounts is an alternative.
+ */
 public class MinCoinsRequired {
 
     public int coinChange(int[] coins, int amount) {

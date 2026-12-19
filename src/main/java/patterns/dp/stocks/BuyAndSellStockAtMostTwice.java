@@ -1,7 +1,67 @@
 package patterns.dp.stocks;
 
 // https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/
-
+/**
+ * https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/
+ *
+ * Problem: Maximum profit with at most two buy-sell transactions.
+ *
+ * Method: maxProfit()
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Choose a split day i.
+ *  - Compute the best single transaction in days 0..i and in days i+1..n-1 with nested loops.
+ *  - Answer = max over i of the two sums.
+ * Time: O(n^2) (or O(n^3) naively), Space: O(1)
+ * Why not enough: re-scans each side; prefix/suffix arrays compute them once.
+ *
+ * Approach 2: Prefix/Suffix profit arrays
+ * Algorithm:
+ *  - profit1[i] = best profit from days 0..i (scan left to right tracking min price).
+ *  - profit2[i] = best profit from days i..n-1 (scan right to left tracking max price).
+ *  - Base case: profit1[0] = 0 and profit2[n-1] = 0.
+ *  - Answer = max over i of profit1[i] + profit2[i].
+ * Time: O(n), Space: O(n)
+ *
+ * Method: maxProfitRecursive()
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Recurse over the day with a holding flag and the remaining transactions (2).
+ *  - Not holding: buy or skip. Holding: sell (uses one transaction) or skip.
+ *  - Return the maximum profit.
+ * Time: O(2^n), Space: O(n) recursion stack
+ * Why not enough: overlapping (day, flag, txn) states; memoisation caps it at O(n * 2 * 3).
+ *
+ * Approach 2: Memoization (recursionHelper)
+ * Algorithm:
+ *  - State: dp[idx][canSell][txn] = best profit from day idx, holding flag canSell, txn transactions left.
+ *  - Base case: txn == 0 or idx >= prices.length -> 0.
+ *  - If not holding: max(-prices[idx] + rec(idx+1, 1, txn), rec(idx+1, 0, txn)); if holding: max(prices[idx] + rec(idx+1, 0, txn-1), rec(idx+1, 1, txn)).
+ *  - Answer = recursionHelper(prices, 0, 0, 2, dp).
+ * Time: O(n * 2 * 3), Space: O(n * 2 * 3)
+ *
+ * Method: maxProfitDP()
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Same take/skip recurrence as plain recursion on (day, holding, transactions left).
+ *  - Tabulation fills the same states bottom-up.
+ * Time: O(2^n), Space: O(n) recursion stack
+ * Why not enough: exponential without a table.
+ *
+ * Approach 2: Tabulation
+ * Algorithm:
+ *  - State: dp[i][k][0] = best profit on day i with at most k transactions and no stock held; dp[i][k][1] = while holding.
+ *  - Base case: i == 0 or k == 0 -> dp[i][k][0] = 0, dp[i][k][1] = -prices[i].
+ *  - Transition: dp[i][k][0] = max(dp[i-1][k][0], dp[i-1][k][1] + prices[i]); dp[i][k][1] = max(dp[i-1][k-1][0] - prices[i], dp[i-1][k][1]).
+ *  - Answer = dp[n-1][2][0].
+ * Time: O(n * k), Space: O(n * k)
+ *
+ * Follow-ups / Watch out:
+ *  - Generalises to K transactions (see StockBuySellKTransactions) and can be reduced to four O(1) variables (buy1, sell1, buy2, sell2).
+ *  - Profit from two transactions must not overlap; selling and buying on the same day is fine.
+ *  - Zero profit: if prices only fall, the answer is 0.
+ *  - The prefix/suffix method splits at a day; ensure both profit1[0] and profit2[n-1] base values are 0.
+ */
 class BuyAndSellStockAtMostTwice {
 
     /**

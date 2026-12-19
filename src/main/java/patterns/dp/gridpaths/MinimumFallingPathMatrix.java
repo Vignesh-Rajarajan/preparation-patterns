@@ -5,6 +5,40 @@ import java.util.Arrays;
 /**
  * https://leetcode.com/problems/minimum-falling-path-sum/
  */
+/**
+ * Problem: Minimum sum of a falling path that picks one element per row, moving to the same or an adjacent column.
+ * https://leetcode.com/problems/minimum-falling-path-sum/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - From each cell of the first row recursively move to the next row in column j-1, j or j+1.
+ *  - Add the cell values along the way.
+ *  - At the last row return the value; take the minimum over all starts and moves.
+ * Time: O(3^m * n), Space: O(m)
+ * Why not enough: the best suffix from (i, j) is recomputed along many paths.
+ *
+ * Method: minFallingPathSum()   (In-place Tabulation)
+ * Algorithm:
+ *  - State: matrix[i][j] = min falling path sum ending at (i, j).
+ *  - Base: first row unchanged.
+ *  - Transition: matrix[i][j] += min(matrix[i-1][j-1], matrix[i-1][j], matrix[i-1][j+1]) within bounds.
+ *  - Answer: min of the last row.
+ * Time: O(m * n), Space: O(1)
+ *
+ * Method: minFallingPathSumRecursion()   (Memoization)
+ * Algorithm:
+ *  - State: cache[i][j] = min falling path sum ending at (i, j).
+ *  - Base: column out of bounds returns MAX_VALUE; i == 0 returns matrix[0][j].
+ *  - Transition: matrix[i][j] + min(rec(i-1, j), rec(i-1, j-1), rec(i-1, j+1)).
+ *  - Answer: min of recursionUtil(m-1, j) over all columns j.
+ * Time: O(m * n), Space: O(m * n)
+ *
+ * Follow-ups / Watch out:
+ *  - Follow-up: Falling Path Sum II (no two adjacent rows may use the same column) needs the min and second min of each row to stay O(n^2).
+ *  - minFallingPathSum mutates the input matrix; copy it or use a rolling row if the caller needs the original.
+ *  - Pitfall: Integer.MAX_VALUE as an out-of-bounds sentinel can overflow when added to the cell value.
+ *  - Edge case: a 1 x 1 matrix, and a single row where the answer is the smallest element.
+ */
 public class MinimumFallingPathMatrix {
 
     public static int minFallingPathSum(int[][] matrix) {

@@ -7,6 +7,38 @@ import java.util.Queue;
  * https://leetcode.com/problems/surrounded-regions
  * https://leetcode.com/problems/number-of-enclaves
  */
+/**
+ * https://leetcode.com/problems/surrounded-regions
+ * Problem: Capture all 'O' regions that are completely surrounded by 'X' (not connected to the border).
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For each 'O' cell, run a DFS/BFS to collect its region.
+ *  - If any cell of the region is on the border, the region is safe; otherwise flip the entire region to 'X'.
+ *  - Repeat for every unvisited 'O'.
+ * Time: O(m*n), Space: O(m*n)
+ * Why not enough: also linear, but needs per-region storage and a border flag; marking border-connected cells first is simpler.
+ *
+ * Approach 2: Boundary BFS (solve)
+ * Algorithm:
+ *  - Scan the board; border 'O' cells are marked '1' and offered to the queue.
+ *  - Poll each Pair and mark adjacent 'O' cells (in dirs) as '1', enqueueing them.
+ *  - Final pass: '1' becomes 'O' (safe) and remaining 'O' becomes 'X'.
+ * Time: O(m*n), Space: O(m*n)
+ *
+ * Approach 3: Boundary DFS (solveDFS)
+ * Algorithm:
+ *  - For every border 'O' call boundaryDFS, which marks connected 'O' cells as 'A'.
+ *  - Recurse in 4 directions while the cell is 'O'.
+ *  - Final pass: 'A' becomes 'O' and remaining 'O' becomes 'X'.
+ * Time: O(m*n), Space: O(m*n)
+ *
+ * Follow-ups / Watch out:
+ *  - Use a temporary marker ('1' or 'A') so safe cells are not confused with surrounded ones.
+ *  - Diagonal neighbours do not connect regions (4-directional).
+ *  - Boards with fewer than 3 rows or columns have nothing to capture.
+ *  - Recursive DFS risks stack overflow on large boards - the BFS variant avoids it.
+ */
 public class SurroundedRegions {
 
     // since we want to exclude all the 'O's that are connected to the boundary, we can start from the boundary and do a BFS/DFS

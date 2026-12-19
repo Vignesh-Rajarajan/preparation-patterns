@@ -3,6 +3,41 @@ package patterns.dp;
 /**
  * https://leetcode.com/problems/minimum-swaps-to-make-sequences-increasing/
  */
+/**
+ * Problem: Minimum swaps at same indices to make both arrays A and B strictly increasing.
+ * https://leetcode.com/problems/minimum-swaps-to-make-sequences-increasing/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - At each index i decide whether to swap A[i] and B[i] or not.
+ *  - Only continue if both arrays stay strictly increasing against the previous kept values.
+ *  - Add 1 for a swap and take the minimum over all valid decision sequences.
+ * Time: O(2^n), Space: O(n)
+ * Why not enough: only the swapped/not-swapped state of the previous index matters, so exponential branching repeats the same states.
+ *
+ * Method: minSwapTopDown()   (Memoization)
+ * Algorithm:
+ *  - State: dp[i][swapped] = min swaps for indices i.. given whether index i is swapped (prevA/prevB track the last kept values).
+ *  - Base: i == A.length returns 0.
+ *  - Transition: no swap if A[i] > prevA && B[i] > prevB; swap (+1) if B[i] > prevA && A[i] > prevB; take the min.
+ *  - Answer: minSwapHelper(A, B, 0, -1, -1, 0).
+ * Time: O(n), Space: O(n)
+ *
+ * Method: minSwap()   (Tabulation)
+ * Algorithm:
+ *  - State: noSwap[i] / swap[i] = min swaps so that prefix up to i is increasing without / with swapping index i.
+ *  - Base: noSwap[0] = 0, swap[0] = 1.
+ *  - Transition: if A[i] > A[i-1] && B[i] > B[i-1]: noSwap[i] = noSwap[i-1], swap[i] = swap[i-1] + 1.
+ *  - If A[i] > B[i-1] && B[i] > A[i-1]: noSwap[i] = min(noSwap[i], swap[i-1]), swap[i] = min(swap[i], noSwap[i-1] + 1).
+ *  - Answer: min(noSwap[n-1], swap[n-1]).
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Space optimise the tabulation to two rolling variables (noSwap, swap) for O(1) space.
+ *  - Pitfall: the problem guarantees a solution exists, but the constant MAX must exceed n; it is used as infinity.
+ *  - Follow-up: return which indices to swap by backtracking through noSwap / swap choices.
+ *  - Edge case: single element returns 0; the initial prev values are -1 so values must be non-negative.
+ */
 public class MinSwapsToMakeArrayIncreasing {
     Integer[][] dp;
     final int MAX = 10_000;

@@ -4,6 +4,31 @@ import java.util.HashSet;
 import java.util.Set;
 
 
+/**
+ * Problem: Clean every reachable cell of an unknown room using only the robot API (move, turn, clean).
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Without map access, the robot could be driven by random moves and cleaned until all cells appear covered.
+ *  - Better brute force: always try all 4 headings from every cell without a visited set.
+ *  - Clean the current cell each time it is entered.
+ * Time: unbounded or exponential (revisits cells), Space: O(path length)
+ * Why not enough: without a visited set the robot can loop forever; DFS tracks coordinates relative to the start so every cell is visited once.
+ *
+ * Approach 2: DFS Backtracking
+ * Algorithm:
+ *  - backtrack(r, c, d) marks "r,c" in visited and calls robot.clean().
+ *  - For i in 0..3, compute newD = (d + i) % 4 and the next cell using DIRECTIONS[newD].
+ *  - If the cell is unvisited and robot.move() succeeds, recurse, then goBack() (turn 180, move, turn 180).
+ *  - Call robot.turnRight() each iteration to face the next direction.
+ * Time: O(N - M) where N = cells, M = obstacles, Space: O(N - M)
+ *
+ * Follow-ups / Watch out:
+ *  - The robot has no absolute coordinates; use positions relative to the starting cell (0, 0) and start direction 0.
+ *  - Backtracking must physically move the robot back and restore its heading (turn 180, move, turn 180).
+ *  - Obstacle cells are discovered only by a failed move(); do not mark them visited incorrectly.
+ *  - Rooms with disconnected pockets cannot be cleaned; only the reachable component is.
+ */
 public class RoboCleaner {
     // Standard directions: 0: up, 1: right, 2: down, 3: left
     private static final int[][] DIRECTIONS = {{-1, 0}, {0, 1}, {1, 0}, {0, -1}};

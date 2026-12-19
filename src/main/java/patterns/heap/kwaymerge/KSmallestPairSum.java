@@ -13,19 +13,45 @@ import java.util.PriorityQueue;
  * Some observations: For every numbers in nums1, its best partner(yields min sum) always strats from nums2[0] since arrays are all sorted;
  * And for a specific number in nums1, its next candidate sould be [this specific number] + nums2[current_associated_index + 1], unless out of boundary;)
  */
+/**
+ * https://leetcode.com/problems/find-k-pairs-with-smallest-sums/
+ * Problem: Return the k pairs (one from each sorted array) with the smallest sums.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Generate every pair (nums1[i], nums2[j]) with its sum.
+ *  - Sort all pairs by sum.
+ *  - Return the first k pairs.
+ * Time: O(m*n log(m*n)), Space: O(m*n)
+ * Why not enough: builds all m*n pairs; the heap only ever holds about k candidates.
+ *
+ * Approach 2: Min-Heap (k-way merge)
+ * Algorithm:
+ *  - Push {nums1[i] + nums2[0], i, 0} into pq for i < min(k, nums1.length).
+ *  - Remove the smallest peek and add [nums1[i], nums2[j]] to ans.
+ *  - If j < nums2.length - 1, push the next pair {nums1[i] + nums2[j + 1], i, j + 1}.
+ *  - Repeat until k pairs are collected or pq is empty.
+ * Time: O(k log k), Space: O(k)
+ *
+ * Follow-ups / Watch out:
+ *  - Empty nums1/nums2: the code reads nums2[0] directly, so guard against empty arrays.
+ *  - If k > m*n return all pairs; the loop ends when the heap is empty.
+ *  - Fixed: the heap key is a long sum, so large values do not overflow int.
+ *  - Equal values still form distinct pairs by index; the output order among equal sums is arbitrary.
+ */
 public class KSmallestPairSum {
     public List<List<Integer>> kSmallestPairs(int[] nums1, int[] nums2, int k) {
-        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> a[0] - b[0]);
+        PriorityQueue<long[]> pq = new PriorityQueue<>((a, b) -> Long.compare(a[0], b[0]));
         for (int i = 0; i < nums1.length && i < k; i++) {
-            pq.add(new int[]{nums1[i] + nums2[0], i, 0});
+            pq.add(new long[]{(long) nums1[i] + nums2[0], i, 0});
         }
         List<List<Integer>> ans = new LinkedList<>();
         while (!pq.isEmpty() && k > 0) {
-            int[] peek = pq.remove();
-            int i = peek[1], j = peek[2];
+            long[] peek = pq.remove();
+            int i = (int) peek[1], j = (int) peek[2];
             ans.add(List.of(nums1[i], nums2[j]));
             if (j < nums2.length - 1)
-                pq.add(new int[]{nums1[i] + nums2[j + 1], i, j + 1});
+                pq.add(new long[]{(long) nums1[i] + nums2[j + 1], i, j + 1});
             k--;
         }
         return ans;

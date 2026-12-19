@@ -3,6 +3,23 @@ package patterns.bitmanipulation;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Problem: Return all subsets (the power set) of an array of distinct integers.
+ *
+ * Approach 1: Brute Force (Bitmask Enumeration)
+ * Algorithm:
+ *  - Iterate i from 0 to (1 << n) - 1; each i is a mask of chosen elements.
+ *  - For each i, create an empty list in and iterate j from 0 to n-1.
+ *  - If (i & (1 << j)) != 0, add nums[j] to in.
+ *  - Add in to result and return result.
+ * Time: O(n * 2^n), Space: O(n * 2^n)
+ *
+ * Follow-ups / Watch out:
+ *  - Follow-up: array with duplicates (Subsets II) - sort then skip duplicates in backtracking; a bitmask enumeration would produce duplicate subsets.
+ *  - Edge: empty array returns [[]]; the bitmask approach limits n to about 30 (1 << n overflow for int).
+ *  - Variation: only subsets of size k or with a given sum - backtracking with pruning beats full enumeration.
+ *  - Order of output differs between bitmask and DFS backtracking; check what the interviewer expects.
+ */
 public class Subset {
 
     public List<List<Integer>> subsets(int[] nums) {

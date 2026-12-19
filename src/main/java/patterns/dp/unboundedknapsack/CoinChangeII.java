@@ -1,6 +1,42 @@
 package patterns.dp.unboundedknapsack;
 
 // https://leetcode.com/problems/coin-change-2/
+/**
+ * https://leetcode.com/problems/coin-change-2/
+ *
+ * Problem: Count the number of combinations of coins that make up amount (unlimited coins of each kind).
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Recurse over coin index and the remaining amount.
+ *  - Use the current coin (stay on the same coin, amount - coin) or skip it (move to the previous coin).
+ *  - amount == 0 -> 1 way; amount < 0 or no coins left -> 0.
+ *  - Return the sum of the two branches.
+ * Time: O(2^(amount + n)), Space: O(amount) recursion stack
+ * Why not enough: exponential; (coin, amount) states repeat.
+ *
+ * Approach 2: Memoization (change / recursionUtil)
+ * Algorithm:
+ *  - State: cache[idx][amount] = combinations using coins[0..idx] to make amount.
+ *  - Base case: amount < 0 -> 0; idx < 0 -> 1 if amount == 0 else 0.
+ *  - Transition: include = recursionUtil(idx, amount - coins[idx]) (stay on same coin) + exclude = recursionUtil(idx-1, amount).
+ *  - Answer = recursionUtil(coins.length-1, amount).
+ * Time: O(n * amount), Space: O(n * amount)
+ *
+ * Approach 3: Space-Optimised DP (changeOptimised)
+ * Algorithm:
+ *  - State: dp[a] = number of combinations that make amount a; base case dp[0] = 1.
+ *  - Loop coins in the outer loop so each combination is counted once (no permutations).
+ *  - For each coin and currentAmount >= coin: dp[currentAmount] += dp[currentAmount - coin].
+ *  - Answer = dp[amount].
+ * Time: O(n * amount), Space: O(amount)
+ *
+ * Follow-ups / Watch out:
+ *  - Combinations vs permutations: coins in the outer loop counts each multiset once; amount outer loop counts ordered sequences (Combination Sum IV).
+ *  - amount == 0 returns 1 (empty selection).
+ *  - Counts can overflow int on large inputs; the problem usually guarantees fit.
+ *  - Printing all combinations requires backtracking and is exponential.
+ */
 public class CoinChangeII {
     public int change(int amount, int[] coins) {
         Integer[][] cache = new Integer[coins.length][amount + 1];

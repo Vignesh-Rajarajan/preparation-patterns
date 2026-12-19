@@ -15,6 +15,32 @@ import java.util.Set;
  * this problem can be asked as Min time taken to burn a binary tree starting from target node
  * https://www.geeksforgeeks.org/minimum-time-to-burn-a-tree-starting-from-a-leaf-node/
  */
+/**
+ * https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/
+ * Problem: Return all node values that are exactly K edges away from the target node.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For every node in the tree run a BFS/DFS over the undirected tree (children plus parent).
+ *  - Compute its distance to the target.
+ *  - Add the node to the answer if the distance equals K.
+ * Time: O(n^2), Space: O(n)
+ * Why not enough: it repeats a full search per node; one parent map plus a single BFS from target does it once.
+ *
+ * Approach 2: Parent Map + BFS
+ * Algorithm:
+ *  - buildParentMap() does a DFS storing each node's parent in parentsMap.
+ *  - Start BFS from target with a visited set so we never go back.
+ *  - For every node in the current level add unvisited left, right and parent to the queue q.
+ *  - Increase level after each BFS layer; when level == K the queue holds the answer, buildResult(q) returns it.
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - K = 0 returns just the target; K larger than the tree reach returns an empty list.
+ *  - The visited set is mandatory because the parent edge lets BFS walk back.
+ *  - Space can drop to O(h) by walking up the ancestors and collecting depth K - d down the other side.
+ *  - Node values should be unique, or the target should be passed as a node reference.
+ */
 public class NodesAtDistanceK {
 
     public List<Integer> distanceK(TreeNode root, TreeNode target, int K) {

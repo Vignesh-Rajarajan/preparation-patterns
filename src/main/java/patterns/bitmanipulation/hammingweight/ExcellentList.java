@@ -5,6 +5,33 @@ import java.util.HashSet;
 import java.util.Set;
 
 // https://leetcode.com/problems/number-of-excellent-pairs/
+/**
+ * https://leetcode.com/problems/number-of-excellent-pairs/
+ * Problem: Count distinct pairs (a, b) from nums where bitCount(a OR b) + bitCount(a AND b) >= k.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Dedupe nums into a set (pairs are over distinct values).
+ *  - For every ordered pair (a, b) in the set, compute bitCount(a | b) + bitCount(a & b).
+ *  - If the sum >= k, increment the answer.
+ *  - Return the answer.
+ * Time: O(n^2), Space: O(n)
+ * Why not enough: n can be 10^5, so n^2 pairs is too slow; only the set-bit counts matter, so bucket by bitCount.
+ *
+ * Approach 2: Set Bit Count Buckets
+ * Algorithm:
+ *  - Dedupe nums into a set, since pairs are over distinct values.
+ *  - For each a in set, increment count[Integer.bitCount(a)].
+ *  - Use the identity bits(OR) + bits(AND) = bits(a) + bits(b).
+ *  - For each i and j in 1..29, if i + j >= k add count[i] * count[j] to result.
+ *  - Return result.
+ * Time: O(n + 30^2), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Edge: (a, a) is a valid pair if 2 * bitCount(a) >= k; ordered pairs (a, b) and (b, a) both count.
+ *  - Pitfall: answer needs long (up to ~10^10); duplicates in nums must be removed first.
+ *  - Follow-up: k larger than 60 returns 0; bucket loop can use prefix sums of counts to avoid the 30 x 30 loop.
+ */
 public class ExcellentList {
     /**
      https://leetcode.com/problems/number-of-excellent-pairs/solutions/2370663/c-logic-explained-with-pictures/

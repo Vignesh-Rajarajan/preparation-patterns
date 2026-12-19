@@ -4,6 +4,41 @@ import patterns.linkedlist.Node;
 
 import patterns.linkedlist.ListNode;
 
+/**
+ * Problem: Swap every two adjacent nodes of the list.
+ *
+ * Method: reversePairs()
+ * Brute Force (not implemented here):
+ *  - Copy the values into an array, swap each adjacent pair and write the values back.
+ * Time: O(n), Space: O(n)
+ * Why not enough: extra array and rewrites values; relinking uses O(1) space.
+ * Approach 1: Iterative with Dummy Node
+ * Algorithm:
+ *  - Create dummy -> head and set current = dummy.
+ *  - While current.next and current.next.next exist, take first, second and third = second.next.
+ *  - Rewire: current.next = second, first.next = third, second.next = first.
+ *  - Move current = first; return dummy.next.
+ * Time: O(n), Space: O(1)
+ *
+ * Method: reversePairsRec()
+ * Brute Force (not implemented here):
+ *  - Same value-copy-and-swap approach.
+ * Time: O(n), Space: O(n)
+ * Why not enough: extra array; the recursion adds O(n) stack.
+ * Approach 2: Recursion
+ * Algorithm:
+ *  - Base case: head == null or head.next == null returns head.
+ *  - Keep next = head.next and temp = head.next.next.
+ *  - Point next.next = head and set head = next.
+ *  - Attach the rest: head.next.next = reversePairsRec(temp); return head.
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Swap nodes, not values (the usual constraint); a dummy head simplifies the first pair.
+ *  - Odd length leaves the last node in place; empty and single-node lists return as is.
+ *  - Recursion depth n/2: use the iterative method for long lists.
+ *  - Generalises to reversing in groups of k (see ReverseKBlockNode).
+ */
 public class ReversePairsNode {
     public ListNode reversePairs(ListNode head) {
         if (head == null) return head;

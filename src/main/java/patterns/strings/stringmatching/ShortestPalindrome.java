@@ -1,6 +1,33 @@
 package patterns.strings.stringmatching;
 
 //https://leetcode.com/problems/shortest-palindrome/
+/**
+ * https://leetcode.com/problems/shortest-palindrome/
+ * Problem: Add characters only at the front of s to make the shortest possible palindrome.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Try prefix lengths from n down to 1.
+ *  - Check whether s[0..len-1] is a palindrome.
+ *  - On the first success, reverse the remaining suffix and prepend it.
+ *  - Return the result.
+ * Time: O(n^2), Space: O(n)
+ * Why not enough: each prefix check is linear; hashing or KMP finds the longest palindromic prefix in linear time.
+ *
+ * Approach 2: Rolling Hash for Longest Palindromic Prefix
+ * Algorithm:
+ *  - Keep prefix (forward hash) and suffix (reverse hash) with base = 29, power and mod = 1e9+7.
+ *  - For each i, update prefix = prefix * base + c and suffix = suffix + c * power, then power = power * base.
+ *  - When prefix == suffix, s[0..i] is a palindrome so set lastIndex = i.
+ *  - Take nonPalindromeSuffix = s.substring(lastIndex + 1) and reverse it into reversedSuffix.
+ *  - Return reversedSuffix + s.
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Equivalent trick: KMP prefix table on s + '#' + reverse(s).
+ *  - Rolling hash can have collisions - a second modulus or verification makes it safe.
+ *  - Empty and single character strings are already palindromes.
+ */
 public class ShortestPalindrome {
     //https://youtu.be/niOT-FK1RH8
     //

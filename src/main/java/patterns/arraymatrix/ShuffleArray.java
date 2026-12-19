@@ -5,6 +5,27 @@ import java.util.Random;
 
 /**
  * https://leetcode.com/problems/shuffle-an-array/
+ * Problem: Support reset() to the original array and shuffle() to return a uniformly random permutation.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Copy the array into a list.
+ *  - Repeat n times: pick a random index in the list, remove that element and append it to the result.
+ * Time: O(n^2) (list removal), Space: O(n)
+ * Why not enough: list removal makes it quadratic; Fisher-Yates swaps in O(n).
+ *
+ * Approach 2: Fisher-Yates Shuffle
+ * Algorithm:
+ *  - Keep the original in nums; reset() simply returns nums.
+ *  - In shuffle(), copy nums into a with Arrays.copyOfRange.
+ *  - For j from 1 to a.length-1, pick i = random.nextInt(j + 1).
+ *  - Swap a[i] and a[j]; return a.
+ * Time: O(n) per shuffle, Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Pitfall: using random.nextInt(n) for every swap (instead of j + 1) gives a biased distribution.
+ *  - reset() returns the same array reference the caller passed in; defensively copy if the caller may mutate it.
+ *  - Verify uniformity: each of the n! permutations must have probability 1 / n!.
  */
 public class ShuffleArray {
 

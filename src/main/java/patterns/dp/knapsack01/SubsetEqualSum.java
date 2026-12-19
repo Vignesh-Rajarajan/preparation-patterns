@@ -2,6 +2,40 @@ package patterns.dp.knapsack01;
 
 // https://www.geeksforgeeks.org/problems/subset-sum-problem-1611555638
 // tricky tabulation condition
+/**
+ * Problem: Check whether some subset of arr sums to exactly sum.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Recurse over the array from index 0 with the remaining sum.
+ *  - At each element choose to take it (sum - arr[idx]) or skip it.
+ *  - If the remaining sum is 0 return true; if elements run out or the sum goes negative return false.
+ *  - Return true if either branch succeeds.
+ * Time: O(2^n), Space: O(n) recursion stack
+ * Why not enough: exponential; (index, sum) repeats and fits an O(n * sum) table.
+ *
+ * Approach 2: Memoization (isSubsetSum / recursionUtil)
+ * Algorithm:
+ *  - State: cache[idx][sum] = can arr[idx..] form sum.
+ *  - Base case: idx >= arr.length or sum <= 0 -> return sum == 0.
+ *  - Transition: with = solve(idx+1, sum - arr[idx]); without = solve(idx+1, sum).
+ *  - Answer = with || without from (0, sum).
+ * Time: O(n * sum), Space: O(n * sum)
+ *
+ * Approach 3: Tabulation (isSubsetSum(N, arr, sum))
+ * Algorithm:
+ *  - State: dp[i][j] = true if a subset of arr[0..i] sums to j.
+ *  - Base case: dp[i][0] = true; dp[0][arr[0]] = true if arr[0] <= sum.
+ *  - Transition: dp[i][j] = dp[i-1][j] || dp[i-1][j - arr[i]] (if arr[i] <= j).
+ *  - Answer = dp[N-1][sum].
+ * Time: O(N * sum), Space: O(N * sum)
+ *
+ * Follow-ups / Watch out:
+ *  - Sum == 0 is always true (empty subset); the memo base case returns sum == 0 once idx or sum is exhausted.
+ *  - Space-optimise to a 1D boolean array iterated from sum down to arr[i].
+ *  - Zeros and negative numbers need care: negatives break the non-negative sum indexing.
+ *  - Count variant (CountSubsetSumEqualToK) and min-difference variant (MinimumSubsetSum) reuse the same table.
+ */
 public class SubsetEqualSum {
 
     static boolean isSubsetSum(int[] arr, int sum) {

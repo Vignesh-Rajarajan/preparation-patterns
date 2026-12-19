@@ -5,6 +5,32 @@ import java.util.Deque;
 
 // s = "3[a2[c]]", return "accaccacc".
 // s = "2[abc]3[cd]ef", return "abcabccdcdcdef".
+/**
+ * Problem: Decode strings of the form k[encoded_string], including nested ones.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Find the first "]" and its matching "[" before it.
+ *  - Read the number before "[" and the string inside.
+ *  - Replace "k[str]" with str repeated k times.
+ *  - Repeat until no brackets remain.
+ * Time: O(n * output), Space: O(output)
+ * Why not enough: Repeated string rebuilds are expensive; stacks decode in one pass.
+ *
+ * Approach 2: Stack (count stack + string stack)
+ * Algorithm:
+ *  - On a digit, build num and push it to countStack.
+ *  - On "[", push the current result to characterStack and start a fresh StringBuilder.
+ *  - On "]", pop the previous string and tempCount; result = previous + result repeated tempCount times.
+ *  - On a letter, append it to result; return result at the end.
+ * Time: O(output length), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Counts may have multiple digits, e.g. "12[a]".
+ *  - Nested patterns like "3[a2[c]]" need a stack or recursion.
+ *  - Letters appear outside of brackets as well.
+ *  - Output length can be large.
+ */
 public class DecodeString {
     public static String decodeString(String s) {
         if (s == null)

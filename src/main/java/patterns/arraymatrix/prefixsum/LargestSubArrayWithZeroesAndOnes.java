@@ -7,6 +7,32 @@ import java.util.HashMap;
  * Given an array containing only 0s and 1s, find the largest subarray which contains equal no of 0s and 1s.
  * Expected time complexity is O(n).
  */
+/**
+ * Problem: Find the largest sub-array of a 0/1 array that has equal numbers of 0s and 1s.
+ * https://www.geeksforgeeks.org/largest-subarray-with-equal-number-of-0s-and-1s/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Iterate through the array with an index i from 0 to n-1.
+ *  - For each i, extend j from i to n-1, counting zeros and ones in arr[i..j].
+ *  - When the counts are equal, update maxLength with j - i + 1.
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: expected O(n); mapping 0 to -1 turns it into a zero-sum search solvable with a hash map.
+ *
+ * Approach 2: Prefix Sum + Hash Map
+ * Algorithm:
+ *  - Replace every 0 in arr with -1 so an equal count means a zero-sum sub-array.
+ *  - Iterate i, accumulating sum; if sum == 0 the prefix [0..i] qualifies, so maxLength = i + 1.
+ *  - If sum was seen before in map, the span from map.get(sum)+1 to i qualifies; update maxLength and endingIndex.
+ *  - Otherwise store the first index of sum in map; finally restore arr and return maxLength.
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Only the first occurrence of each prefix sum is stored, otherwise the span would shrink.
+ *  - No valid sub-array returns 0 (endingIndex stays -1, so the printed range is meaningless).
+ *  - The method mutates the input and restores it afterwards; avoid this by using a +1/-1 delta directly while summing.
+ *  - Variation: equal counts of three symbols, or 2D largest square/rectangle with equal 0s and 1s.
+ */
 class LargestSubArrayWithZeroesAndOnes {
     /**
      * The concept of taking cumulative sum, taking 0’s as -1 will help us in optimising the approach.

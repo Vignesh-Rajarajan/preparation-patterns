@@ -5,6 +5,35 @@ import java.util.*;
 /**
  * https://leetcode.com/problems/find-all-anagrams-in-a-string/
  */
+/**
+ * https://leetcode.com/problems/find-all-anagrams-in-a-string/
+ *
+ * Problem: Return all start indices of anagrams of p in s.
+ *
+ * Method: findAnagramsBrute()
+ * Approach 1: Brute Force (sort and compare)
+ * Algorithm:
+ *  - Sort p into sortedP.
+ *  - For each i from 0 to n - m, take sub = s.substring(i, i + m).
+ *  - Sort sub and compare it to sortedP.
+ *  - If equal, add i to result.
+ * Time: O(n * m log m), Space: O(m)
+ *
+ * Method: findAnagrams()
+ * Approach 2: Sliding Window (frequency map + counter)
+ * Algorithm:
+ *  - Build map of char counts of p; counter = map.size().
+ *  - Extend end: decrement map[s.charAt(end)] if present, counter-- when it reaches 0.
+ *  - While counter == 0, if end - start == p.length() add start to result.
+ *  - Undo s.charAt(start) in map (counter++ if count > 0) and start++.
+ * Time: O(n), Space: O(k)
+ *
+ * Follow-ups / Watch out:
+ *  - p longer than s returns an empty list immediately.
+ *  - Characters outside a-z (uppercase, unicode) are fine with the map version but would break an int[26] variant.
+ *  - Overlapping anagrams must all be reported (e.g. s = "abab", p = "ab" gives 0, 1, 2).
+ *  - Fixed-size window of p.length() with a matches counter is an alternative to the shrink loop.
+ */
 public class FindAllAnagram {
     public static List<Integer> findAnagrams(String s, String p) {
         Map<Character, Integer> map = new HashMap<>();

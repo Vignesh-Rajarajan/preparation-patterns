@@ -14,6 +14,41 @@ import java.util.Set;
  * Explanation: The longest consecutive elements sequence is [1, 2, 3, 4].
  * Therefore its length is 4.
  */
+/**
+ * Problem: Find the length of the longest run of consecutive integers in an unsorted array.
+ *
+ * Brute Force (all methods, not implemented here):
+ * Algorithm:
+ *  - For each number x in nums, set len = 1 and check whether x + 1 exists by scanning the array.
+ *  - While x + len exists, increment len (each check is a linear scan).
+ *  - Track the maximum len over all starting numbers.
+ * Time: O(n^3) worst case, Space: O(1)
+ * Why not enough: linear lookups per step; a hash set makes lookups O(1) and sorting avoids lookups entirely.
+ *
+ * Method: longestConsecutive()
+ * Approach 1: Hash Set Expansion
+ * Algorithm:
+ *  - Load all nums into set.
+ *  - For each i, walk left with set.contains(--num), counting and removing entries.
+ *  - Reset num = i and walk right with set.contains(++num) likewise.
+ *  - Update max = max(max, count) and return max.
+ * Time: O(n), Space: O(n)
+ *
+ * Method: longestConsecutiveSorting()
+ * Approach 2: Sorting
+ * Algorithm:
+ *  - Sort nums.
+ *  - Iterate i, skipping equal neighbours (nums[i] == nums[i+1]).
+ *  - If nums[i] + 1 == nums[i+1] increment currentStreak; else update longestStreak and reset currentStreak = 1.
+ *  - Return max(longestStreak, currentStreak).
+ * Time: O(n log n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Empty array returns 0; a single element returns 1.
+ *  - Duplicates must not extend a streak (hence the nums[i] != nums[i+1] guard and the set).
+ *  - Cleaner O(n) variant: only start counting at x when x - 1 is absent from the set.
+ *  - Sorting version mutates the input; Integer.MIN_VALUE / MAX_VALUE neighbours can overflow with num - 1 or num + 1 in some variants.
+ */
 class LongestConsequtiveSequence {
 
     public int longestConsecutive(int[] nums) {

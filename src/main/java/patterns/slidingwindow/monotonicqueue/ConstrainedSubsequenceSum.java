@@ -3,6 +3,35 @@ package patterns.slidingwindow.monotonicqueue;
 import java.util.ArrayDeque;
 import java.util.PriorityQueue;
 
+/**
+ * Problem: Maximum sum of a non-empty subsequence where consecutive chosen indices differ by at most k.
+ *
+ * Method: constrainedSubsetSum()
+ * Approach 1: Monotonic Deque (DP + Sliding Window Maximum)
+ * Algorithm:
+ *  - Keep deque of {bestSum, index} pairs with sums in decreasing order.
+ *  - For each i, remove from the front while deque.peekFirst()[1] < i - k (out of range).
+ *  - cur = nums[i] + (front sum if deque not empty, else 0); update max = Math.max(max, cur).
+ *  - If cur > 0, pop from the back while deque.peekLast()[0] <= cur, then addLast({cur, i}).
+ * Time: O(n), Space: O(k)
+ *  - Brute force (not implemented here): dp[i] = nums[i] + max(0, best dp[j] for j in [i - k, i - 1]) found by scanning all k previous states for every i. Time: O(n * k), Space: O(n).
+ *
+ * Method: constrainedSubsetSumHeap()
+ * Approach 2: Max Heap (DP + Priority Queue)
+ * Algorithm:
+ *  - Seed maxHeap with {nums[0], 0}; res = nums[0].
+ *  - For each i, poll from maxHeap while i - maxHeap.peek()[1] > k (too far back).
+ *  - curMax = Math.max(nums[i], nums[i] + maxHeap.peek()[0]); update res.
+ *  - Offer {curMax, i} to the heap.
+ * Time: O(n log n), Space: O(n)
+ *  - Brute force (not implemented here): same dp recurrence, but the best previous dp is found by a linear scan of the last k entries instead of a heap. Time: O(n * k), Space: O(n).
+ *
+ * Follow-ups / Watch out:
+ *  - All numbers negative: the answer is the largest single element (subsequence must be non-empty), so never start from 0.
+ *  - k == 1 degenerates to Kadane (contiguous subarray); k >= n means no distance limit at all.
+ *  - Return the subsequence itself? Store a parent index per dp state and walk back from the best end.
+ *  - Deque version stores only positive sums; a negative or zero dp is never worth extending from.
+ */
 public class ConstrainedSubsequenceSum {
     public int constrainedSubsetSum(int[] nums, int k) {
         int max = nums[0];

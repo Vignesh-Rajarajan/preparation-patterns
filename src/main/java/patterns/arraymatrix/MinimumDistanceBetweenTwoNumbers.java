@@ -1,6 +1,5 @@
 package patterns.arraymatrix;
 
-
 /*
 https://www.geeksforgeeks.org/find-the-minimum-distance-between-two-numbers/
 
@@ -15,8 +14,31 @@ and 2 is 1.
 Explanation:3 is at index 7 and 2 is at
 index 6, so the distance is 1
 */
-
-
+/**
+ * https://www.geeksforgeeks.org/find-the-minimum-distance-between-two-numbers/
+ * Problem: In an unsorted array (duplicates allowed) find the minimum index distance between x and y.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Iterate i from 0 to n-2.
+ *  - For each i with arr[i] == x, scan j from i+1 to n-1 for arr[j] == y (and the symmetric case x after y).
+ *  - Track minDist over all such pairs.
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: quadratic; remembering the last index of each value gives one pass.
+ *
+ * Approach 2: Single Pass tracking Last Seen Indices
+ * Algorithm:
+ *  - Keep xIndex and yIndex (last positions of x and y) and minDist = Integer.MAX_VALUE.
+ *  - For each i, if arr[i] == x set xIndex = i; if arr[i] == y set yIndex = i.
+ *  - When both are set, update minDist = Math.min(minDist, Math.abs(xIndex - yIndex)).
+ *  - Return -1 if minDist was never updated, else minDist.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - If x == y, the one-pass code overwrites both indexes and never finds a distance; define the expected behaviour.
+ *  - Repeated queries on the same array: precompute position lists per value and merge two sorted lists.
+ *  - Neither value present: return -1 (not Integer.MAX_VALUE).
+ */
 class MinimumDistanceBetweenTwoNumbers {
 
     int minDist(int arr[], int n, int x, int y) {

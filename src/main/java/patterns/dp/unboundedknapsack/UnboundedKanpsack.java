@@ -1,5 +1,46 @@
 package patterns.dp.unboundedknapsack;
 
+/**
+ * Problem: Maximise total value in a knapsack of capacity W where each item can be used unlimited times.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Recurse over item index and the remaining capacity.
+ *  - Take the item (add val, reduce capacity, stay on the same index) or skip it (idx - 1).
+ *  - Base case: no items or no capacity -> 0.
+ *  - Return the max of the two.
+ * Time: O(2^(N + W)), Space: O(N + W) recursion stack
+ * Why not enough: exponential; (item, capacity) repeats.
+ *
+ * Approach 2: Tabulation (unboundedKanpscakTabulation)
+ * Algorithm:
+ *  - State: dp[i][w] = max value using items 0..i with capacity w.
+ *  - Base case: dp[0][w] = (w / wt[0]) * val[0] if wt[0] <= w.
+ *  - Transition: dp[i][w] = max(dp[i-1][w], val[i] + dp[i][w - wt[i]]) if wt[i] <= w.
+ *  - Answer = dp[N-1][W].
+ * Time: O(N * W), Space: O(N * W)
+ *
+ * Approach 3: Space-Optimised DP (unboundedKnapsackSpace)
+ * Algorithm:
+ *  - State: dp[i] = max value with capacity i.
+ *  - For each capacity i and item j with wt[j] <= i: dp[i] = max(dp[i], dp[i - wt[j]] + val[j]).
+ *  - Answer = dp[W].
+ * Time: O(n * W), Space: O(W)
+ *
+ * Approach 4: Memoization (unboundedKanpscakRecursion / recursionUtil)
+ * Algorithm:
+ *  - State: cache[idx][weight] = max value using items 0..idx with remaining capacity weight.
+ *  - Base case: idx < 0 or weight <= 0 -> 0.
+ *  - Transition: with = val[idx] + rec(idx, weight - wt[idx]) (stay on same item); without = rec(idx-1, weight).
+ *  - Answer = max(with, without) from (N-1, W).
+ * Time: O(N * W), Space: O(N * W)
+ *
+ * Follow-ups / Watch out:
+ *  - Unbounded vs 0/1: unbounded stays on the same item (dp[i][w - wt[i]]); 0/1 moves to the previous row.
+ *  - 1D array iterated forward gives unbounded; iterating backward gives 0/1.
+ *  - Items with weight 0 and positive value make the answer infinite.
+ *  - Reconstruct how many of each item by backtracking the table.
+ */
 public class UnboundedKanpsack {
     public int unboundedKanpscakTabulation(int N, int W, int val[], int wt[]) {
         int[][] dp = new int[N][W + 1];

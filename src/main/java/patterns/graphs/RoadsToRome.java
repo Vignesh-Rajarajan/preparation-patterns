@@ -10,6 +10,33 @@ import java.util.Queue;
 /**
  * https://leetcode.com/discuss/interview-question/867806/q3-online-microsoft-interview-finding-rome
  */
+/**
+ * Problem: Given directed roads A[i] -> B[i], find the city "Rome" that has only incoming roads (all other cities lead to it), or -1.
+ * Link: https://leetcode.com/discuss/interview-question/867806/q3-online-microsoft-interview-finding-rome
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For every city, compute whether it has outgoing roads and whether every other city can reach it.
+ *  - Run a BFS/DFS from each city on the reversed graph to check that all cities are reached.
+ *  - Return the one city that satisfies both, else -1.
+ * Time: O(n * (n + E)), Space: O(n + E)
+ * Why not enough: repeated traversal; indegree and outdegree counts with Kahn sorting does it once.
+ *
+ * Approach 2: Topological sort (Kahn's algorithm)
+ * Algorithm:
+ *  - Build adjList and count indegree[] and outdegree[] for each road.
+ *  - Queue every city with indegree 0.
+ *  - Poll cities, tracking last and secondLast, and decrement indegree of each neighbour (queue it at 0).
+ *  - After processing, if outdegree[secondLast] == 0 and outdegree[last] == 0 (two sinks), return -1.
+ *  - Otherwise return last, the final city in topological order.
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Rome must be a sink (outdegree 0) and every other city must be able to reach it; two sinks means -1.
+ *  - Cycles make Kahn leave nodes unprocessed; check that all cities were processed.
+ *  - Disconnected graph: some city cannot reach Rome, so -1.
+ *  - Duplicate roads change degree counts.
+ */
 public class RoadsToRome {
 
     public static int findRome(int[] A, int[] B) {

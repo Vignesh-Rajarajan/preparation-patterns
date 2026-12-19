@@ -6,6 +6,36 @@ import java.util.List;
 /**
  * https://leetcode.com/problems/number-of-operations-to-make-network-connected
  */
+/**
+ * https://leetcode.com/problems/number-of-operations-to-make-network-connected
+ * Problem: Find the minimum number of cable moves needed to connect all n computers, or -1 if impossible.
+ *
+ * Method: makeConnectedDFS()
+ *   Brute force idea: Try moving each spare cable to every possible pair and recount components after each move.
+ *   Brute force: Time: O(E * n^2 * (n + E)), Space: O(n + E)
+ * Approach 1: DFS counting components
+ * Algorithm:
+ *  - Return -1 if connections.length < n - 1; build the undirected graph.
+ *  - For each vertex v add dfs(v, graph, visited), which returns 1 only for an unvisited start.
+ *  - The sum is the number of components.
+ *  - Return components - 1.
+ * Time: O(n + E), Space: O(n + E)
+ *
+ * Method: makeConnected()
+ * Approach 2: Union Find
+ * Algorithm:
+ *  - Return -1 if connections.length < n - 1; create UnionFind(n).
+ *  - For each connection, if uf.union fails the cable is redundant, so extra++.
+ *  - Count the roots (uf.find(i) == i) as parents (components).
+ *  - Return -1 if extra < parents - 1, else parents - 1.
+ * Time: O(n + E * alpha(n)), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Need at least n - 1 cables regardless of structure; otherwise -1 immediately.
+ *  - Answer is components - 1, because each move can attach one component using a spare cable.
+ *  - Duplicate connections count as spare cables.
+ *  - With a stream of cable changes Union Find is the natural fit.
+ */
 public class NetworkConnection {
 
     public int makeConnectedDFS(int n, int[][] connections) {

@@ -9,6 +9,33 @@ import java.util.Set;
  * tricky bfs
  * https://leetcode.com/problems/snakes-and-ladders/
  */
+/**
+ * Problem: Find the minimum dice rolls to reach square n*n on a boustrophedon snakes-and-ladders board (or -1).
+ * Link: https://leetcode.com/problems/snakes-and-ladders/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Recursively roll 1 to 6 from square 1.
+ *  - Follow a snake or ladder when landing on one.
+ *  - Return the minimum number of rolls that reaches n * n.
+ * Time: O(6^moves), Space: O(moves)
+ * Why not enough: cycles through snakes cause infinite recursion; a visited set with BFS fixes it.
+ *
+ * Approach 2: BFS over square numbers
+ * Algorithm:
+ *  - Queue {1, 0} (position, moves) and keep a visit set.
+ *  - Poll and try each dice roll i from 1 to 6: nextPos = pos + i.
+ *  - Use toBoardPos(nextPos, n) to get the (row, col) cell; if board[row][col] != -1, jump to nextPos = board[row][col].
+ *  - If nextPos == n * n, return moves + 1.
+ *  - If unvisited, mark it and offer {nextPos, moves + 1}; return -1 if never reached.
+ * Time: O(n^2), Space: O(n^2)
+ *
+ * Follow-ups / Watch out:
+ *  - The board is boustrophedon, so convert square number to (row, col) with care at row direction flips.
+ *  - A snake or ladder is taken only once per roll (no chaining).
+ *  - The last square can have a snake; the target is reached only when you land on n * n.
+ *  - Unreachable (blocked by snakes) returns -1.
+ */
 public class SnakeAndLadder {
 
     public int snakesAndLadders(int[][] board) {

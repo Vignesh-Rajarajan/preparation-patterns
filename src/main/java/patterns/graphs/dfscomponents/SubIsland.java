@@ -2,6 +2,32 @@ package patterns.graphs.dfscomponents;
 
 //https://leetcode.com/problems/count-sub-islands/
 //tricky
+/**
+ * https://leetcode.com/problems/count-sub-islands/
+ * Problem: Count islands in grid2 that are entirely contained in land cells of grid1.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Find every island of grid2 as a list of cells with DFS/BFS.
+ *  - For each island, check every one of its cells against grid1.
+ *  - Count the island if all its cells are land in grid1.
+ * Time: O(m*n), Space: O(m*n)
+ * Why not enough: same complexity but needs two passes and cell storage; the single DFS with the &= flag here is leaner.
+ *
+ * Approach 2: DFS Flood Fill
+ * Algorithm:
+ *  - For each land cell in grid2 call dfs(grid2, i, j, grid1); increment result when it returns true.
+ *  - In dfs, out of bounds or water returns true (no violation).
+ *  - Set result = grid1[i][j] == 1 and sink the cell (grid2[i][j] = 0).
+ *  - Visit 4 neighbours with result &= dfs(...), so one failing cell fails the island while the whole island is still sunk.
+ * Time: O(m*n), Space: O(m*n)
+ *
+ * Follow-ups / Watch out:
+ *  - Do not short-circuit the recursion on the first failed cell (a && b stops early) - the rest of the island must still be sunk or it is counted again.
+ *  - grid1 and grid2 have the same dimensions.
+ *  - Grid2 is mutated; use a visited matrix if mutation is not allowed.
+ *  - Large islands can overflow the recursive stack.
+ */
 public class SubIsland {
     int[][] dirs = new int[][]{{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
 

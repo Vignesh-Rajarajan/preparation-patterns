@@ -10,6 +10,32 @@ import java.util.*;
  * <a href="https://leetcode.com/problems/accounts-merge/">...</a>
  * <p>
  */
+/**
+ * https://leetcode.com/problems/accounts-merge/
+ * Problem: Merge accounts that share at least one common email and return each merged account with sorted emails.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Compare every pair of accounts and check whether they share an email.
+ *  - If they do, merge them (repeat until no more merges are possible).
+ *  - Sort the emails of each merged account and prepend the name.
+ * Time: O(N^2 * K) per round, Space: O(N * K)
+ * Why not enough: pairwise comparisons and repeated merge rounds; mapping emails to account ids with Union Find merges in one pass.
+ *
+ * Approach 2: Union Find on account indices
+ * Algorithm:
+ *  - Create UnionFind(accounts.size()) and a TreeMap emailsToIdMapper (email -> account index).
+ *  - For each account i and each email (from j = 1), if the email was seen call uf.union(emailsToIdMapper.get(email), i), else store it.
+ *  - Iterate emails in sorted order and find parentId = uf.find(id) for each.
+ *  - Create the result list for a new parentId with the account name, then append the email.
+ * Time: O(N * K log(N * K)), Space: O(N * K)
+ *
+ * Follow-ups / Watch out:
+ *  - Same name does not imply same person - merge only via shared emails.
+ *  - Different people may share a name; keep them separate in the output.
+ *  - Emails in each account must be sorted and de-duplicated; the name goes first.
+ *  - Accounts with a single email still appear in the result.
+ */
 public class AccountsMerge {
     public List<List<String>> accountsMerge(List<List<String>> accounts) {
 

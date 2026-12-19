@@ -5,6 +5,32 @@ import java.util.Set;
 
 // https://leetcode.com/problems/number-of-distinct-islands/
 //How many distinct (unique shape) islands are there?
+/**
+ * https://leetcode.com/problems/number-of-distinct-islands/
+ * Problem: Count the islands that have a distinct shape (ignoring translation).
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Collect every island as a set of absolute coordinates.
+ *  - Compare each pair of islands: translate one so its top-left cell matches and test if cell sets are equal.
+ *  - Count the islands that are not equal to any earlier island.
+ * Time: O(k^2 * s) for k islands of size s, Space: O(m*n)
+ * Why not enough: pairwise comparison is slow; hashing a normalised shape signature compares in O(1).
+ *
+ * Approach 2: DFS with shape signature
+ * Algorithm:
+ *  - Scan the grid for unvisited land cells (grid[i][j] == 1).
+ *  - Run dfs from (i, j), appending the relative offset (r - startR, c - startC) of each cell to shape.
+ *  - Recurse in 4 directions, marking visited.
+ *  - Add shape.toString() to the distinctShapes set and return its size.
+ * Time: O(m*n), Space: O(m*n)
+ *
+ * Follow-ups / Watch out:
+ *  - Normalise by the starting cell offset, so the same shape in different places is equal.
+ *  - Rotations/reflections are NOT the same here; the follow-up (Distinct Islands II) needs 8 canonical forms.
+ *  - Path signature must record backtracking (or use relative offsets with a delimiter) - otherwise different shapes can produce the same string.
+ *  - Order of DFS direction exploration must stay fixed for the signature to be consistent.
+ */
 public class NumberOfDistinctIsland {
     class Solution {
         public int numDistinctIslands(int[][] grid) {

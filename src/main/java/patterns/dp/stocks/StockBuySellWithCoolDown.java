@@ -1,5 +1,46 @@
 package patterns.dp.stocks;
 
+/**
+ * Problem: Maximum profit with unlimited transactions, but a one-day cooldown after each sale.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Recurse over days with a holding flag.
+ *  - Not holding: buy or skip. Holding: sell (then jump to idx + 2 for the cooldown) or skip.
+ *  - Return the best profit.
+ * Time: O(2^n), Space: O(n) recursion stack
+ * Why not enough: exponential; 3-state machine gives O(n).
+ *
+ * Approach 2: State-machine Tabulation (maxProfit)
+ * Algorithm:
+ *  - State: buy[i] = best profit holding a stock, sold[i] = just sold on day i, rest[i] = idle without stock.
+ *  - Base case: buy[0] = -prices[0], sold[0] = rest[0] = 0.
+ *  - Transition: buy[i] = max(buy[i-1], rest[i-1] - prices[i]); sold[i] = buy[i-1] + prices[i]; rest[i] = max(rest[i-1], sold[i-1]).
+ *  - Answer = max(sold[n-1], rest[n-1]).
+ * Time: O(n), Space: O(n)
+ *
+ * Approach 3: Two-state Tabulation (maxProfitExtraSpace)
+ * Algorithm:
+ *  - State: dp[i][0] = best profit not holding on day i; dp[i][1] = holding.
+ *  - Base cases: dp[0][*] and dp[1][*] set explicitly.
+ *  - Transition: dp[i][0] = max(dp[i-1][0], dp[i-1][1] + prices[i]); dp[i][1] = max(dp[i-1][1], dp[i-2][0] - prices[i]) (cooldown).
+ *  - Answer = dp[n-1][0].
+ * Time: O(n), Space: O(n)
+ *
+ * Approach 4: Memoization (maxProfitRecursive / recursionHelper)
+ * Algorithm:
+ *  - State: dp[idx][canSell] = best profit from day idx; canSell = 1 means holding.
+ *  - Base case: idx >= prices.length -> 0.
+ *  - Not holding: max(-prices[idx] + rec(idx+1, 1), rec(idx+1, 0)); holding: max(prices[idx] + rec(idx+2, 0), rec(idx+1, 1)) (skip a day for cooldown).
+ *  - Answer = recursionHelper(prices, 0, 0, dp).
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - The cooldown is the one-day delay after a sale (idx + 2 in recursion, i-2 in the table).
+ *  - Space optimise to three variables (hold, sold, rest).
+ *  - Be careful with small n (n < 2) where dp[1] initialisation does not exist.
+ *  - Generalise: k-day cooldown uses idx + k + 1; combine with a fee by subtracting it on sale.
+ */
 public class StockBuySellWithCoolDown {
 
     public int maxProfit(int[] prices) {

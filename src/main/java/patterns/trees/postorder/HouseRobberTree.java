@@ -5,6 +5,32 @@ import patterns.trees.TreeNode;
 /**
  * https://leetcode.com/problems/house-robber-iii/
  */
+/**
+ * https://leetcode.com/problems/house-robber-iii/
+ * Problem: Find the maximum money that can be robbed from a tree without robbing two directly linked nodes.
+ *
+ * Approach 1: Brute Force - Naive Recursion (robNaive)
+ * Algorithm:
+ *  - ans = sum of robNaive for the grandchildren (left.left, left.right, right.left, right.right).
+ *  - Case 1: rob root, so ans + root.val.
+ *  - Case 2: skip root, so robNaive(root.left) + robNaive(root.right).
+ *  - Return the max of the two cases.
+ * Time: O(2^n), Space: O(h)
+ *
+ * Approach 2: Post-order DP with Pair (rob / robSub)
+ * Algorithm:
+ *  - robSub(root) returns res[0] = best without robbing root, res[1] = best with robbing root.
+ *  - res[0] = max(left[0], left[1]) + max(right[0], right[1]).
+ *  - res[1] = root.val + left[0] + right[0].
+ *  - rob() returns Math.max(res[0], res[1]).
+ * Time: O(n), Space: O(h)
+ *
+ * Follow-ups / Watch out:
+ *  - Memoize the naive recursion in a HashMap (node -> best) to make it O(n).
+ *  - Pair (skip, rob) DP avoids the map and extra recursion.
+ *  - Adjacent means parent-child, not same level.
+ *  - Null root returns 0; a deep tree may overflow the stack; use iterative post-order.
+ */
 public class HouseRobberTree {
 
     /**

@@ -7,6 +7,33 @@ import java.util.Arrays;
  * <p>
  * Ref: http://www.geeksforgeeks.org/partition-set-k-subsets-equal-sum/
  */
+/**
+ * https://leetcode.com/problems/partition-to-k-equal-sum-subsets/
+ * Problem: Decide whether an array can be divided into k non-empty subsets of equal sum.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Assign each of the n numbers to one of k subsets: k^n possible assignments.
+ *  - For every full assignment compute the sum of each subset.
+ *  - Return true if all k sums are equal (and every subset is non-empty).
+ *  - Otherwise try the next assignment.
+ * Time: O(k^n * n), Space: O(n)
+ * Why not enough: it ignores symmetry between identical subsets and does not stop when a subset exceeds target.
+ *
+ * Approach 2: Backtracking with visited[]
+ * Algorithm:
+ *  - Return false if k > A.length or sum % k != 0; sort A and set target = sum / k.
+ *  - dfs(A, sum, st, visited, target, round) returns true when round == 0.
+ *  - When sum == target, start a new subset with dfs(..., 0, A.length - 1, ..., round - 1).
+ *  - Otherwise, from i = st down to 0, take unvisited A[i] with sum + A[i] <= target, mark visited[i], recurse with i - 1, and unmark on failure.
+ * Time: O(k * 2^n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Check sum % k != 0, k > n, and any element greater than target before searching.
+ *  - Zeros and duplicates: duplicates cause repeated work; skip equal values or memoize on the visited bitmask.
+ *  - Faster alternative: bitmask DP over used elements, dp[mask] = running sum % target, O(n * 2^n), valid for n <= 16.
+ *  - Note this version sorts A in place and the dfs restarts at A.length - 1 for each new subset.
+ */
 public class CanPartitionKSubSets {
     public boolean canPartitionKSubsets(int[] A, int k) {
         if (k > A.length) return false;

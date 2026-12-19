@@ -1,6 +1,34 @@
 package patterns.stack.parentheses;
 
 // https://leetcode.com/problems/remove-outermost-parentheses/
+/**
+ * https://leetcode.com/problems/remove-outermost-parentheses/
+ *
+ * Problem: Remove the outermost parentheses of every primitive decomposition of a valid string.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Split the string into primitive parts using a counter that returns to 0.
+ *  - For each primitive, drop the first and last character.
+ *  - Concatenate the inner parts.
+ *  - Return the result.
+ * Time: O(n), Space: O(n)
+ * Why not enough: Already linear; the depth counter just avoids building intermediate pieces.
+ *
+ * Approach 2: Depth Counter
+ * Algorithm:
+ *  - Keep depth = 0 and a StringBuilder result.
+ *  - For "(", append it only if depth > 0, then depth++.
+ *  - For ")", depth-- first, then append it only if depth > 0.
+ *  - Return result.toString().
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Input is guaranteed valid; invalid input needs validation first.
+ *  - Adjust depth before or after appending depending on the bracket type.
+ *  - Empty string returns an empty string.
+ *  - A "()" primitive contributes nothing.
+ */
 public class RemoveOuterParentheses {
 
     public String removeOuterParentheses(String s) {

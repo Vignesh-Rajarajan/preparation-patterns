@@ -1,5 +1,31 @@
 package patterns.trees;
 
+/**
+ * Problem: Self-balancing BST supporting insert, delete, min, max and in-order traversal in O(log n).
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Use a plain BST with no rotations: insert and delete by comparing data with each node.
+ *  - min() walks left until null and max() walks right until null.
+ *  - In-order traversal of the plain BST still gives sorted output.
+ * Time: O(n) per operation worst case, Space: O(n)
+ * Why not enough: inserting sorted data degenerates the BST into a linked list, so operations are no longer O(log n).
+ *
+ * Approach 2: AVL Tree with Rotations
+ * Algorithm:
+ *  - insert()/delete() recurse like a normal BST using data.compareTo(node.getData()) to go left or right.
+ *  - On the way back up, call updateHeight(node) so node height = 1 + max(height(left), height(right)).
+ *  - applyRotation(node) checks balance = height(left) - height(right); if > 1 the node is left heavy (LR case first rotates the left child left), then rotateRight(node).
+ *  - If balance < -1 the node is right heavy (RL case first rotates the right child right), then rotateLeft(node).
+ *  - delete() with two children copies getMax(left subtree) into the node and deletes that max from the left subtree.
+ * Time: O(log n) per operation, Space: O(log n) recursion
+ *
+ * Follow-ups / Watch out:
+ *  - AVL vs Red-Black: AVL is more strictly balanced (faster lookups), Red-Black does fewer rotations on insert/delete.
+ *  - Insert needs at most one (single or double) rotation; delete may need a rotation at every level up to the root.
+ *  - Store height in each node and update it bottom-up; stale heights give wrong balance factors.
+ *  - Decide the duplicate policy (ignore, count, or reject) and whether delete uses predecessor or successor.
+ */
 public class AVLTree<T extends Comparable<T>> implements Tree<T> {
 
     private Node<T> root;

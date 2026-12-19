@@ -11,6 +11,33 @@ import java.util.Set;
 /**
  * https://leetcode.com/problems/cut-off-trees-for-golf-event
  */
+/**
+ * Problem: Cut all trees (height > 1) in increasing height order starting from (0, 0); return the minimum total steps or -1.
+ * Link: https://leetcode.com/problems/cut-off-trees-for-golf-event
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Collect all trees and sort them by height.
+ *  - For each consecutive pair (current position, next tree) run a DFS exploring all paths to find a distance.
+ *  - Take the shortest and sum; return -1 if any tree is unreachable.
+ * Time: exponential with plain DFS, Space: O(m * n)
+ * Why not enough: DFS does not give shortest paths without exploring all routes; BFS does.
+ *
+ * Approach 2: Priority Queue ordering + BFS shortest path
+ * Algorithm:
+ *  - Add every cell with height h > 1 into a PriorityQueue<Node> ordered by height.
+ *  - Start with source = Node(0, 0, 0) and res = 0.
+ *  - Poll the next target tree and run getMinDistance(forest, source, target).
+ *  - getMinDistance does a level-order BFS over 4 directions, skipping cells equal to 0 and visited cells.
+ *  - If the distance is -1 return -1; otherwise add it to res and set source = target.
+ * Time: O(T * m * n) where T is the number of trees, Space: O(m * n)
+ *
+ * Follow-ups / Watch out:
+ *  - Tree heights are distinct, so the cutting order is unique.
+ *  - Cell value 1 is walkable ground and is not a tree; 0 is a blocker.
+ *  - If (0, 0) is blocked the answer is -1 immediately.
+ *  - Many trees on a large grid is slow (T BFS runs); A* with Manhattan heuristic or Hadlock is a follow-up optimisation.
+ */
 public class MinStepsToCutTrees {
     public int cutOffTree(List<List<Integer>> forest) {
         int m = forest.size();

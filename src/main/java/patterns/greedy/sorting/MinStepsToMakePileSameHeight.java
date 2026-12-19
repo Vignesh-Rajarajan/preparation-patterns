@@ -14,6 +14,31 @@ import java.util.Arrays;
  * Step 3: reducing 2 -> 1 [1, 1, 1]
  * So final number of steps required is 3.
  */
+/**
+ * Problem: Minimum steps to make all piles equal when each step lowers the tallest pile to the next lower height.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Simulate step by step: find the tallest pile.
+ *  - Lower it to the next smaller distinct height.
+ *  - Repeat until all piles are equal, counting steps.
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: re-scans the array each step; sorting counts levels directly.
+ *
+ * Approach 2: Sort + Greedy
+ * Algorithm:
+ *  - Sort arr ascending.
+ *  - Scan i from 1 to arr.length - 1.
+ *  - If arr[i] != arr[i - 1], increment distinctNumbers (one more level to reduce through).
+ *  - Add distinctNumbers to result for every element, as each must be lowered that many times.
+ * Time: O(n log n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Why distinctNumbers per element? Each pile above the lowest must be lowered once per distinct level beneath it.
+ *  - Equal elements are lowered at the same level count, handled by only incrementing on change.
+ *  - Edge cases: all equal (0), single pile, descending duplicates.
+ *  - Result may be large (use long).
+ */
 public class MinStepsToMakePileSameHeight {
 
     public int minSteps(int[]arr){

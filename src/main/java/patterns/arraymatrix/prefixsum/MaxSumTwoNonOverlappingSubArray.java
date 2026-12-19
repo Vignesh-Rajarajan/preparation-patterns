@@ -31,6 +31,41 @@ package patterns.arraymatrix.prefixsum;
  *
  *
  * */
+/**
+ * Problem: Find the maximum sum of two non-overlapping sub-arrays of lengths L and M.
+ * https://leetcode.com/problems/maximum-sum-of-two-non-overlapping-subarrays
+ *
+ * Brute Force (all methods, not implemented here):
+ *  - Try every start i for the L-window and every start j for the M-window.
+ *  - Skip pairs whose ranges overlap.
+ *  - Compute both window sums (by looping or prefix sums) and keep the maximum total.
+ *  - Time: O(n^2) with prefix sums (O(n^2 * (L+M)) without), Space: O(1) to O(n)
+ *  - Why not enough: all pairs are checked; keeping the best earlier window while sliding gives O(n).
+ *
+ * Method: maxSumTwoNoOverlapConcise()
+ * Approach 1: Prefix Sum + Running Max (Single Pass)
+ * Algorithm:
+ *  - Build prefixSum so any window sum is p[a] - p[b].
+ *  - In maxSum(p, L, M), slide i from L+M; update maxL with the best L-window ending at i-M.
+ *  - Update ans = max(ans, maxL + sum of the M-window ending at i).
+ *  - Run it for both orders (L before M, M before L) and return the larger.
+ * Time: O(n), Space: O(n)
+ *
+ * Method: maxSumTwoNoOverlap()
+ * Approach 2: Prefix/Suffix Arrays
+ * Algorithm:
+ *  - In calculate(), build prefixSum and leftSum[i] = best L-window ending at or before i.
+ *  - Build suffixSum and rightSum[i] = best M-window starting at or after i.
+ *  - Iterate i from L-1 to len-M-1 and take max of leftSum[i] + rightSum[i+1].
+ *  - Call calculate for (L, M) and (M, L) and return the maximum.
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Both orders (L before M and M before L) must be tried, since the windows are not ordered.
+ *  - Negative numbers are fine, but initialising the answer to 0 is then wrong; windows are mandatory.
+ *  - L + M must be <= n; otherwise no answer exists.
+ *  - Generalisation: k non-overlapping windows needs DP over (window index, position).
+ */
 public class MaxSumTwoNonOverlappingSubArray {
 
     public static int maxSumTwoNoOverlapConcise(int[] A, int L, int M) {

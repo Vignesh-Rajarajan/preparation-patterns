@@ -1,5 +1,31 @@
 package patterns.design.tries;
 
+/**
+ * Problem: Implement a Trie (prefix tree) with insert, search and startsWith.
+ *
+ * Approach 1: Brute Force - HashSet of Words + Linear Prefix Scan (not implemented here)
+ * Algorithm:
+ *  - Keep a HashSet of inserted words.
+ *  - insert: add word to the set.
+ *  - search: set.contains(word).
+ *  - startsWith(prefix): iterate over every word and check startsWith.
+ * Time: insert/search O(L), startsWith O(n * L), Space: O(total chars)
+ * Why not enough: prefix queries scan all words.
+ *
+ * Approach 2: Trie with 26-Children Array
+ * Algorithm:
+ *  - insert(word): walk from root, creating children[ch - 'a'] when null, then set isEndOfWord = true on the last node.
+ *  - findNode(str): walk the characters of str and return null if a child is missing, else the final node.
+ *  - search(word): findNode(word) is non-null and its isEndOfWord is true.
+ *  - startsWith(prefix): findNode(prefix) is non-null.
+ * Time: O(L) per operation, Space: O(total chars * 26)
+ *
+ * Follow-ups / Watch out:
+ *  - Array of 26 children vs a HashMap: arrays are faster but use more memory, maps support Unicode.
+ *  - search needs isEnd, startsWith does not.
+ *  - Delete: unmark isEnd and prune nodes with no children.
+ *  - Thread safety and persistence (serialise as a compressed radix tree).
+ */
 class Trie {
     private final TrieNode root;
 

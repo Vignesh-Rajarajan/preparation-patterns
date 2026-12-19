@@ -7,6 +7,33 @@ import java.util.Map;
  * tricky
  * revise
  */
+/**
+ * Problem: Design a Least Frequently Used cache with O(1) get and put.
+ *
+ * Approach 1: Brute Force - HashMap + Scan for the Minimum Frequency (not implemented here)
+ * Algorithm:
+ *  - Keep a HashMap key -> (value, frequency, last-used time).
+ *  - get(key): increment the frequency and update the time; return the value or -1.
+ *  - put(key, value): if full, scan all entries and evict the one with the lowest frequency (oldest time on ties).
+ *  - Insert the new entry with frequency 1.
+ * Time: get O(1), put O(n) on eviction, Space: O(capacity)
+ * Why not enough: eviction scans every entry instead of locating the least frequent in O(1).
+ *
+ * Approach 2: HashMap + Frequency -> Doubly Linked List
+ * Algorithm:
+ *  - cache maps key -> DLLNode; frequencyMap maps frequency -> DoubleLinkedList (most recent at head); minFrequency tracks the lowest frequency.
+ *  - get(key): return -1 if absent, else updateNode(node) and return node.val.
+ *  - updateNode: remove the node from its frequency list; if it was the only node at minFrequency, minFrequency++; then add it to the list for frequency + 1.
+ *  - put(key, value): if present, update value and updateNode; otherwise if full, evict removeTail() from frequencyMap.get(minFrequency).
+ *  - Insert the new node with frequency 1 at the head of list 1 and set minFrequency = 1.
+ * Time: O(1) per operation, Space: O(capacity)
+ *
+ * Follow-ups / Watch out:
+ *  - Capacity 0 must be handled: put does nothing.
+ *  - Ties: evict the least recently used among the lowest frequency, hence the per-frequency list.
+ *  - Put of an existing key counts as a use and increments its frequency.
+ *  - Frequency counters can overflow or grow stale (cache pollution) - discuss aging/decay; thread safety needs a lock around the compound updates.
+ */
 public class LFUCache {
 
     final int capacity;

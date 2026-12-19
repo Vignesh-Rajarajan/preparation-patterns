@@ -9,6 +9,41 @@ import java.util.Map;
  *
  * tricky offset/sort
  */
+/**
+ * https://leetcode.com/problems/array-of-doubled-pairs
+ * Problem: Return true if the array can be reordered so that arr[2*i+1] = 2 * arr[2*i] for every i.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Sort arr and keep a used[] flag per index.
+ *  - For each unused element x, search linearly for an unused element equal to 2 * x.
+ *  - Mark both as used, or return false if no partner exists.
+ * Time: O(n^2), Space: O(n)
+ * Why not enough: linear partner search; a frequency map gives O(1) lookup.
+ *
+ * Method: canReorderDoubled(int[] arr)
+ * Approach 2: Sort + Frequency Map (greedy from smallest)
+ * Algorithm:
+ *  - Sort arr and count frequencies in map.
+ *  - For each elem with a non-zero count, return false if elem < 0 and elem is odd.
+ *  - Compute value = elem < 0 ? elem / 2 : elem * 2 and return false if map.getOrDefault(value, 0) == 0.
+ *  - Otherwise decrement the counts of elem and value; return true at the end.
+ * Time: O(n log n), Space: O(n)
+ *
+ * Method: canReorderDoubledWithoutSorting(int[] A)
+ * Approach 3: Offset Frequency Array
+ * Algorithm:
+ *  - Count values in freq[] using index n + offset to handle negatives.
+ *  - Return false if freq[0] is odd.
+ *  - Scan i from low to high; with cur = i - offset and next = cur < 0 ? cur / 2 : cur * 2, return false if freq[next + offset] < curCnt.
+ *  - Otherwise reduce freq[next + offset] by curCnt; return true at the end.
+ * Time: O(n + range), Space: O(range)
+ *
+ * Follow-ups / Watch out:
+ *  - Process by smallest absolute value; negatives must pair with value / 2 (and odd negatives fail), 0 needs an even count.
+ *  - Pitfall: sorting by value puts large negatives first, so sort by absolute value in the hash map variant.
+ *  - Odd-length array returns false immediately.
+ */
 public class DoubledPairArray {
     /**
      * Question is essentially asking to find a pair of doubles, in question they twisted it by providing a formula

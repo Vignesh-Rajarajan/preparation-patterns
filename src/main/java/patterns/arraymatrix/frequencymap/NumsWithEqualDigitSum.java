@@ -12,6 +12,40 @@ class Pair{
     }
 }
 
+/**
+ * Problem: Return the maximum sum of two numbers in the array whose digit sums are equal.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Iterate i from 0 to n-2.
+ *  - For each i, iterate j from i+1 to n-1.
+ *  - If digitSum(nums[i]) == digitSum(nums[j]), update result = Math.max(result, nums[i] + nums[j]).
+ * Time: O(n^2 * d), Space: O(1)
+ * Why not enough: quadratic; grouping by digit sum finds the best pair in one pass.
+ *
+ * Method: findMaxSumWithEqualDigits(int[] nums)
+ * Approach 2: Priority Queue ordered by Digit Sum
+ * Algorithm:
+ *  - Compute each number's digit sum and wrap it in a Pair(value, digitSum).
+ *  - Add all pairs to a PriorityQueue ordered by digitSum.
+ *  - Poll first and peek second; if digitSum is equal, update result with their sum and re-offer the larger of the two.
+ *  - Continue until the queue is empty and return result.
+ * Time: O(n log n), Space: O(n)
+ *
+ * Method: maxSum(int[] A)
+ * Approach 3: HashMap of Digit Sum to Largest Value
+ * Algorithm:
+ *  - For each A[i], compute digitsum = computeDigitSum(A[i]).
+ *  - If digitsum is absent from map, store A[i].
+ *  - Else update res = Math.max(res, map.get(digitsum) + A[i]) and keep the larger value in the map.
+ *  - Return res (-1 if no pair).
+ * Time: O(n * d), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Return -1 when no two numbers share a digit sum.
+ *  - Digit sum is at most 81 for values up to 10^9, so an int[82] can replace the map.
+ *  - Sum of two values near Integer.MAX_VALUE can overflow; use long if allowed.
+ */
 public class NumsWithEqualDigitSum {
 
     // given an array of integers, return max sum of 2 values whose digits adds up to same value

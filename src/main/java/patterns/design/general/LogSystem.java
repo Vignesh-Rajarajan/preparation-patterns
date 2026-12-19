@@ -10,6 +10,33 @@ import java.util.TreeMap;
  * https://leetcode.com/problems/design-log-storage-system/
  * tricky
  */
+/**
+ * https://leetcode.com/problems/design-log-storage-system/
+ * Problem: Design a log storage system that retrieves log ids within a timestamp range at a given granularity.
+ *
+ * Approach 1: Brute Force - List of Logs with Linear Filter (not implemented here)
+ * Algorithm:
+ *  - Keep a list of (id, timestamp) pairs.
+ *  - put: append the pair.
+ *  - retrieve(start, end, granularity): truncate start, end and each timestamp to the granularity prefix.
+ *  - Scan all logs and collect ids with start <= prefix <= end.
+ * Time: put O(1), retrieve O(n * L), Space: O(n)
+ * Why not enough: each retrieve examines every stored log.
+ *
+ * Approach 2: TreeMap Range Query with Padded Bounds
+ * Algorithm:
+ *  - put(id, timestamp): append id to the list logStorage[timestamp] in a sorted TreeMap.
+ *  - indices maps granularity (Year..Second) to the substring length to keep.
+ *  - retrieve(): build startTime = start prefix + MIN_TIMESTAMP suffix and endTime = end prefix + MAX_TIMESTAMP suffix.
+ *  - Use logStorage.subMap(startTime, true, endTime, true) and collect all ids of the entries into result.
+ * Time: put O(log n), retrieve O(log n + k), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Granularity truncation must be inclusive on both ends, achieved by padding start with the minimum and end with the maximum suffix.
+ *  - Multiple logs may share a timestamp - store a list of ids per key.
+ *  - Timestamp format is fixed-width so lexicographic order equals chronological order.
+ *  - At scale partition logs by time bucket and keep them sorted/indexed; add retention and deletion policies.
+ */
 public class LogSystem {
 
     private final String MIN_TIMESTAMP = "2000:01:01:00:00:00";

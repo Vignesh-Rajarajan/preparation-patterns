@@ -23,6 +23,32 @@ import java.util.List;
 // [5, 0]
 // [5, 2]
 // [4, 4]
+/**
+ * https://leetcode.com/problems/queue-reconstruction-by-height/description/
+ * Problem: Reconstruct a queue where people[i] = [h, k] means k people in front have height >= h.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Try all permutations of people.
+ *  - Check that for every person exactly k people in front have height >= h.
+ *  - Return the first valid permutation.
+ * Time: O(n! * n^2), Space: O(n)
+ * Why not enough: factorial; sort then insert at index k is O(n^2).
+ *
+ * Approach 2: Sort + Greedy Insert
+ * Algorithm:
+ *  - Sort people by height descending, and by k ascending when heights are equal.
+ *  - Iterate over each x in people.
+ *  - Insert x into result at index x[1], shifting later people right.
+ *  - Shorter people inserted later never affect counts of taller people already placed.
+ * Time: O(n^2), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Why tallest first? Inserting shorter people later never changes the counts of taller people already placed.
+ *  - For equal heights, smaller k goes first so it is inserted ahead of the larger k.
+ *  - Edge cases: single person, all same height, input assumed valid.
+ *  - Insertion into an array list is O(n) so overall O(n^2); a BIT can reach O(n log n).
+ */
 public class ArrangeInQueue {
 
     // 1.   Sort people by their height, shortest to tallest

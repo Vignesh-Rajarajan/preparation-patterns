@@ -20,6 +20,43 @@ package patterns.binarysearch.onanswer;
  * Thus the maximum difference between adjacent gas stations is 0.5.
  * Hence, the value of ‘dist’ is 0.5. It can be shown that there is no possible way to add 4 gas stations in such a way that the value of ‘dist’ is lower than this.
  */
+/**
+ * Problem: Place k new gas stations to minimize the maximum distance between adjacent stations.
+ *
+ * Method: minimiseMaxDistanceBruteForce()
+ * Approach 1: Brute Force (Greedy Scan)
+ * Algorithm:
+ *  - Keep howManyLeft[i], the stations placed in each gap i.
+ *  - For each of k stations, scan all gaps and compute diff / (howManyLeft[i] + 1).
+ *  - Increment howManyLeft[maxIndex] for the gap with the largest length.
+ *  - Finally return the maximum selectionLength over all gaps.
+ * Time: O(n * k), Space: O(n)
+ *
+ * Method: minimiseMaxDistanceHeap()
+ * Approach 2: Max-Heap
+ * Algorithm:
+ *  - Push {diff, i} for every gap into a max-heap priorityQueue.
+ *  - For each of k stations, poll the largest gap and increment howManyLeft[index].
+ *  - Recompute selectionLength = diff / (howManyLeft[index] + 1) and push it back.
+ *  - Return priorityQueue.peek()[0].
+ * Time: O((n + k) log n), Space: O(n)
+ *
+ * Method: minimiseMaxDistance()
+ * Approach 3: Binary Search on Answer
+ * Algorithm:
+ *  - Set left = 0 and right = max gap between consecutive stations.
+ *  - While right - left < diff (1e-6), take mid = (left + right) / 2.
+ *  - numberOfGasStationsRequired() counts stations needed so every gap is <= mid.
+ *  - If count > k, set left = mid; otherwise right = mid.
+ *  - Return right.
+ * Time: O(n log(max / 1e-6)), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - The answer is a real number: stop at a precision such as 1e-6 and make sure the loop terminates (a fixed iteration count is a safe alternative).
+ *  - k = 0 returns the maximum existing gap; stations are guaranteed sorted.
+ *  - Counting stations with (long) (gap / mid) must handle exact division, otherwise the count is off by one for exact multiples.
+ *  - Heap solution gives an exact-fraction answer with O((n + k) log n) and is simpler when k is small.
+ */
 public class MaximumDistanceBetweenGasStation {
 
     public double minimiseMaxDistanceBruteForce(int[] stations, int k) {

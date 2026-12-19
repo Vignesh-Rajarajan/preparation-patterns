@@ -13,6 +13,39 @@ package patterns.arraymatrix.prefixsum;
  * |        (r2,c2)|   |       (r2,c2)|   |   (r2,c1-1)   |   |              |   |              |
  * +---------------+   +--------------+   +---------------+   +--------------+   +--------------+
  */
+/**
+ * Problem: Answer sum-of-sub-rectangle queries on an immutable 2D matrix.
+ * https://leetcode.com/problems/range-sum-query-2d-immutable/
+ *
+ * Brute Force (all methods, not implemented here):
+ *  - sumRegion: loop over every cell from (row1, col1) to (row2, col2) and add it up.
+ *  - matrixBlockSum: for every (r, c), loop over the (2K+1) x (2K+1) neighbourhood clamped to the matrix and add the cells.
+ *  - Time: O(area) per query, O(m*n*K^2) for matrixBlockSum, Space: O(1) extra
+ *  - Why not enough: repeated overlapping scans; a 2D prefix matrix gives any rectangle sum in O(1).
+ *
+ * Method: RangeSum2D() / sumRegion()
+ * Approach 1: 2D Prefix Sum
+ * Algorithm:
+ *  - Build dp of size (m+1) x (n+1) with dp[i][j] = dp[i-1][j] + dp[i][j-1] - dp[i-1][j-1] + matrix[i-1][j-1].
+ *  - In sumRegion(), shift row1, col1, row2, col2 by +1 to match dp indexing.
+ *  - Return dp[row2][col2] - dp[row2][col1-1] - dp[row1-1][col2] + dp[row1-1][col1-1].
+ * Time: O(m*n) build, O(1) per query, Space: O(m*n)
+ *
+ * Method: matrixBlockSum()
+ * Approach 2: 2D Prefix Sum
+ * Algorithm:
+ *  - Build the (m+1) x (n+1) prefix matrix sum from mat.
+ *  - For each (r, c), clamp the window to r1, c1, r2, c2 within [0, m-1] and [0, n-1] using K.
+ *  - Shift the bounds by +1 for the 1-based sum matrix.
+ *  - Set ans[r][c] by inclusion-exclusion over the four corners.
+ * Time: O(m*n), Space: O(m*n)
+ *
+ * Follow-ups / Watch out:
+ *  - Inclusion-exclusion sign errors are the classic bug: add the overlap dp[r1-1][c1-1] back exactly once.
+ *  - Mutable matrix: use a 2D Fenwick tree for O(log m * log n) updates and queries.
+ *  - The (m+1) x (n+1) padding avoids special cases at the first row or column.
+ *  - Empty matrix would fail on matrix[0].length; sums may overflow int on large inputs.
+ */
 public class RangeSum2D {
     int[][] dp;
 

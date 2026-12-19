@@ -2,6 +2,66 @@ package patterns.trees;
 
 import java.util.*;
 
+/**
+ * Problem: Collection of tree traversals: pre/in/post-order, vertical order, one-pass traversals and right side view.
+ *
+ * Method: preOrderTraversal() - Iterative with Stack
+ * Algorithm:
+ *  - Push root on stack.
+ *  - Pop temp and add temp.val to result.
+ *  - Push temp.left if present, then temp.right if present (stack is LIFO, so the last pushed child is popped first).
+ *  - Repeat until stack is empty.
+ * Time: O(n), Space: O(h)
+ * Brute force (not implemented): recursive preorder (root, left, right). Time: O(n), Space: O(h)
+ *
+ * Method: inorderTraversal() - Iterative with Stack
+ * Algorithm:
+ *  - Push root and keep going to root.left, pushing every node.
+ *  - When root is null pop a node, add root.val to result.
+ *  - Move root = root.right and repeat while root != null or stack is not empty.
+ * Time: O(n), Space: O(h)
+ * Brute force (not implemented): recursive inorder (left, root, right). Time: O(n), Space: O(h)
+ *
+ * Method: postorderTraversal() - Iterative with lastVisited
+ * Algorithm:
+ *  - Push cur and go left as far as possible.
+ *  - peek the top; if peek.right != null and peek.right != lastVisited set cur = peek.right.
+ *  - Otherwise add peek.val to res and pop it into lastVisited.
+ * Time: O(n), Space: O(h)
+ * Brute force (not implemented): recursive postorder (left, right, root), or preorder (root, right, left) then reverse. Time: O(n), Space: O(h)
+ *
+ * Method: verticalOrder() - BFS with Column Index
+ * Algorithm:
+ *  - BFS queue holds Pair(node, index) starting from (root, 0).
+ *  - Add cur.node.val to the TreeMap tm bucket for cur.index.
+ *  - Left child gets index - 1, right child gets index + 1.
+ *  - Read tm values in key order to build res.
+ * Time: O(n log n), Space: O(n)
+ * Brute force (not implemented): DFS collect (column, row, value) tuples, sort by column then row. Time: O(n log n), Space: O(n)
+ *
+ * Method: AllIterativeTraversalInOneGo() - Single Stack with State
+ * Algorithm:
+ *  - Push Pair(root, PREORDER) on the stack.
+ *  - PREORDER state: add to preOrder, push back as INORDER, then push left as PREORDER.
+ *  - INORDER state: add to inOrder, push back as POSTORDER, then push right as PREORDER.
+ *  - POSTORDER state: add to postOrder.
+ * Time: O(n), Space: O(n)
+ * Brute force (not implemented): run the three traversals separately (three passes). Time: O(n), Space: O(h)
+ *
+ * Method: rightSideView() - BFS Level Order
+ * Algorithm:
+ *  - Process the queue q level by level using n = q.size().
+ *  - For i == n - 1 (last node of the level) add curNode.val to res.
+ *  - Offer curNode.left and curNode.right if present.
+ * Time: O(n), Space: O(w)
+ * Brute force (not implemented): collect every level as a list and take the last element of each. Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Recursive traversals are simplest but depth is O(h), O(n) for a skewed tree; the iterative versions use an explicit stack.
+ *  - Morris traversal gives O(1) extra space for inorder/preorder.
+ *  - Vertical order: decide tie-breaking for nodes with the same row and column (BFS order here, sorted by value in some variants).
+ *  - Right side view can also be done with DFS visiting right first; null root returns an empty list.
+ */
 public class TreeTraversals {
 
     public int index = 0;

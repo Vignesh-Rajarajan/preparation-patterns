@@ -15,6 +15,32 @@ package patterns.strings;
  * Output: b
  * (since string x = "abcbcaaabcbcbcbc..... 4th char is b)
  */
+/**
+ * Problem: Find the k-th character of the string built by appending s once, t twice, s three times, t four times, and so on.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Build the full string by appending s once, t twice, s three times and so on.
+ *  - Stop when the length reaches k.
+ *  - Return the character at index k-1.
+ * Time: O(k), Space: O(k)
+ * Why not enough: k can be huge (e.g. 10^9) so building the string is not feasible; skipping whole blocks is O(sqrt(k)).
+ *
+ * Approach 2: Skip Blocks by Length
+ * Algorithm:
+ *  - Convert to zero-based: k = k - 1.
+ *  - For i = 1, 2, 3...: odd i uses s, even i uses t; block length = i * word.length().
+ *  - If the block length is greater than k, return word.charAt(k % word.length()).
+ *  - Otherwise subtract the block length from k and continue.
+ *  - Return 'x' as a fallback if nothing is found.
+ * Time: O(sqrt(k)), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - k is 1-based; convert to 0-based before the modulo.
+ *  - Use long for k and block lengths to avoid overflow.
+ *  - If k exceeds a given total length, define behaviour instead of returning the 'x' fallback silently.
+ *  - Empty s or t makes block lengths 0 - guard against an infinite loop.
+ */
 public class KthCharacterInString {
 
     public static char kthCharacter(String s, String t, int k) {

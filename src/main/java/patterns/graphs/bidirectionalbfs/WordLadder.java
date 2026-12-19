@@ -3,6 +3,43 @@ package patterns.graphs.bidirectionalbfs;
 import java.util.*;
 
 //https://leetcode.com/problems/word-ladder/
+/**
+ * https://leetcode.com/problems/word-ladder/
+ * Problem: Shortest transformation from beginWord to endWord changing one letter at a time using words in wordList.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Use DFS/backtracking from beginWord; at each word try every word in wordList that differs by exactly one letter.
+ *  - Keep a visited set for the current path.
+ *  - When endWord is reached, record the path length and keep the minimum.
+ *  - For findLadders, collect every path with the minimum length.
+ * Time: O(N!) worst case, Space: O(N)
+ * Why not enough: exponential; level-order BFS finds the shortest length in O(N * L^2)
+ *
+ * Method: ladderLength() - Approach 2: BFS (level order)
+ * Algorithm:
+ *  - Put wordList into set; return 0 if endWord is missing.
+ *  - Offer beginWord into queue with level = 1.
+ *  - For each currentWord, replace each position j with 'a'..'z' to form newWord.
+ *  - If set contains newWord: return level + 1 if it equals endWord, else offer it and remove it from set.
+ *  - Increment level after each level; return 0 if the queue empties.
+ * Time: O(N * L^2), Space: O(N * L)
+ *
+ * Method: findLadders() - Approach 3: BFS + parentMap + DFS backtracking
+ * Algorithm:
+ *  - BFS level by level from beginWord, building parentMap (child -> parents) for every valid neighbor.
+ *  - Use visitedThisLevel to enqueue each word once per level; stop once endWord is found (foundEnd).
+ *  - After each level, wordSet.removeAll(visitedThisLevel) so later levels never revisit them.
+ *  - If found, backtrack() from endWord through parentMap to beginWord collecting path.
+ *  - Reverse each completed path and add it to result.
+ * Time: O(N * L^2 + P * K), Space: O(N * L + P * K)
+ *
+ * Follow-ups / Watch out:
+ *  - endWord not in wordList returns 0 / empty list.
+ *  - Comparing every pair of words is O(N^2 * L); use wildcard patterns (h*t) for O(N * L^2) preprocessing.
+ *  - Bidirectional BFS from both ends (smaller frontier first) is the standard optimisation for a large wordList.
+ *  - Words are removed from the set on first visit; that is only valid for shortest paths, not for all-paths unless removed per level.
+ */
 public class WordLadder {
     public int ladderLength(String beginWord, String endWord, List<String> wordList) {
         Set<String> set = new HashSet<>(wordList);

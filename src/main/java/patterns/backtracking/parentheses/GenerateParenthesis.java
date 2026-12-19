@@ -6,6 +6,32 @@ import java.util.List;
 /**
  * https://leetcode.com/problems/generate-parentheses/
  */
+/**
+ * https://leetcode.com/problems/generate-parentheses/
+ * Problem: Generate all combinations of n pairs of well-formed parentheses.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Generate all 2^(2n) strings of '(' and ')'.
+ *  - For each, scan with a balance counter.
+ *  - Keep strings where the balance never goes negative and ends at 0.
+ * Time: O(2^(2n) * n), Space: O(n)
+ * Why not enough: it builds 4^n strings, but only Catalan(n) are valid; the open/close counters let DFS generate only valid prefixes.
+ *
+ * Approach 2: Backtracking with open/close counters
+ * Algorithm:
+ *  - Start generateUtil with an empty StringBuilder paran and open = close = 0.
+ *  - If close == n, add paran to result (n valid pairs built).
+ *  - If close < open, append ")" and recurse with close + 1, then deleteCharAt the last char.
+ *  - If open < n, append "(" and recurse with open + 1, then deleteCharAt the last char.
+ * Time: O(4^n / sqrt(n)), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Count only: Catalan number C(2n, n) / (n + 1), or DP over splits.
+ *  - n = 0 returns [""] in some definitions; n = 1 returns ["()"].
+ *  - Several bracket types (), [], {}: need a stack or per-type counters while generating.
+ *  - Iterative version: build by levels (insert a pair into every position) but duplicates then need a set.
+ */
 class GenerateParenthesis {
 
     public List<String> generateParenthesis(int n) {

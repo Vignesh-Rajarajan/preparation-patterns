@@ -1,5 +1,33 @@
 package patterns.backtracking.gridsearch;
 
+/**
+ * https://cses.fi/problemset/task/1625
+ * Problem: Count the paths from the top-left to the bottom-left of a 7x7 grid that visit every cell and match a 48-character pattern (U/R/D/L/?).
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Generate every self-avoiding path from the start cell to the end cell on the 7x7 grid that visits all cells.
+ *  - At each step try all 4 directions to unvisited in-grid cells.
+ *  - When all 48 steps are used, check that the path matches the pattern (fixed letters must agree, '?' matches anything).
+ *  - Count matching complete paths.
+ * Time: O(3^48) roughly, Space: O(n^2)
+ * Why not enough: this is hopeless without pruning; forcing pattern letters early and detecting disconnected regions are what make it feasible.
+ *
+ * Approach 2: Backtracking with Pruning
+ * Algorithm:
+ *  - Convert line into p[] (U=0, R=1, D=2, L=3, ? = 4) and mark the border of onPath as visited.
+ *  - tryPath(pathIdx, curR, curC) returns 0 if the path splits the grid into two parts (the opposite cells are blocked while the sides are free).
+ *  - If it reaches (7, 1) return 1 only when pathIdx == p.length; return 0 if the length is reached elsewhere.
+ *  - Mark onPath[curR][curC]; follow the forced direction p[pathIdx], or try all 4 dirs when it is '?'.
+ *  - Unmark the cell and return the accumulated count.
+ * Time: Exponential (heavily pruned), Space: O(n^2)
+ *
+ * Follow-ups / Watch out:
+ *  - Pruning rules: stop if the path touches the end cell too early, if the current cell has a dead-end neighbour, or if the free region splits.
+ *  - Symmetry: only one of the mirrored directions needs to be searched, then double the count.
+ *  - Generalisation to NxN grids breaks the fixed 48-length assumption; the border sentinel trick avoids bounds checks.
+ *  - Mutable static state (onPath, p) makes the solution non-reentrant.
+ */
 public class GridPath {
 
     public static boolean[][] onPath = new boolean[9][9];

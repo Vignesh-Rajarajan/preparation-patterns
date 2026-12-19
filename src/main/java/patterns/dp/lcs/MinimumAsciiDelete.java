@@ -18,6 +18,40 @@ package patterns.dp.lcs;
  * | e(3) | 313 |       |      |      |
  * +------+-----+-------+------+------+
  */
+/**
+ * Problem: Minimum total ASCII value of deleted characters to make s1 and s2 equal.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Compare s1[i] and s2[j] from the start.
+ *  - If equal, move both pointers with no cost.
+ *  - Otherwise delete one: min(s1[i] + rec(i+1, j), s2[j] + rec(i, j+1)).
+ *  - If one string is exhausted, the cost is the ASCII sum of the other's remainder.
+ * Time: O(2^(m+n)), Space: O(m+n) recursion stack
+ * Why not enough: overlapping (i, j) states; DP computes each once.
+ *
+ * Approach 2: Tabulation (minimumDeleteSumTopDown)
+ * Algorithm:
+ *  - State: dp[i][j] = min delete sum for s1[0..i-1] and s2[0..j-1].
+ *  - Base case: dp[0][j] = prefix ASCII sum of s2, dp[i][0] = prefix ASCII sum of s1.
+ *  - If chars match dp[i][j] = dp[i-1][j-1]; else min(dp[i-1][j] + s1.charAt(i-1), dp[i][j-1] + s2.charAt(j-1)).
+ *  - Answer = dp[s1.length()][s2.length()].
+ * Time: O(m * n), Space: O(m * n)
+ *
+ * Approach 3: Memoization (minimumDeleteSum / recursionHelper)
+ * Algorithm:
+ *  - State: cache[i][j] = min delete sum for s1[i..] and s2[j..].
+ *  - Base case: both exhausted -> 0; one exhausted -> getAscii of the remaining suffix of the other.
+ *  - If chars match recurse (i+1, j+1); else min(recursionHelper(i+1, j) + s1.charAt(i), recursionHelper(i, j+1) + s2.charAt(j)).
+ *  - Answer = recursionHelper(0, 0).
+ * Time: O(m * n), Space: O(m * n)
+ *
+ * Follow-ups / Watch out:
+ *  - Equivalent to total ASCII sum - 2 * (max ASCII-weighted common subsequence).
+ *  - Base rows/columns are prefix ASCII sums, not lengths - a common mistake.
+ *  - Return the remaining string by backtracking the table.
+ *  - Two-row space optimisation works for the value, not for reconstruction.
+ */
 public class MinimumAsciiDelete {
 
 

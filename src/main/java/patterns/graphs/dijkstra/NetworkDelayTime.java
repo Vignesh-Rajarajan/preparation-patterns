@@ -3,6 +3,40 @@ package patterns.graphs.dijkstra;
 import java.util.*;
 
 //https://leetcode.com/problems/network-delay-time/
+/**
+ * https://leetcode.com/problems/network-delay-time/
+ * Problem: Find the time for a signal sent from node K to reach all N nodes, or -1 if impossible.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Run a DFS from K over all simple paths, recording the arrival time at each node.
+ *  - Keep the minimum arrival time per node over all paths.
+ *  - The answer is the maximum of those minima, or -1 if a node is unreached.
+ * Time: exponential, Space: O(N)
+ * Why not enough: simple-path enumeration is wasteful; Dijkstra finalises each node once.
+ *
+ * Approach 2: Dijkstra (networkDelayTime)
+ * Algorithm:
+ *  - Build adj of {node, time} and set signalReceivedAt[] to MAX_VALUE with signalReceivedAt[K] = 0.
+ *  - Offer {0, K} into a min-heap on distance.
+ *  - Remove cur, skip if currNodeTime > signalReceivedAt[currNode], and relax each neighbour.
+ *  - Return the maximum of signalReceivedAt[1..N], or -1 if it is MAX_VALUE.
+ * Time: O(E log V), Space: O(V + E)
+ *
+ * Approach 3: Bellman-Ford (networkDelayTime_BF)
+ * Algorithm:
+ *  - Initialise disTo[] to infinity with disTo[K - 1] = 0.
+ *  - Repeat N - 1 times: for each edge {u, v, w} set disTo[v] = min(disTo[v], disTo[u] + w).
+ *  - Take the maximum of disTo; return -1 if it is infinity.
+ * Time: O(V * E), Space: O(V)
+ *
+ * Follow-ups / Watch out:
+ *  - Directed graph: edges are one-way.
+ *  - Nodes are 1-indexed in this problem.
+ *  - If any node is unreachable return -1.
+ *  - Negative weights are not allowed here; with them use Bellman-Ford.
+ *  - Answer is max over shortest distances (time to reach the farthest node), not the sum.
+ */
 public class NetworkDelayTime {
 
     //The visited array is used to ensure we don't process a node more than once,

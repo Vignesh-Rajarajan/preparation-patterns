@@ -8,6 +8,33 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 
+/**
+ * Problem: Design an in-memory file system supporting ls, mkdir, addContentToFile and readContentFromFile.
+ *
+ * Approach 1: Brute Force - Flat HashMap of Full Paths (not implemented here)
+ * Algorithm:
+ *  - Keep a HashMap path -> content (files) and a set of directory paths.
+ *  - mkdir: add every prefix of the path to the directory set.
+ *  - addContentToFile/readContentFromFile: append to / read map[path].
+ *  - ls(path): scan all stored paths, keep those directly under path, then sort.
+ * Time: ls O(n * L + k log k), others O(L), Space: O(total path length + content)
+ * Why not enough: ls must scan every path in the system rather than just one directory's children.
+ *
+ * Approach 2: Trie of Folders/Files
+ * Algorithm:
+ *  - Each Trie node has isFile, a map folders (name -> child) and a content string; root represents "/".
+ *  - mkdir(path): split by "/" and walk from index 1, creating children with putIfAbsent.
+ *  - addContentToFile(filePath, content): walk to the parent folder, create the file node, set isFile = true and append content.
+ *  - readContentFromFile(filePath): walk to the parent folder and return the file node's content.
+ *  - ls(path): walk to the node; if it is a file return just its name, else return the sorted keys of trie.folders.
+ * Time: O(L + k log k) per operation, Space: O(total path length + content)
+ *
+ * Follow-ups / Watch out:
+ *  - ls on a file returns just the file name, ls on a directory returns sorted children - both cases must be handled.
+ *  - Missing parents: mkdir creates all intermediate dirs, addContentToFile assumes the parent exists - clarify.
+ *  - Appending with String concatenation is O(len); use StringBuilder for big files.
+ *  - Large directories: keep children in a TreeMap to avoid sorting on every ls; add locking per node for concurrency.
+ */
 public class DesignInMemoryFileSystem {
     class Trie {
         boolean isFile = false;

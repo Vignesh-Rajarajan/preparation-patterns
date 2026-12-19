@@ -3,6 +3,33 @@ package patterns.strings;
 /**
  * https://leetcode.com/problems/complex-number-multiplication
  */
+/**
+ * https://leetcode.com/problems/complex-number-multiplication
+ * Problem: Multiply two complex numbers given as strings "a+bi" and return the product in the same format.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Locate the '+' and the trailing 'i' in each string manually by scanning characters.
+ *  - Extract the real and imaginary substrings and parse them to ints.
+ *  - Multiply term by term: (a + bi)(c + di) expanded over four products.
+ *  - Combine like terms and format the result.
+ * Time: O(1), Space: O(1)
+ * Why not enough: this is already the direct approach; there is no asymptotically better one, only cleaner parsing.
+ *
+ * Approach 2: Parse and FOIL
+ * Algorithm:
+ *  - parseComplex splits each string on "+" or "i" and parses the real and imaginary parts.
+ *  - Extract a, b from num1 and c, d from num2.
+ *  - Compute realPart = a*c - b*d (since i^2 = -1).
+ *  - Compute imaginaryPart = a*d + b*c.
+ *  - Return realPart + "+" + imaginaryPart + "i".
+ * Time: O(1), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Parts can be negative ("1+-1i"), so splitting on '+' alone is fragile - split on plus or i carefully or use a regex.
+ *  - Remember i^2 = -1: real = a*c - b*d, imaginary = a*d + b*c.
+ *  - Check overflow if the input range is larger than the problem constraints.
+ */
 public class ComplexNumberMultiply {
 
     static void main(String[] args) {

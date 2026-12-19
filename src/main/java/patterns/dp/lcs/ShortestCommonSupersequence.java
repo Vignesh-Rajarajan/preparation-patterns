@@ -8,6 +8,32 @@ package patterns.dp.lcs;
  * because characters appearing in LCS are coming twice in the result. So count them only once.
  *  O(MN)
  */
+/**
+ * Problem: Return the shortest string that has both str1 and str2 as subsequences.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Recurse on (i, j) over the two strings.
+ *  - If str1[i] == str2[j], include the character once and move both.
+ *  - Otherwise try both: include str1[i] and move i, or include str2[j] and move j.
+ *  - Keep the shortest resulting string; append leftovers when one string ends.
+ * Time: O(2^(m+n)), Space: O(m+n) recursion stack
+ * Why not enough: exponential; the LCS table already encodes which branch is best.
+ *
+ * Approach 2: LCS Tabulation + Backtracking
+ * Algorithm:
+ *  - Build dp[i][j] = LCS length of str1[0..i-1] and str2[0..j-1] (match: 1 + dp[i-1][j-1], else max of up/left).
+ *  - Walk back from (m, n): on a match append the char once and move diagonally.
+ *  - Otherwise move toward the larger of dp[i-1][j] / dp[i][j-1], appending the char from str1 (up) or str2 (left).
+ *  - Append any leftover characters of str1 and str2, then reverse the StringBuilder ans.
+ * Time: O(m * n), Space: O(m * n)
+ *
+ * Follow-ups / Watch out:
+ *  - Length only: m + n - LCS, no reconstruction needed.
+ *  - Several valid answers exist; tie-breaking in the walk-back decides which one is returned.
+ *  - Reconstruction needs the full table (O(m * n) space); a 1D row only gives the length.
+ *  - The result is built backwards, so remember to reverse it; leftover prefixes must be appended before reversing.
+ */
 public class ShortestCommonSupersequence {
     public String shortestCommonSupersequence(String str1, String str2) {
         int m = str1.length();

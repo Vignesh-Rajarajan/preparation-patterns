@@ -1,6 +1,33 @@
 package patterns.backtracking.subsets;
 
 //https://leetcode.com/problems/maximum-score-words-formed-by-letters/
+/**
+ * https://leetcode.com/problems/maximum-score-words-formed-by-letters/
+ * Problem: Pick a set of words formable from the given letters (each used once) to maximize the total score.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Generate all 2^n subsets of words.
+ *  - For each subset count the letters needed.
+ *  - If the needed counts fit within the available letters, add up the word scores.
+ *  - Return the maximum score.
+ * Time: O(2^n * L), Space: O(26)
+ * Why not enough: each subset recounts letters from scratch; backtracking updates letter counts incrementally and abandons any branch that runs out of letters.
+ *
+ * Approach 2: Backtracking
+ * Algorithm:
+ *  - Count available letters in letterCnt.
+ *  - In backtrack(start, words), for each i >= start compute currentWordScore via getWordScoreIfPossible (-1 if letters are insufficient).
+ *  - If possible: deduct the word's letters from letterCnt, recurse with i + 1, and take currentWordScore + result.
+ *  - Restore the letters (backtrack) and keep the best value in max.
+ * Time: O(2^n * L), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Words that cannot be formed even alone can be filtered up front.
+ *  - Each word is used at most once; letters are shared across the chosen words.
+ *  - Bitmask DP is possible for n <= 14, but letter counts make plain backtracking simpler.
+ *  - A word with a negative-looking score cannot occur (scores >= 0) so skipping is only needed for feasibility.
+ */
 public class MaxScoreFormedByLetters {
     int[] letterCnt;
     int[] score;

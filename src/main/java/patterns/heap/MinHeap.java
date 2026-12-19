@@ -22,6 +22,31 @@ package patterns.heap;
 
 import java.util.*;
 
+/**
+ * Problem: Implement a min-heap backed by an array.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Store elements in an unsorted array: add() appends at the end in O(1).
+ *  - remove() scans the whole array for the minimum, then deletes it (swap with last element).
+ *  - Alternative: keep the array sorted and insert with a shift, so remove/peek become O(1) but add is O(n).
+ * Time: add O(1), remove O(n), peek O(n), Space: O(n)
+ * Why not enough: one of the two core operations is linear; the binary heap makes both O(log n).
+ *
+ * Approach 2: Array-Based Binary Heap
+ * Algorithm:
+ *  - Store elements in an array; children of index are 2*index+1 and 2*index+2, parent is (index-1)/2.
+ *  - add(): place the item at the end, then shiftUp() swaps with the parent while it is smaller.
+ *  - remove(): take the root, move the last element to the root, then heapifyDown() swaps with the smaller child.
+ *  - ensureExtraCapacity() grows the array when it is full.
+ * Time: add/remove O(log n), peek O(1), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Heap sort: build the heap in O(n) and pop repeatedly for an O(n log n) in-place sort (see the linked explanation).
+ *  - Arbitrary removal / decrease-key needs an element-to-index map, otherwise finding the element is O(n).
+ *  - Empty remove()/peek() throws NoSuchElementException; the capacity doubling gives amortised O(1) growth.
+ *  - Duplicates are fine (heapifyDown stops on <=), but the heap is not stable for equal keys.
+ */
 public class MinHeap {
 
     public MinHeap() {

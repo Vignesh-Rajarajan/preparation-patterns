@@ -2,6 +2,81 @@ package patterns.dp.kadane;
 
 /**
  * https://www.geeksforgeeks.org/maximum-product-subarray/
+ *
+ * Problem: Maximum sum / product of a contiguous subarray (plus the sum subarray's start/end indices).
+ *
+ * Method: maxProductSubArray()
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For every start i, set product = 1 and extend j from i to n-1.
+ *  - Multiply product *= A[j] and update the best product after each step.
+ *  - Return the best product.
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: quadratic; tracking both max and min ending here makes it one pass.
+ *
+ * Approach 2: Kadane-style DP tracking max and min
+ * Algorithm:
+ *  - State: maxHerePre / minHerePre = max / min product of a subarray ending at i-1 (min is kept because a negative flips it).
+ *  - Base case: maxHerePre = minHerePre = maxsofar = A[0].
+ *  - For each i: maxHere = max(A[i], maxHerePre*A[i], minHerePre*A[i]); minHere = min of the same three.
+ *  - Update maxsofar = max(maxsofar, maxHere), then roll maxHerePre/minHerePre forward.
+ *  - Answer = maxsofar.
+ * Time: O(n), Space: O(1)
+ *
+ * Method: getMaxSubarray()
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For every start i, extend j from i to n-1 with a running sum of inputArr[i..j].
+ *  - Whenever the running sum beats the best, record maxSum, start i and end j.
+ *  - Return MaxSubarray(maxSum, start, end).
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: quadratic; resetting the running sum when it goes negative gives O(n).
+ *
+ * Approach 2: Kadane's Algorithm with index tracking
+ * Algorithm:
+ *  - Add inputArr[i] to currSum; if currSum > maxSum, record maxSum, actualStart = start and end = i.
+ *  - If currSum < 0, reset currSum = 0 and start = i + 1.
+ *  - Return MaxSubarray(maxSum, actualStart, end).
+ * Time: O(n), Space: O(1)
+ *
+ * Method: maxSubArray()
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For every start i, extend j from i to n-1 with a running sum of nums[i..j].
+ *  - Keep the maximum running sum seen across all (i, j).
+ *  - Return that maximum.
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: quadratic; Kadane keeps only the best sum ending at the current element.
+ *
+ * Approach 2: Kadane's Algorithm
+ * Algorithm:
+ *  - maxHere = best sum ending at the current element, max = best overall.
+ *  - For each i in nums: maxHere = max(i, maxHere + i).
+ *  - Update max = max(max, maxHere); answer = max.
+ * Time: O(n), Space: O(1)
+ *
+ * Method: maxProduct()
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For every start i, extend j from i to n-1 with a running product of nums[i..j].
+ *  - Keep the maximum product seen across all (i, j).
+ *  - Return that maximum.
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: quadratic; prefix/suffix scans cover the optimal subarray in O(n).
+ *
+ * Approach 2: Prefix and suffix products (forward + reverse scan)
+ * Algorithm:
+ *  - Keep left = product from the start and right = product from the end, both initialised to 1.
+ *  - If left or right becomes 0, reset it to 1 (a zero splits the array).
+ *  - Multiply left *= nums[i] and right *= nums[n-i-1].
+ *  - ans = max(ans, left, right); the best product is a prefix or suffix of a zero-free segment.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Product: a negative flips max and min, which is why both are tracked; a 0 resets the chain (the prefix/suffix version resets left/right to 1).
+ *  - Overflow: products can exceed int range on long arrays; maxProduct already uses double, the others use int - mention long.
+ *  - Sum version: all-negative input needs maxSoFar initialised to the first element or MIN_VALUE, not 0; getMaxSubarray resets start to i + 1 after a negative sum.
+ *  - Follow-up: return the actual subarray for the product version too (track start index with max/min).
  */
 public class MaximumProductSubarray {
 

@@ -30,6 +30,40 @@ import java.util.PriorityQueue;
  * pop() -> returns 4.
  * The stack becomes [5,7].
  */
+/**
+ * Problem: Design a stack whose pop() removes the most frequent element (ties -> closest to the top).
+ *
+ * Approach 1: Brute Force - Linear Scan of a List (not implemented here)
+ * Algorithm:
+ *  - Keep an ArrayList of pushed values and a HashMap value -> frequency.
+ *  - push(x): append x and increment its frequency.
+ *  - pop(): find the maximum frequency, then scan the list from the end for the last element with that frequency.
+ *  - Remove it and decrement its frequency.
+ * Time: push O(1), pop O(n), Space: O(n)
+ * Why not enough: pop scans the whole stack each time.
+ *
+ * Approach 2: Max Heap with Sequence Number (MaxFreqStack)
+ * Algorithm:
+ *  - hashMap tracks the current frequency of each value; sequence increments on every push.
+ *  - push(x): increment hashMap[x] and offer EntryStack(x, frequency, sequence++) to the max heap.
+ *  - The heap compares by frequency descending, then by sequence descending (latest first).
+ *  - pop(): poll the top entry, decrement hashMap[val] and return val.
+ * Time: O(log n) per operation, Space: O(n)
+ *
+ * Approach 3: Frequency Map + Stack per Frequency (FreqStack)
+ * Algorithm:
+ *  - freqMap stores value -> frequency; st maps frequency -> stack of values; maxFreq is the highest frequency.
+ *  - push(val): increment freqMap[val] and push val onto the stack of that frequency, updating maxFreq.
+ *  - pop(): remove the top of st[maxFreq]; if that stack becomes empty, decrement maxFreq.
+ *  - Decrement (or remove at 1) freqMap[val] and return val.
+ * Time: O(1) per operation, Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Tie-break: the element closest to the top wins among equal frequencies - the per-frequency stacks preserve this naturally.
+ *  - pop on an empty stack must be defined (exception or sentinel).
+ *  - Frequency buckets must be cleaned when empty and maxFreq decremented.
+ *  - Duplicate values interleaved at different frequencies, e.g. push 5,7,5,7,4,5, are the classic test.
+ */
 public class MaxFreqStack {
 
     PriorityQueue<EntryStack> maxQueue;

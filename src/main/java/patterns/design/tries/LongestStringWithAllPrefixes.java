@@ -8,6 +8,31 @@ package patterns.design.tries;
 // Example 1:
 //		Input:Input Words: [‘apple’, ‘app’, ‘applet’]
 //		Output: Complete String: ‘applet’
+/**
+ * Problem: Find the longest word in words whose every prefix is also in words (ties -> lexicographically smallest, else empty).
+ *
+ * Approach 1: Brute Force - Check Prefixes in a HashSet (not implemented here)
+ * Algorithm:
+ *  - Put all words into a HashSet.
+ *  - For each word, check that each of its prefixes is in the set.
+ *  - Track the longest valid word, breaking ties lexicographically.
+ * Time: O(total chars * L), Space: O(total chars)
+ * Why not enough: substring creation per prefix costs extra; a trie shares prefixes.
+ *
+ * Approach 2: Trie with End-of-Word Check
+ * Algorithm:
+ *  - Insert every word into the Trie, marking isEnd on the last node of each word.
+ *  - For each word, skip it if answer is longer, or equal length and already lexicographically smaller.
+ *  - Call trie.search(word): walk the characters and fail if any node is null or not isEnd (a prefix is missing).
+ *  - If search succeeds, set answer = word; return answer after all words are checked.
+ * Time: O(total chars), Space: O(total chars)
+ *
+ * Follow-ups / Watch out:
+ *  - Tie: lexicographically smallest among equal-length candidates; return empty string if none.
+ *  - Prefix must itself be a full word, not just a trie node (isEnd check).
+ *  - Sorting words first lets the trie/set check only the immediate parent prefix.
+ *  - Duplicate words and empty input.
+ */
 public class LongestStringWithAllPrefixes {
     static class Trie {
         // Trie nodes for storing 26 English lowercase letters.

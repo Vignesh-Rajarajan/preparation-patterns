@@ -1,5 +1,22 @@
 package patterns.backtracking.gridsearch;
 
+/**
+ * Problem: Count all occurrences of the word "XMAS" in a letter grid in any of the 8 straight-line directions.
+ *
+ * Approach 1: Brute Force (cell x direction scan)
+ * Algorithm:
+ *  - Split the input into lines and define 8 direction pairs in directions.
+ *  - For every cell (i, j) and each dir, call hasXMAS(lines, i, j, dir[0], dir[1]).
+ *  - hasXMAS checks positions (i + k*dx, j + k*dy) for k in 0..3 against "XMAS", failing on bounds or mismatch.
+ *  - Increment result for every direction that matches the full word.
+ * Time: O(n * m * 8 * L), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - The word can run in 8 directions and may overlap other occurrences; do not mark cells as used.
+ *  - Reversed matches (SAMX) are covered by the 8 directions, so do not also count them separately.
+ *  - Ragged or empty input: lines[0].length() assumes a non-empty rectangular grid.
+ *  - Part 2 style variants (X-shaped MAS) are centre-based: find each 'A' and check its 4 diagonal neighbours.
+ */
 public class XMASFinder {
 
     //  specifically looking for words that exist in a straight line (horizontal, vertical, or diagonal)

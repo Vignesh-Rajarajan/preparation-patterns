@@ -5,6 +5,42 @@ import java.util.List;
 import java.util.Set;
 
 // https://leetcode.com/problems/word-break/
+/**
+ * https://leetcode.com/problems/word-break/
+ *
+ * Problem: Check whether string s can be segmented into words from wordDict.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Recurse on the start index.
+ *  - Try every end index i: if s[start..i) is in the dictionary and the rest can be broken, return true.
+ *  - Base case: start == s.length() -> true.
+ *  - Return false if no split works.
+ * Time: O(2^n), Space: O(n) recursion stack
+ * Why not enough: strings like 'aaaa...b' fail after exploring exponentially many splits; memoising by start index fixes it.
+ *
+ * Approach 2: Tabulation (wordBreak)
+ * Algorithm:
+ *  - Put wordDict into a HashSet set; state dp[i] = true if s[0..i-1] can be segmented; base case dp[0] = true.
+ *  - For each i from 1 to n, try split points j < i.
+ *  - dp[i] = dp[j] && set.contains(s.substring(j, i)); break on the first true.
+ *  - Answer = dp[s.length()].
+ * Time: O(n^2) (plus substring cost), Space: O(n)
+ *
+ * Approach 3: Memoization (wordBreakRec / helper)
+ * Algorithm:
+ *  - State: canBreak[startIdx] = can s[startIdx..] be segmented.
+ *  - Base case: startIdx == s.length() -> true.
+ *  - Try each end i from startIdx + 1 to n; if wordSet contains s.substring(startIdx, i) and helper(i) is true, res = true and stop.
+ *  - Cache canBreak[startIdx] = res; answer = helper(s, 0).
+ * Time: O(n^2) (plus substring cost), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Word Break II (return all sentences) needs backtracking and can be exponential in output size.
+ *  - Limit inner loops to the maximum dictionary word length, or use a Trie, to avoid O(n^2) substring work.
+ *  - Use a HashSet for O(1) lookups; substring creation costs O(L).
+ *  - Empty string is breakable; dictionary may contain repeated words.
+ */
 class WordBreak {
 
 /**

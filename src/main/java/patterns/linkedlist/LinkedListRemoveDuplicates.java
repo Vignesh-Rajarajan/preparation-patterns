@@ -1,5 +1,22 @@
 package patterns.linkedlist;
 
+/**
+ * Problem: Remove duplicates from an unsorted linked list without extra buffer.
+ *
+ * Approach 1: Brute Force (Runner Technique)
+ * Algorithm:
+ *  - Iterate current over the list.
+ *  - For each current, start runner = current.
+ *  - While runner.next != null, remove runner.next if runner.next.val == current.val, else advance runner.
+ *  - Move current = current.next.
+ * Time: O(n^2), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - O(n) time with a HashSet of seen values, trading O(n) space for speed; the runner approach is the O(1) space answer.
+ *  - Keep the first occurrence of each value; the runner only deletes later duplicates of current.
+ *  - Empty list returns immediately; the head node is never deleted.
+ *  - Sorted input needs only one pointer (see RemoveDuplicates.deleteDuplicatesFromSorted).
+ */
 class LinkedListRemoveDuplicate{
     /**
 	 * Method to remove duplicates from Linked list

@@ -2,6 +2,32 @@ package patterns.graphs.unionfind;
 
 import java.util.*;
 // https://leetcode.com/problems/most-profitable-path-in-a-tree/
+/**
+ * https://leetcode.com/problems/most-profitable-path-in-a-tree/
+ * Problem: Alice walks from root 0 to a leaf and Bob walks from node bob to 0; find Alice's maximum net income when gates are shared.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Enumerate every root-to-leaf path for Alice.
+ *  - For each path, simulate Bob's walk to 0 step by step and compute shared gate costs.
+ *  - Return the maximum income over all of Alice's paths.
+ * Time: O(L * n), Space: O(n) where L = number of leaves
+ * Why not enough: Bob's path is recomputed for every leaf; computing Bob's arrival times once reduces it to O(n).
+ *
+ * Approach 2: DFS for Bob's path + BFS for Alice
+ * Algorithm:
+ *  - Build the undirected graph from edges.
+ *  - Run findBobPath(bob, -1, 0, ...) to record Bob's arrival time at every node on his path to 0 in bobTimeline (backtracking off-path nodes).
+ *  - BFS from {0, 0, 0} (node, time, income) for Alice; add amount[node] if Bob never came or Alice is earlier, half if equal time, nothing if later.
+ *  - At a leaf (graph.get(node).size() == 1 and node != 0) update maxIncome, else push unvisited neighbours.
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Bob's route to 0 is unique because the graph is a tree.
+ *  - If both arrive at the same time, each pays/gets half of the amount.
+ *  - Node amounts can be negative (gate costs) - maximum income can be negative.
+ *  - A leaf is a non-root node with degree 1; the root being a leaf is special-cased (n == 1 or root with one child).
+ */
 public class AliceBobTraversal {
     // --- PART 1: Bob's Journey (DFS) ---
     // records the time Bob arrives at each node in the 'bobTimeline' map.

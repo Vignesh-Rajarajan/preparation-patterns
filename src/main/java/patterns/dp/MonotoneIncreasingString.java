@@ -3,6 +3,40 @@ package patterns.dp;
 /**
  * https://leetcode.com/problems/flip-string-to-monotone-increasing
  */
+/**
+ * Problem: Minimum flips to make a binary string monotone increasing (0s followed by 1s).
+ * https://leetcode.com/problems/flip-string-to-monotone-increasing
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Try every split point i from 0 to n.
+ *  - Flip all 1s to 0 in the prefix [0, i) and all 0s to 1 in the suffix [i, n).
+ *  - Count the flips for each split by scanning and return the minimum.
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: recounting the prefix and suffix for each split can be replaced by running prefix counts.
+ *
+ * Method: minFlipsMonoIncr()   (Greedy / running counts)
+ * Algorithm:
+ *  - Skip leading 0s; count 1s seen so far in onescount.
+ *  - Each 0 after a 1 is a flip candidate: flipcount++.
+ *  - If flipcount > onescount, set flipcount = onescount (cheaper to flip the earlier 1s to 0).
+ *  - Return flipcount.
+ * Time: O(n), Space: O(n) (char array)
+ *
+ * Method: MinFlipsMonoIncrLIS()   (LIS variation)
+ * Algorithm:
+ *  - Keep zeros = count of '0' and increasingSeq = longest non-decreasing subsequence so far.
+ *  - For '0': zeros++; for '1': increasingSeq++.
+ *  - After each char, increasingSeq = max(increasingSeq, zeros).
+ *  - Answer: S.length() - increasingSeq.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Prefix / suffix counts give the same answer: flips(i) = ones in prefix + zeros in suffix, O(n) with two passes.
+ *  - Follow-up: return the resulting monotone string, not just the number of flips.
+ *  - Pitfall: the greedy caps flipcount at onescount; forgetting that cap fails on strings like 00110.
+ *  - Edge cases: all zeros, all ones, or already monotone strings return 0.
+ */
 public class MonotoneIncreasingString {
 
     /**

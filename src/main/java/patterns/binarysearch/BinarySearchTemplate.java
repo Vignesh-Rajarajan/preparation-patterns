@@ -1,5 +1,30 @@
 package patterns.binarysearch;
 
+/**
+ * Problem: Reference template for binary search on a range [left, right] using a monotonic condition.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Iterate x from min_val to max_val.
+ *  - Evaluate condition(x) for each value.
+ *  - Return the first x for which condition is true.
+ * Time: O(range * cost of condition), Space: O(1)
+ * Why not enough: the condition is monotonic, so binary search cuts the range checks to O(log range).
+ *
+ * Approach 2: Binary Search (Lower-Bound Template)
+ * Algorithm:
+ *  - Set left = min_val and right = max_val.
+ *  - While left < right, compute mid = left + (right - left) / 2.
+ *  - If condition(mid) is true, shrink to the left half with right = mid.
+ *  - Otherwise discard mid with left = mid + 1.
+ *  - When the loop ends, left is the smallest value satisfying the condition.
+ * Time: O(log n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Choose the template by shape: lower bound (left < right, right = mid) versus exact match (left <= right); mixing them causes infinite loops.
+ *  - If searching for the maximum feasible value, use mid = left + (right - left + 1) / 2 and left = mid to avoid an infinite loop.
+ *  - Ensure the answer actually lies in [left, right] and condition is monotonic; use long for large ranges.
+ */
 public class BinarySearchTemplate {
 
     /**

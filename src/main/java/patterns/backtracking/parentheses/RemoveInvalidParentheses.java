@@ -7,6 +7,43 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+/**
+ * https://leetcode.com/problems/remove-invalid-parentheses/
+ * Problem: Remove the minimum number of invalid parentheses to make the string valid; return all unique results.
+ *
+ * Method: removeInvalidParentheses()
+ * Approach 1: Brute Force: all subsequences (not implemented here)
+ * Algorithm:
+ *  - Generate every subsequence of s by deciding for each parenthesis whether to keep or remove it (2^n).
+ *  - Check each candidate with a balance counter.
+ *  - Track the maximum length among valid candidates (equals minimum removals).
+ *  - Return the distinct valid candidates of that maximum length.
+ * Time: O(n * 2^n), Space: O(2^n)
+ * Why not enough: it enumerates all subsequences even after a valid one is found; BFS stops at the first level containing a valid string and DFS removes only what is provably extra.
+ *
+ * Approach 2: BFS
+ * Algorithm:
+ *  - Start with s in the queue and in the visited set.
+ *  - Poll a string; if isValid(s), add it to res and set found = true.
+ *  - Once found, stop generating new strings (continue), but finish processing the rest of the current level.
+ *  - Otherwise remove each '(' or ')' at index i to build t and enqueue it if not visited.
+ * Time: O(n * 2^n), Space: O(2^n)
+ *
+ * Method: removeInvalidParenthesesDFS()
+ * Approach 3: DFS with Minimal Removals
+ * Algorithm:
+ *  - Scan s counting numOpenParen and numClosedParen; the first time closed > open, an extra ')' exists.
+ *  - Try removing each ')' from jStart to i (skipping consecutive duplicates) and recurse with iStart = i, jStart = j.
+ *  - If no extra ')' is found, reverse the string and repeat with the roles of '(' and ')' swapped.
+ *  - After the second pass, add the re-reversed string to output.
+ * Time: O(2^n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Letters must be preserved; only parentheses are removed.
+ *  - Return all unique strings at the minimum removal count; an already valid string returns itself, and a string with no valid result returns [""].
+ *  - BFS visited set is essential to avoid regenerating the same string via different removal orders.
+ *  - DFS variant avoids the exponential string explosion by removing only the first unmatched ')' each pass; reversing handles the unmatched '('.
+ */
 public class RemoveInvalidParentheses {
     public List<String> removeInvalidParentheses(String s) {
         List<String> res = new ArrayList<>();

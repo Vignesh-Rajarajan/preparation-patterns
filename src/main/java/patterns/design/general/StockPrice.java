@@ -8,6 +8,34 @@ import java.util.PriorityQueue;
 /**
  * https://leetcode.com/problems/stock-price-fluctuation/
  */
+/**
+ * https://leetcode.com/problems/stock-price-fluctuation/
+ * Problem: Design a stock price tracker with update, current, maximum and minimum (updates may correct earlier timestamps).
+ *
+ * Approach 1: Brute Force - HashMap + Linear Scan for Max/Min (not implemented here)
+ * Algorithm:
+ *  - Keep a HashMap timestamp -> price and track the latest timestamp.
+ *  - update: put(timestamp, price) and update latest if needed.
+ *  - current(): return map.get(latest).
+ *  - maximum()/minimum(): iterate over all values and return the max/min.
+ * Time: update/current O(1), max/min O(n), Space: O(n)
+ * Why not enough: max/min scan every price on each call.
+ *
+ * Approach 2: HashMap + Two Heaps with Lazy Deletion
+ * Algorithm:
+ *  - timeToPrice maps timestamp -> latest Node; maxHeap and minHeap order Nodes by price; latest tracks the newest timestamp.
+ *  - update(timestamp, price): create a Node, store it in timeToPrice, add it to both heaps and update latest if timestamp >= latest.timestamp.
+ *  - current(): return latest.price.
+ *  - maximum()/minimum(): pop heap tops while their price differs from timeToPrice[timestamp].price (stale entries).
+ *  - Return the price of the valid heap top.
+ * Time: update O(log n), current O(1), max/min amortized O(log n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Corrections overwrite an old timestamp, so the heaps contain stale entries - validate against the map (lazy deletion) or use a TreeMap of price -> count.
+ *  - The latest timestamp may itself be corrected; current() reads the map, not the heap.
+ *  - TreeMap<price,count> gives O(log n) deterministic max/min without stale entries.
+ *  - Out-of-order updates and memory growth (old timestamps never evicted) are the usual follow-ups.
+ */
 public class StockPrice {
     static class Node {
         public int timestamp;

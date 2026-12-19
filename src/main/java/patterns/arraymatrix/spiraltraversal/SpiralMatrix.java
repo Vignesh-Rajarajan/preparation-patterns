@@ -7,6 +7,59 @@ import java.util.List;
 /**
  * tricky matrix
  */
+/**
+ * Problem: Spiral-order operations on matrices (read, generate, from a start cell, fill from a linked list).
+ *
+ * Brute Force (all methods, not implemented here):
+ *  - Allocate an m x n visited[][] array and keep a current direction (right, down, left, up) and position.
+ *  - At each step record the cell, mark it visited, and try to move in the current direction.
+ *  - If the next cell is out of bounds or already visited, turn clockwise; stop after m * n cells.
+ *  - Time: O(m*n), Space: O(m*n) for the visited array
+ *  - Why not enough: extra visited storage; boundary shrinking gets the same order with O(1) extra space.
+ *
+ * Method: spiralOrder()
+ * Approach 1: Boundary Shrinking
+ * Algorithm:
+ *  - Keep rowBegin, rowEnd, colBegin, colEnd.
+ *  - Traverse right along rowBegin, then down along colEnd, shrinking each boundary after.
+ *  - Traverse left along rowEnd (if rowBegin <= rowEnd), then up along colBegin (if colBegin <= colEnd).
+ *  - Repeat while rowBegin <= rowEnd && colBegin <= colEnd, collecting values into res.
+ * Time: O(m*n), Space: O(1) extra
+ *
+ * Method: generateMatrix()
+ * Approach 2: Boundary Shrinking (Fill)
+ * Algorithm:
+ *  - Use the same four boundaries over an n x n matrix.
+ *  - Write num++ along the right, down, left and up edges in turn.
+ *  - Guard the left and up passes with the rowBegin/colBegin checks.
+ *  - Shrink boundaries and repeat until they cross.
+ * Time: O(n^2), Space: O(1) extra
+ *
+ * Method: spiralMatrixIII()
+ * Approach 3: Direction Simulation
+ * Algorithm:
+ *  - Start at (r0, c0) with dirt = east, south, west, north and add the start to res.
+ *  - For each direction d, walk len steps; len increases after east and after west.
+ *  - Record a cell only if it lies inside R x C.
+ *  - Turn with d = (d + 1) % 4 until j reaches R * C.
+ * Time: O(max(R, C)^2), Space: O(R*C)
+ *
+ * Method: spiralMatrixWithLinkedList()
+ * Approach 4: Boundary Shrinking (Linked List)
+ * Algorithm:
+ *  - Create an m x n matrix filled with -1.
+ *  - Use the four boundaries to traverse right, down, left, up as in spiralOrder().
+ *  - At each cell, if head != null write head.val and move head = head.next.
+ *  - Unused cells stay -1.
+ * Time: O(m*n), Space: O(1) extra
+ *
+ * Follow-ups / Watch out:
+ *  - Single row, single column and empty matrix: the rowBegin <= rowEnd and colBegin <= colEnd guards stop duplicates (e.g. [[2,3]] would give [2,3,2] without them).
+ *  - spiralOrder only checks matrix.length == 0; an empty inner row (matrix[0].length == 0) is handled by the loop condition.
+ *  - Variations: counter-clockwise spiral, spiral from the centre outwards, or a layer-by-layer recursive version.
+ *  - spiralMatrixIII walks cells outside the grid too, so total steps exceed R * C; only in-bounds cells are recorded.
+ *  - In spiralMatrixWithLinkedList a list shorter than m * n leaves -1 cells, and a longer one is silently truncated.
+ */
 class SpiralMatrix {
 
     public static List<Integer> spiralOrder(int[][] matrix) {

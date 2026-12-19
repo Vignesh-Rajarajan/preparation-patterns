@@ -7,6 +7,48 @@ import java.util.stream.Collectors;
 /**
  * https://leetcode.com/problems/triangle/
  */
+/**
+ * Problem: Minimum path sum from top to bottom of a triangle, moving to adjacent numbers in the next row.
+ * https://leetcode.com/problems/triangle/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Start at the top and recursively move to the adjacent number below (same index or index + 1).
+ *  - Add the current value at each step.
+ *  - At the bottom return the sum; take the minimum over both branches.
+ * Time: O(2^n), Space: O(n)
+ * Why not enough: the same triangle cell is reached by many paths.
+ *
+ * Method: minimumTotal()   (Memoization)
+ * Algorithm:
+ *  - State: cache[triangleIndex][subIndex] = min path sum from that element to the bottom.
+ *  - Base: triangleIndex >= triangle.size() returns 0.
+ *  - Transition: value + min(rec(row+1, subIndex), rec(row+1, subIndex+1)).
+ *  - Answer: recursionUtil(triangle, 0, 0).
+ * Time: O(n^2), Space: O(n^2)
+ *
+ * Method: minimumTotalBottomUp()   (Tabulation)
+ * Algorithm:
+ *  - State: dp[row][pos] = min path sum from (row, pos) to the bottom.
+ *  - Base: last row dp = triangle values.
+ *  - Transition: dp[row][pos] = value + min(dp[row+1][pos], dp[row+1][pos+1]).
+ *  - Answer: dp[0][0].
+ * Time: O(n^2), Space: O(n^2)
+ *
+ * Method: minimumTotalTopDown()   (Tabulation)
+ * Algorithm:
+ *  - State: dp[i][j] = min path sum from the top to (i, j).
+ *  - Base: dp[0][0] = triangle value; edges take only one parent.
+ *  - Transition: middle dp[i][j] = value + min(dp[i-1][j-1], dp[i-1][j]).
+ *  - Answer: min of the last row dp[n-1][*].
+ * Time: O(n^2), Space: O(n^2)
+ *
+ * Follow-ups / Watch out:
+ *  - Space optimise: process bottom-up with a single array of size n (the in-place O(n) trick).
+ *  - Follow-up: return the path itself by tracking the chosen branch per cell.
+ *  - Pitfall: bottom-up is easier because every row has a valid next row; top-down needs special handling of the edges (j == 0 and j == i).
+ *  - Edge case: a single row returns its only value.
+ */
 public class TriangleSum {
     static Integer[][] cache = null;
 

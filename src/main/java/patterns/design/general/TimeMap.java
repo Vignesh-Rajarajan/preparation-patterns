@@ -30,6 +30,23 @@ import java.util.Map;
  * kv.get("foo", 5); //output "bar2"
  */
 
+/**
+ * Problem: Design a time-based key-value store: set(key, value, timestamp) and get(key, timestamp).
+ *
+ * Approach 1: Brute Force - HashMap of Key -> List of (value, time) with Backward Scan
+ * Algorithm:
+ *  - map maps each key to a list of Value(val, time) appended in timestamp order.
+ *  - set(key, value, timestamp): computeIfAbsent the list and add a new Value.
+ *  - get(key, timestamp): return "" if the key is absent.
+ *  - Scan the list from the end and return the first Value with time <= timestamp; otherwise return "".
+ * Time: set O(1), get O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - set timestamps are strictly increasing per key, so binary search on the list gives O(log n) get.
+ *  - get returns the value with the largest timestamp <= given timestamp, or "" if none.
+ *  - Same timestamp set twice must overwrite/replace; clarify if allowed.
+ *  - Memory growth and TTL/compaction of old versions; persistence needs an append-only log.
+ */
 class TimeMap {
 
     class Value {

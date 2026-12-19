@@ -29,6 +29,32 @@ import java.util.Comparator;
  * we go through the array and see that all first 4 balloons can be taken care of by this single shot.
  * Then we need another shot for one last balloon. So the result should be 2.
  */
+/**
+ * https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/
+ * Problem: Find the minimum number of arrows needed to burst all balloons given as [start, end] intervals.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Try all subsets of arrow positions (use balloon endpoints as candidates).
+ *  - Check whether each balloon is hit by some arrow.
+ *  - Return the smallest subset that bursts all balloons.
+ * Time: O(2^n * n), Space: O(n)
+ * Why not enough: exponential; sorting by end gives the optimum greedily.
+ *
+ * Approach 2: Sort by End + Greedy
+ * Algorithm:
+ *  - Sort points by end position.
+ *  - Shoot the first arrow at arrowPos = points[0][1] and set count = 1.
+ *  - For each next balloon, skip it if arrowPos >= points[i][0] (already burst).
+ *  - Otherwise shoot a new arrow: arrowPos = points[i][1] and count++.
+ * Time: O(n log n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Why sort by end? Shooting at the earliest end pops the most balloons and cannot hurt later choices (exchange argument).
+ *  - Compare points with Integer.compare, not subtraction, to avoid overflow with extreme values.
+ *  - Touching intervals ([1,2],[2,3]) share a point so one arrow suffices.
+ *  - Edge cases: empty input, single balloon, identical intervals.
+ */
 public class BalloonBurst {
 
     public int findMinArrowShots(int[][] points) {

@@ -21,6 +21,23 @@ import java.util.List;
  * 2--->3
  * There are two paths: 0 -> 1 -> 3 and 0 -> 2 -> 3.
  */
+/**
+ * Problem: Return all paths from node 0 to node N-1 in a directed acyclic graph.
+ *
+ * Approach 1: Brute Force (DFS + Backtracking)
+ * Algorithm:
+ *  - Start with path=[0] and call dfs(graph, visited, 0, path, ans).
+ *  - In dfs, if u == graph.length-1, add a copy of path to ans and return.
+ *  - Otherwise for each neighbour v in graph[u], add v to path and recurse dfs on v.
+ *  - After the recursive call returns, remove v from path (backtrack) and unmark visited[v].
+ * Time: O(2^n * n), Space: O(n) recursion depth (excluding output)
+ *
+ * Follow-ups / Watch out:
+ *  - Output size is exponential in the worst case, so any solution is bounded by the number of paths; mention memoization of paths-from-node only helps when you must return counts, not the paths.
+ *  - The visited array is redundant for a DAG; with cycles (general directed graph) the visited check must be re-enabled or the recursion never ends.
+ *  - Always copy path (new ArrayList) before adding to ans, otherwise backtracking empties every stored path.
+ *  - Edge case: a single node graph (N=1) returns [[0]].
+ */
 public class AllPathsInGraph {
     public List<List<Integer>> allPathsSourceTarget(int[][] graph) {
         boolean[] visited=new boolean[graph.length];

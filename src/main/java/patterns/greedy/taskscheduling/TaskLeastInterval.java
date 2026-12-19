@@ -9,6 +9,40 @@ import java.util.*;
  */
 
 
+/**
+ * https://leetcode.com/problems/task-scheduler/
+ * Problem: Find the least number of time units to run all tasks when the same task needs n units of cooldown between runs.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Simulate time unit by unit.
+ *  - At each unit, try every available task (not in cooldown) via backtracking.
+ *  - Return the minimum finish time across all schedules.
+ * Time: O(exponential), Space: O(n)
+ * Why not enough: exponential; always running the most frequent available task or a formula suffices.
+ *
+ * Approach 2: Greedy + Max Heap (leastInterval)
+ * Algorithm:
+ *  - Count task frequencies in cache and push each Pair(task, freq) into a max-heap queue.
+ *  - Per round, take up to slots = n + 1 tasks from queue, decrement freq and store them in tempList, incrementing result.
+ *  - Push tasks from tempList with freq > 0 back into queue.
+ *  - If queue is empty stop; otherwise add the unused slots to result as idle time.
+ * Time: O(N log 26) ~ O(N), Space: O(1)
+ *
+ * Approach 3: Greedy Math Formula (leastIntervalOptimised)
+ * Algorithm:
+ *  - Count frequencies in freqs[26] and track maxFreq.
+ *  - Count how many tasks have frequency maxFreq into maxFreqCount.
+ *  - Frame length = (maxFreq - 1) * (n + 1) + maxFreqCount.
+ *  - Return max(frame length, tasks.length) since no idle is needed when tasks fill the frame.
+ * Time: O(N), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Why run the most frequent task first? It has the tightest constraint; delaying creates idle slots.
+ *  - Formula: (maxFreq - 1) * (n + 1) + maxFreqCount, but never less than the number of tasks.
+ *  - Edge cases: n = 0 (answer is tasks.length), a single distinct task, many tasks with max frequency.
+ *  - Pitfall: idle slots only needed when the heap is empty before the cycle ends.
+ */
 public class TaskLeastInterval {
 
     public static int leastInterval(char[] tasks, int n) {

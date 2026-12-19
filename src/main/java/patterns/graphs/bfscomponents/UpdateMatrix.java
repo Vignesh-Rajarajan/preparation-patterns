@@ -7,6 +7,39 @@ import java.util.Queue;
  * tricky
  * https://leetcode.com/problems/01-matrix/
  */
+/**
+ * https://leetcode.com/problems/01-matrix/
+ * Problem: For each cell in a binary matrix, compute the distance to the nearest 0.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For each cell, if it is 0 its answer is 0.
+ *  - Otherwise scan every cell in the matrix for a 0 and take the minimum Manhattan distance.
+ *  - Store the minimum for that cell.
+ * Time: O((m * n)^2), Space: O(1)
+ * Why not enough: quadratic; multi-source BFS or two-pass DP is O(m * n)
+ *
+ * Method: updateMatrix() - Approach 2: Multi-source BFS
+ * Algorithm:
+ *  - Offer every 0 cell into queue and mark it in visited[][].
+ *  - Poll cur and check its 4 neighbors using dir.
+ *  - Skip out-of-bounds or visited cells.
+ *  - Mark the neighbor visited, set matrix[row][col] = matrix[cur[0]][cur[1]] + 1 and offer it.
+ * Time: O(m * n), Space: O(m * n)
+ *
+ * Method: updateMatrixDP() - Approach 3: Two-pass Dynamic Programming
+ * Algorithm:
+ *  - Pass 1 (top-left to bottom-right): for each non-zero cell, matrix[i][j] = min(top, left) + 1, using maxValue out of bounds.
+ *  - Pass 2 (bottom-right to top-left): matrix[i][j] = min(matrix[i][j], min(bottom, right) + 1).
+ *  - Return matrix.
+ * Time: O(m * n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - The matrix is guaranteed to contain at least one 0; otherwise distances are infinite.
+ *  - DP needs both passes: one pass only sees up/left sources.
+ *  - Only 4-directional moves; with diagonals the DP needs extra neighbors.
+ *  - BFS overwrites the input; copy if it must be kept.
+ */
 public class UpdateMatrix {
 
     /**

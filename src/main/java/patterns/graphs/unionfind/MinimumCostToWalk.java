@@ -2,6 +2,32 @@ package patterns.graphs.unionfind;
 
 import java.util.Arrays;
 
+/**
+ * https://leetcode.com/problems/minimum-cost-walk-in-weighted-graph/
+ * Problem: For each query (start, end) find the minimum bitwise AND cost of a walk between them in a weighted undirected graph, or -1 if unreachable.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For each query run a DFS/BFS over all walks between start and end.
+ *  - Track the AND of the weights along each walk (revisiting edges allowed).
+ *  - Return the minimum AND found, or -1 if unreachable.
+ * Time: exponential, Space: O(n)
+ * Why not enough: walks may repeat edges; but the key insight is that the best AND is the AND of every edge in the component, giving an O(1) answer per query.
+ *
+ * Approach 2: Union Find with component AND
+ * Algorithm:
+ *  - Initialise parent[i] = -1 and depth[], then union(edge[0], edge[1]) for every edge (union by depth with path compression in find).
+ *  - Create componentCost[] and for every edge do componentCost[find(edge[0])] &= edge[2] (AND only lowers the value).
+ *  - For each query check find(start) != find(end); the answer is -1 if they differ.
+ *  - Otherwise the answer is componentCost[find(start)].
+ * Time: O((n + E + Q) * alpha(n)), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - AND can only decrease along a walk, so you want to include as many edges as possible - the AND of the entire component.
+ *  - Walks may revisit nodes and edges, so any edge in the component can be included.
+ *  - Query with start == end: still the component AND of its edges (or the answer defined for a single node - confirm).
+ *  - Different components are independent; unreachable queries return -1.
+ */
 public class MinimumCostToWalk {
 
     int[] parent;

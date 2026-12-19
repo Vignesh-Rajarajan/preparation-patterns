@@ -4,6 +4,42 @@ package patterns.binarysearch.rotatedarray;
  * https://leetcode.com/problems/search-in-rotated-sorted-array/
  * https://leetcode.com/problems/search-in-rotated-sorted-array-ii/
  */
+/**
+ * https://leetcode.com/problems/search-in-rotated-sorted-array/
+ * https://leetcode.com/problems/search-in-rotated-sorted-array-ii/
+ * Problem: Search a target in a rotated sorted array (distinct values, then with duplicates).
+ *
+ * Method: searchI()
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Iterate through the array with an index i from 0 to n-1.
+ *  - Return i if nums[i] == target.
+ *  - Return -1 if the loop ends.
+ * Time: O(n), Space: O(1)
+ * Why not enough: it ignores the sorted halves, which allow O(log n).
+ *
+ * Approach 2: Binary Search (one sorted half)
+ * Algorithm:
+ *  - Use start/end and mid; return mid if nums[mid] == target.
+ *  - If nums[mid] >= nums[start], the left half is sorted: go left (end = mid - 1) if nums[start] <= target < nums[mid].
+ *  - Otherwise the right half is sorted: go right (start = mid + 1) if nums[mid] < target <= nums[end].
+ *  - Else search the other half; return -1 if not found.
+ * Time: O(log n), Space: O(1)
+ *
+ * Method: searchII()
+ * Approach 3: Binary Search with Duplicate Handling
+ * Algorithm:
+ *  - Use left/right and mid; return true if nums[mid] == target.
+ *  - If nums[left] == nums[mid] == nums[right], the sorted half is unknown so ++left and --right.
+ *  - Else if nums[left] <= nums[mid], check target in [nums[left], nums[mid]) to pick the half.
+ *  - Otherwise check target in (nums[mid], nums[right]] to pick the half.
+ * Time: O(log n) average, O(n) worst case, Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - searchII with duplicates: when nums[left] == nums[mid] == nums[right] shrink both ends, so worst case degrades to O(n) (e.g. all 1s with one 2).
+ *  - Two-step alternative: find the pivot first, then binary search the correct sorted part.
+ *  - Single element, target absent, and arrays not rotated (rotation by n) must be handled.
+ */
 public class SearchElementInSortedAndRotatedArray {
 
     public static void main(String[] args) {

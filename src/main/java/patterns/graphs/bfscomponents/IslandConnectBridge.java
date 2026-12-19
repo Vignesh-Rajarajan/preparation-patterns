@@ -4,6 +4,33 @@ import java.util.LinkedList;
 import java.util.Queue;
 
 //https://leetcode.com/problems/shortest-bridge/
+/**
+ * https://leetcode.com/problems/shortest-bridge/
+ * Problem: Given a grid with exactly two islands, find the minimum number of 0s to flip to connect them.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Find all cells of island A and island B with DFS/BFS.
+ *  - For every pair (a in A, b in B) compute the Manhattan distance.
+ *  - The answer is the minimum distance minus 1 (the number of 0s between them).
+ * Time: O((m * n)^2), Space: O(m * n)
+ * Why not enough: quadratic in the island sizes; BFS expanding from island A finds the answer in O(m * n)
+ *
+ * Approach 2: DFS + BFS
+ * Algorithm:
+ *  - Scan the grid for the first cell equal to 1 and call dfs() to mark the whole island as 2, adding its cells to queue q.
+ *  - Run BFS from q level by level, expanding in 4 directions via direct[].
+ *  - If a neighbor grid[nr][nc] == 1, the second island is reached, so return res.
+ *  - If it is 0, mark it 2 and offer it to q.
+ *  - Increment res after each level.
+ * Time: O(N^2), Space: O(N^2)
+ *
+ * Follow-ups / Watch out:
+ *  - Exactly two islands are guaranteed; ask what to do with more (BFS from one to the nearest other).
+ *  - Islands are 4-directionally connected; diagonals do not join.
+ *  - Mark the first island so BFS does not walk back into it.
+ *  - Return the bridge cells? Keep parents during BFS.
+ */
 public class IslandConnectBridge {
     private int[][] direct = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}};
 

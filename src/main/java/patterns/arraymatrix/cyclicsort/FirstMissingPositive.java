@@ -8,6 +8,55 @@ import java.util.Set;
 
 /**
  * https://leetcode.com/problems/first-missing-positive/
+ * Method: firstMissingPositive(int[] nums)
+ * Problem: Find the smallest missing positive integer in O(n) time and O(1) space.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For each candidate k starting at 1, scan the array to see if k is present.
+ *  - Return the first k that is absent.
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: quadratic; the answer lies in [1, n + 1], so indexes can mark presence.
+ *
+ * Approach 2: Cyclic Sort
+ * Algorithm:
+ *  - For each i, while nums[i] is in [1, n] and nums[nums[i] - 1] != nums[i], swap nums[i] to index nums[i] - 1.
+ *  - Scan i from 0 to n-1 and return i + 1 for the first nums[i] != i + 1.
+ *  - If every position matches, return n + 1.
+ * Time: O(n), Space: O(1)
+ *
+ * Method: firstMissingPositiveWithExtraSpace(int[] nums)
+ * Problem: Same as above, using extra space.
+ *
+ * Approach 1: Presence Array
+ * Algorithm:
+ *  - Create arr of size length + 1.
+ *  - For each nums[i] in [1, length], mark arr[nums[i] - 1] = -1.
+ *  - Scan arr and return the first index i where arr[i] != -1, as i + 1.
+ * Time: O(n), Space: O(n)
+ *
+ * Method: findKMissingPositive(int[] A, int k)
+ * Problem: Return the first k missing positive numbers.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For each candidate k starting at 1, scan A to check presence.
+ *  - Collect absent values until k numbers are found.
+ * Time: O(n * (n + k)), Space: O(k)
+ * Why not enough: quadratic scans; sorting into place avoids repeated lookups.
+ *
+ * Approach 2: Cyclic Sort + Extra Numbers Set
+ * Algorithm:
+ *  - Cyclic sort A so every value v in [1, n] sits at index v - 1.
+ *  - Scan A; for each A[i] != i + 1 add i + 1 to missingNumbers and A[i] to extraNumbers.
+ *  - While missingNumbers.size() < k, try candidate = n + j and add it if not in extraNumbers.
+ *  - Return missingNumbers.
+ * Time: O(n + k), Space: O(k)
+ *
+ * Follow-ups / Watch out:
+ *  - Sorting gives O(n log n) with O(1) space but breaks the O(n) requirement.
+ *  - Negatives, zeros and values larger than n must be ignored; duplicates would loop forever if the swap guard is missing.
+ *  - Answer is always in [1, n + 1], so an array of n + 1 booleans is enough for the extra-space variant.
  */
 public class FirstMissingPositive {
 

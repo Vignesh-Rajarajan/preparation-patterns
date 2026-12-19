@@ -4,6 +4,38 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Problem: Return the minimum number of +1 increments needed to make every element of the array unique.
+ *
+ * Approach 1: Brute Force (minIncrementForUniqueBruteForce)
+ * Algorithm:
+ *  - Build a frequency map of all values in A.
+ *  - For each A[i] whose count is > 1, copy it to temp.
+ *  - Increment temp (and result) while map.containsKey(temp).
+ *  - Decrement the count of A[i], register temp in map and set A[i] = temp.
+ * Time: O(n^2), Space: O(n)
+ *
+ * Approach 2: Sort + Greedy (minIncrementForUniqueSort)
+ * Algorithm:
+ *  - Sort A.
+ *  - For i from 1 to n-1, check if A[i] <= A[i - 1].
+ *  - If so, diff = A[i - 1] - A[i] + 1; raise A[i] by diff and add diff to count.
+ * Time: O(n log n), Space: O(1)
+ *
+ * Approach 3: Counting Array (minIncrementForUnique)
+ * Algorithm:
+ *  - Count occurrences of each value in freq[].
+ *  - Scan i over freq; skip if freq[i] <= 1.
+ *  - remain = freq[i] - 1 duplicates must move up: add remain to moves.
+ *  - Carry them to the next value with freq[i + 1] += remain.
+ * Time: O(n + maxValue), Space: O(maxValue)
+ *
+ * Follow-ups / Watch out:
+ *  - Why sorting then raising to previous + 1 is optimal: each element needs to be at least one more than its predecessor, and raising more is wasteful.
+ *  - Counting-array version needs the max value bound; with large values use sort.
+ *  - Edge cases: already unique, all equal, overflow of sum (use long).
+ *  - The brute-force version is quadratic when duplicates cascade.
+ */
 public class MinIncrementToMakeArrayUnique {
 
     /**

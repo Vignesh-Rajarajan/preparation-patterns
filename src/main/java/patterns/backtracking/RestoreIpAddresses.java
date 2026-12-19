@@ -9,6 +9,34 @@ import java.util.List;
  * https://leetcode.com/problems/restore-ip-addresses/
  */
 
+/**
+ * https://leetcode.com/problems/restore-ip-addresses/
+ * Problem: Return all valid IP addresses that can be formed by inserting dots into a digit string.
+ *
+ * Method: restoreIpAddresses()
+ * Approach 1: Brute Force with Nested Loops
+ * Algorithm:
+ *  - Choose lengths i, j, k in 1..3 for the first three parts using three nested loops.
+ *  - Build first, second, third and fourth = remaining substring.
+ *  - Validate each part with isValid (length <= 3, no leading zero, value 0-255).
+ *  - If all are valid, add them joined by "." to result.
+ * Time: O(1) (at most 3^3 splits), Space: O(1)
+ *
+ * Method: restoreIpAddressesDFS()
+ * Approach 2: Backtracking
+ * Algorithm:
+ *  - backtrack(s, start, current, result) adds String.join(".", current) when current.size() == 4 and start == s.length().
+ *  - For len from 1 to 3, take segment = s.substring(start, start + len), stopping if out of range.
+ *  - Skip segments with a leading zero or a value above 255.
+ *  - Add the segment, recurse with start + len, then removeLast().
+ * Time: O(1) (at most 3^4 splits), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Leading zeros: "0.1.0.1" is valid but "01" or "010" is not; a segment of exactly "0" is allowed.
+ *  - Length shortcut: return empty immediately if s.length() < 4 or > 12.
+ *  - Non-digit characters or overflow: validate input before calling Integer.parseInt.
+ *  - Generalise to IPv6 (8 groups of hex) or a variable number of segments k: the DFS version scales, the nested-loop version does not.
+ */
 public class RestoreIpAddresses {
     public List<String> restoreIpAddresses(String s) {
         if (s == null)

@@ -7,6 +7,31 @@ import java.util.Arrays;
  *  Miner can start at any of the i,j in first column
  *  miner can move in right, right upper diagonal and right lower diagonal
  */
+/**
+ * Problem: Max gold a miner collects starting at any cell of the first column and moving right, right-up or right-down.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - From each cell of the first column recursively move to the right, right-up or right-down neighbour.
+ *  - Add the gold of each cell visited.
+ *  - At the last column return the cell value; keep the maximum over all starting rows.
+ * Time: O(m * 3^n), Space: O(n)
+ * Why not enough: the best gold from a cell is recomputed through many paths.
+ *
+ * Approach 2: In-place Tabulation
+ * Algorithm:
+ *  - State: matrix[i][j] = max gold collected when the miner ends at cell (i, j).
+ *  - Base: first column keeps its own values.
+ *  - Transition: matrix[i][j] += max(left, leftUpperDiagonal, leftLowerDiagonal) from column j-1.
+ *  - Answer: max value seen across all cells (tracked in result).
+ * Time: O(m * n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - The input matrix is modified in place; clone it if it must be preserved.
+ *  - Follow-up: return the path by backtracking the max predecessor.
+ *  - Pitfall: bounds checks for the top and bottom rows on diagonal moves.
+ *  - Space optimise to two columns (O(m)).
+ */
 public class MaxGoldAMinerCanGet {
 
     public static int getMaxGoldMinerCanGet(int[][] matrix) {

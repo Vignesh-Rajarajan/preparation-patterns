@@ -24,6 +24,33 @@ import java.util.Map;
  * Given A = "zzzX" and B "zzzX",the function should return 10. total substrings = (n*(n+1))/2
  * All fragments starting at the same positions in both strings correspond.
  */
+/**
+ * Problem: Count position-aligned fragments of A and B where one is a rearrangement of the other.
+ *
+ * Method: countFragmentsOptimised()
+ * Approach 1: Brute Force with Frequency Map
+ * Algorithm:
+ *  - For each length noOfCharacterToBeChecked and startIndex, add A's characters of the fragment into letters.
+ *  - Walk B's same fragment, decrementing or removing each character from letters; break on a missing one.
+ *  - If letters is empty, increment count.
+ *  - Clear letters and advance startIndex, or increase the length when lastIndex reaches strLength.
+ * Time: O(n^3), Space: O(n)
+ *
+ * Method: countFragmentsBruteForce()
+ * Approach 2: Brute Force with Incremental Count Arrays
+ * Algorithm:
+ *  - For each start i, reset cache1 and cache2 (52 letter counters) and totalCountOfParity = 52.
+ *  - Extend j from i, incrementing cache1 for a.charAt(j) and cache2 for b.charAt(j).
+ *  - Adjust totalCountOfParity whenever a letter's counts become equal or unequal.
+ *  - Increment ans when totalCountOfParity == 52.
+ * Time: O(n^2), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Brute Force is approach 1 here (a map-based check per fragment); approach 2 is the incremental-count refinement.
+ *  - The fragments must start at the same position in both strings, so only O(n^2) candidates exist.
+ *  - Case matters: 'a' and 'A' are different letters (hence 52 counters).
+ *  - Different lengths or non-letter characters are not handled (mapToInt returns -1).
+ */
 public class SubstringEqualFragments {
 
     public static int countFragmentsOptimised(String A, String B) {

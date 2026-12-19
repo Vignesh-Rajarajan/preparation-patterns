@@ -7,6 +7,62 @@ import java.util.Queue;
 //https://leetcode.com/problems/the-maze/
 //https://leetcode.com/problems/the-maze-ii/
 //https://leetcode.com/problems/the-maze-iii/
+/**
+ * Problem: A ball rolls in a maze until it hits a wall; solve the reachability, shortest distance and shortest lexicographic path variants.
+ * Links: https://leetcode.com/problems/the-maze/
+ *        https://leetcode.com/problems/the-maze-ii/
+ *        https://leetcode.com/problems/the-maze-iii/
+ *
+ * Method: hasPath()
+ * Brute Force (not implemented here):
+ *  - Simulate every possible roll sequence recursively from the start without remembering stops.
+ *  - Return true if some sequence stops at the destination.
+ * Time: exponential (cycles), Space: O(depth)
+ * Why not enough: no visited set means the same stop is revisited endlessly.
+ * Approach 1: BFS over stopping points
+ * Algorithm:
+ *  - Queue the start; mark visited[][] only for cells where the ball stops.
+ *  - Poll currentPos and roll in each direction of directions until the next cell is a wall or boundary.
+ *  - If (rollRow, rollCol) equals destination, return true.
+ *  - If not visited, mark it and offer it to the queue; return false when the queue is empty.
+ * Time: O(rows * cols * (rows + cols)), Space: O(rows * cols)
+ *
+ * Method: shortestDistance()
+ * Brute Force (not implemented here):
+ *  - Explore all roll sequences recursively, recording the total distance when the destination is reached.
+ *  - Keep the minimum.
+ * Time: exponential, Space: O(depth)
+ * Why not enough: without distance pruning it revisits stops; BFS/Dijkstra relaxation fixes this.
+ * Approach 2: BFS with distance relaxation
+ * Algorithm:
+ *  - Initialize distance[][] to Integer.MAX_VALUE with distance[start] = 0.
+ *  - Roll in every direction while counting stepCount.
+ *  - newDist = distance[currRow][currCol] + stepCount.
+ *  - If newDist < distance[rollRow][rollCol], update it and offer the stop to the queue.
+ *  - Return the destination distance, or -1 if still MAX_VALUE.
+ * Time: O(rows * cols * (rows + cols)), Space: O(rows * cols)
+ *
+ * Method: findShortestWay()
+ * Brute Force (not implemented here):
+ *  - Enumerate every roll sequence, collect those that end in the hole, and compare by length then lexicographically.
+ * Time: exponential, Space: O(depth)
+ * Why not enough: needs the distance and path relaxation of the BFS to stay polynomial.
+ * Approach 3: BFS with distance and path-string relaxation
+ * Algorithm:
+ *  - Keep distance[][] and instructions[][] (e.g. "lur"), starting with ball distance 0 and "".
+ *  - Roll in each direction (u, d, l, r), stopping early if the ball reaches the hole.
+ *  - Build newPath = instructions[currRow][currCol] + moveName.
+ *  - Update if steps is smaller, or equal and newPath is lexicographically smaller.
+ *  - Enqueue the stop unless it is the hole; return instructions[hole] or "impossible".
+ * Time: O(rows * cols * (rows + cols)), Space: O(rows * cols)
+ *
+ * Follow-ups / Watch out:
+ *  - The ball only stops at walls, so nodes of the graph are stopping cells, not every cell.
+ *  - Maze III: the ball falls into the hole while passing it, even without stopping there.
+ *  - Since step counts differ per roll, a plain BFS is not guaranteed shortest; Dijkstra with a PriorityQueue is the clean version.
+ *  - Start == destination in maze I is trivially true only if the ball can stop there.
+ *  - Lexicographic tie-breaking: directions d, l, r, u in order.
+ */
 public class Maze {
 
 

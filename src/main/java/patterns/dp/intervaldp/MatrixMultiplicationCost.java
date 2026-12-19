@@ -4,6 +4,40 @@ package patterns.dp.intervaldp;
  * http://www.geeksforgeeks.org/dynamic-programming-set-8-matrix-chain-multiplication/
  * https://www.youtube.com/watch?v=vgLJZMUfnsU&t=316s
  */
+/**
+ * Problem: Minimum scalar multiplications needed to multiply a chain of matrices with dimensions given by arr.
+ * http://www.geeksforgeeks.org/dynamic-programming-set-8-matrix-chain-multiplication/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Try every split point k between matrix i and j.
+ *  - Cost = cost(i, k) + cost(k+1, j) + arr[i-1] * arr[k] * arr[j].
+ *  - Take the minimum over all splits; a single matrix costs 0.
+ * Time: O(2^N) (Catalan number of parenthesisations), Space: O(N)
+ * Why not enough: the same sub-chains are recomputed many times.
+ *
+ * Method: matrixMultiplication()   (Memoization)
+ * Algorithm:
+ *  - State: dp[i][j] = min cost to multiply matrices i..j (matrix i has size arr[i-1] x arr[i]).
+ *  - Base: i == j returns 0.
+ *  - Transition: min over split k in i..j-1 of arr[i-1] * arr[k] * arr[j] + rec(i, k) + rec(k+1, j).
+ *  - Answer: recursionHelper(arr, 1, N-1, dp).
+ * Time: O(N^3), Space: O(N^2)
+ *
+ * Method: matrixMultiplicationTabulation()   (Tabulation)
+ * Algorithm:
+ *  - State: dp[i][j] = min cost for matrices i..j.
+ *  - Base: dp[i][i] = 0.
+ *  - Transition: i from N-1 down to 1, j from i+1 to N-1, min over k of arr[i-1] * arr[k] * arr[j] + dp[i][k] + dp[k+1][j].
+ *  - Answer: dp[1][N-1].
+ * Time: O(N^3), Space: O(N^2)
+ *
+ * Follow-ups / Watch out:
+ *  - Follow-up: print the optimal parenthesisation by storing the best split k per interval.
+ *  - Pitfall: matrix i has dimensions arr[i-1] x arr[i], so the array has N = matrices + 1 entries.
+ *  - Overflow: costs can exceed int for long chains; use long.
+ *  - Hu-Shing gives O(N log N) but is rarely expected.
+ */
 public class MatrixMultiplicationCost {
 
     public static int matrixMultiplication(int[] arr, int N) {

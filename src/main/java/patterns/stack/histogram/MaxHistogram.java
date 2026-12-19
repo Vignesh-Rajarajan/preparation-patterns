@@ -7,6 +7,34 @@ import java.util.Deque;
  * https://leetcode.com/problems/largest-rectangle-in-histogram/
  */
 
+/**
+ * https://leetcode.com/problems/largest-rectangle-in-histogram/
+ *
+ * Problem: Largest rectangle area in a histogram.
+ *
+ * Method: largestRectangleAreaBruteForce()
+ * Approach 1: Brute Force
+ * Algorithm:
+ *  - For each start i, track min = heights[i].
+ *  - Extend j from i, updating min = Math.min(min, heights[j]).
+ *  - area = Math.max(area, (j - i + 1) * min).
+ * Time: O(n^2), Space: O(1)
+ *
+ * Method: largestRectangleArea()
+ * Approach 2: Monotonic Stack (increasing heights)
+ * Algorithm:
+ *  - Iterate i from 0 to n (use height 0 at i == n to flush the stack).
+ *  - While h < heights[stack.peek()], pop the bar as height.
+ *  - width = stack empty ? i : i - stack.peek() - 1.
+ *  - result = Math.max(result, height * width); then push i.
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Zero-height bars and an empty array: result is 0.
+ *  - The sentinel height 0 at i == n flushes the stack; forgetting it leaves bars unprocessed.
+ *  - Equal heights: popping on strictly less or less-equal both work but change which index sets the width.
+ *  - Area can be large; use long if heights and widths are big.
+ */
 public class MaxHistogram {
 
     /**

@@ -4,6 +4,34 @@ package patterns.stack.parentheses;
  * tricky braces
  * https://leetcode.com/problems/valid-parenthesis-string/discuss/543521/Java-Count-Open-Parenthesis-O(n)-time-O(1)-space-Picture-Explain
  */
+/**
+ * https://leetcode.com/problems/valid-parenthesis-string/discuss/543521/Java-Count-Open-Parenthesis-O(n)-time-O(1)-space-Picture-Explain
+ *
+ * Problem: Check whether a string of (, ) and * (wildcard) can be a valid parentheses string.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - At each "*" try three choices: "(", ")" or empty.
+ *  - Recurse through the string tracking the open count.
+ *  - Return true if any path ends with 0 open and never goes negative.
+ *  - Memoize on (index, open) to cut repeated work.
+ * Time: O(3^k) without memo (O(n^2) with memo), Space: O(n)
+ * Why not enough: Exponential without memo; two greedy passes (or a min/max range) are linear.
+ *
+ * Approach 2: Greedy Counting (two passes)
+ * Algorithm:
+ *  - Left to right: treat * as "(", balance-- for ")" else balance++; return false if balance < 0.
+ *  - If balance == 0 return true.
+ *  - Right to left: treat * as ")", balance-- for "(" else balance++; return false if balance < 0.
+ *  - If neither pass fails, return true.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - The two-pass greedy needs both directions: * as "(" first, then * as ")" in reverse.
+ *  - A single pass with a low/high range of open counts is an alternative.
+ *  - The balance == 0 early return after the first pass is valid.
+ *  - Empty string is valid.
+ */
 public class ValidParenthesesString {
     //A single pass treating * as ( or ) isn't enough. The two passes ensure:
     //We don't have too many ) at any point (left-to-right)

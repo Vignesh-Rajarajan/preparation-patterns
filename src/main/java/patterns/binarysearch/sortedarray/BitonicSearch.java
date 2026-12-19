@@ -8,6 +8,112 @@ interface MountainArray {
     public int length();
 }
 
+/**
+ * Problem: Collection of bitonic / mountain / peak array problems solved with binary search.
+ *
+ * Method: validMountainArray()
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Check arr.length >= 3, then walk i while arr[i] < arr[i+1] to climb to the peak.
+ *  - Fail if the peak is index 0 or n-1.
+ *  - Walk down while arr[i] > arr[i+1] and return true only if i reaches n-1.
+ * Time: O(n), Space: O(1)
+ * Why not enough: the answer is a linear scan; binary search only helps locate the peak, verification is still O(n).
+ *
+ * Approach 2: Binary Search for Peak + Verification
+ * Algorithm:
+ *  - Binary search with left/right/mid to locate a peak where arr[mid-1] < arr[mid] > arr[mid+1].
+ *  - If arr[mid] < arr[mid+1] move left = mid + 1, else right = mid - 1.
+ *  - If no peak was found return false.
+ *  - Verify strictly increasing up to peak and strictly decreasing after it.
+ * Time: O(n), Space: O(1)
+ *
+ * Method: findPeakElement()
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Iterate i from 0 to n-1.
+ *  - Treat out-of-range neighbors as negative infinity.
+ *  - Return i if nums[i] > nums[i-1] and nums[i] > nums[i+1].
+ * Time: O(n), Space: O(1)
+ * Why not enough: O(n) is too slow when O(log n) is required.
+ *
+ * Approach 2: Binary Search on Neighbors
+ * Algorithm:
+ *  - Compute mid and return it if it is greater than both neighbors (edges treated as smaller).
+ *  - If the slope is rising (nums[mid] < nums[mid+1]) set left = mid + 1.
+ *  - Otherwise set right = mid - 1; return -1 if nothing is found.
+ * Time: O(log n), Space: O(1)
+ *
+ * Method: peakIndexInMountainArray()
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Iterate i from 1 to n-2.
+ *  - Return i as soon as arr[i] > arr[i+1] (first descent).
+ * Time: O(n), Space: O(1)
+ * Why not enough: the mountain shape allows O(log n) by comparing arr[mid] with arr[mid+1].
+ *
+ * Approach 2: Binary Search on Slope
+ * Algorithm:
+ *  - Compute mid; return it if arr[mid] > arr[mid-1] and arr[mid] > arr[mid+1].
+ *  - If arr[mid] > arr[mid-1] the peak is to the right so left = mid + 1.
+ *  - Otherwise right = mid.
+ * Time: O(log n), Space: O(1)
+ *
+ * Method: findInMountainArray()
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Scan every index i from 0 to n-1 calling get(i).
+ *  - Return the first i with get(i) == target, else -1.
+ * Time: O(n), Space: O(1)
+ * Why not enough: each get() call is limited/costly, so O(n) calls exceed the allowed budget.
+ *
+ * Approach 2: Peak Search + Two Binary Searches
+ * Algorithm:
+ *  - Find peak with left < right: if get(mid) < get(mid+1) left = mid + 1, else right = mid.
+ *  - Binary search the ascending part [0, peak] for target.
+ *  - If not found, binary search the descending part [peak, n-1] with reversed comparisons.
+ *  - Return the index found, else -1.
+ * Time: O(log n), Space: O(1)
+ *
+ * Method: longestMountain()
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For every start index i, walk up while A[j] < A[j+1].
+ *  - If it climbed, walk down while A[j] > A[j+1].
+ *  - If both climbed and descended, update the max length of i..j.
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: restarting from every index repeats work; expanding only around peaks is O(n).
+ *
+ * Approach 2: Expand Around Peak
+ * Algorithm:
+ *  - For each i in 1..n-2, check if A[i] is a peak (greater than both neighbors).
+ *  - Expand left while A[left-1] < A[left] and right while A[right+1] < A[right].
+ *  - Update ans = max(ans, right - left + 1).
+ * Time: O(n), Space: O(1)
+ *
+ * Method: findPeakGrid()
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Iterate over every cell (i, j) of the matrix.
+ *  - Compare it with up, down, left, right neighbors (out of bounds counts as -1).
+ *  - Return [i, j] for the first cell greater than all neighbors.
+ * Time: O(m * n), Space: O(1)
+ * Why not enough: O(m * n) ignores that a peak can be found by halving the columns.
+ *
+ * Approach 2: Binary Search on Columns
+ * Algorithm:
+ *  - Binary search over columns with left/right and mid.
+ *  - Use getMaxElementRow() to find maxRow, the row of the largest element in column mid.
+ *  - If mat[maxRow][mid] beats prev and next, return {maxRow, mid}.
+ *  - If it is smaller than next set left = mid + 1, else right = mid - 1.
+ * Time: O(m log n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - findPeakElement: the code returns -1 for no peak, but a peak always exists; also clarify nums[i] != nums[i+1] is guaranteed, otherwise plateaus break the slope logic.
+ *  - validMountainArray/peakIndexInMountainArray: arrays shorter than 3 and strictly monotonic arrays (peak at an end) are invalid mountains; mid-1 / mid+1 can go out of bounds at the edges.
+ *  - findInMountainArray: minimize get() calls (cache get(mid) in a variable) and search the ascending side first so the smallest index wins.
+ *  - findPeakGrid: why searching the max of the middle column is safe, and the O(m + n) or O(n log m) alternatives; Fixed: right now starts at mat[0].length - 1 so mid can never index past the last column.
+ */
 public class BitonicSearch {
 
     /**
@@ -166,7 +272,7 @@ public class BitonicSearch {
     public int[] findPeakGrid(int[][] mat) {
 
         int left = 0;
-        int right = mat[0].length;
+        int right = mat[0].length - 1;
         int m = mat.length;
         //In this scenario, we'll employ binary search within the columns of the matrix.
         // Since the peak element is guaranteed to exist in one of the columns,

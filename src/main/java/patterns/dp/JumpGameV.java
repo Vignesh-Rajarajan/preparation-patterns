@@ -9,6 +9,32 @@ import java.util.Queue;
 /**
  * https://leetcode.com/problems/jump-game-iv/
  */
+/**
+ * Problem: Minimum number of jumps to reach the last index, jumping to i-1, i+1 or any j with arr[i] == arr[j].
+ * https://leetcode.com/problems/jump-game-iv/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Recursively try every legal jump from index i: to i-1, i+1 or any j with arr[j] == arr[i].
+ *  - Track visited indices (or depth) to stop infinite back and forth jumps.
+ *  - On reaching n-1 record the number of jumps and keep the minimum over all branches.
+ * Time: O(n^n) in the worst case without pruning, Space: O(n)
+ * Why not enough: a plain DFS explores every jump sequence, and scanning all equal values repeatedly is quadratic on arrays with many duplicates.
+ *
+ * Approach 2: BFS with value-to-indices map
+ * Algorithm:
+ *  - Build map: value -> list of indices holding that value.
+ *  - Start the queue q with index 0; each BFS level increments step.
+ *  - For each index j polled, offer j-1, j+1 and every k in map.get(arr[j]); return step on reaching n-1.
+ *  - After expanding arr[j], remove it from map so same-value jumps are processed only once.
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Pitfall: removing arr[j] from the map after the first expansion is what keeps BFS O(n); without it an array of all equal values is O(n^2).
+ *  - Follow-up: return the actual jump path by storing a parent array during BFS.
+ *  - Edge cases: n == 1 returns 0, and the last index must also be reachable by a same-value jump.
+ *  - Bidirectional BFS can speed this up further on large inputs.
+ */
 public class JumpGameV {
 
     public int minJumps(int[] arr) {

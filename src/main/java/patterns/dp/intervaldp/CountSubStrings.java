@@ -1,5 +1,37 @@
 package patterns.dp.intervaldp;
 
+/**
+ * Problem: Count palindromic substrings in a string.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Enumerate all substrings (i, j).
+ *  - Check each with a two-pointer palindrome test.
+ *  - Count the palindromic ones.
+ * Time: O(n^3), Space: O(1)
+ * Why not enough: palindromes share structure: s[i..j] is a palindrome iff its ends match and the inside is one.
+ *
+ * Method: countSubstrings()   (Expand Around Center)
+ * Algorithm:
+ *  - For each index i, expand around centers (i, i) for odd and (i, i+1) for even palindromes.
+ *  - Expansion continues while s[start] == s[end] within bounds, each match adds 1 to count.
+ *  - Sum counts over all centers.
+ * Time: O(n^2), Space: O(1)
+ *
+ * Method: countSubstring()   (Tabulation)
+ * Algorithm:
+ *  - State: dp[i][j] = true if s[i..j] is a palindrome.
+ *  - Base: dp[i][i] = true (count = n); length 2 is a palindrome if the chars are equal.
+ *  - Transition: for len >= 3, dp[i][j] = s[i] == s[j] && dp[i+1][j-1]; increment count.
+ *  - Answer: count.
+ * Time: O(n^2), Space: O(n^2)
+ *
+ * Follow-ups / Watch out:
+ *  - Manacher's algorithm counts all palindromic substrings in O(n).
+ *  - Pitfall: count single characters and both odd and even centres; substrings with different positions but equal text are counted separately.
+ *  - Space note: the expand-around-center version is O(1) while the dp table is O(n^2).
+ *  - Follow-up: longest palindromic substring or minimum palindrome partition.
+ */
 public class CountSubStrings {
     public int countSubstrings(String s) {
         int count = 0;

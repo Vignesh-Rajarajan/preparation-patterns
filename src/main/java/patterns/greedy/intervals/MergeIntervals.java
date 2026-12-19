@@ -7,6 +7,32 @@ import java.util.List;
 /**
  * https://leetcode.com/problems/merge-intervals/
  */
+/**
+ * https://leetcode.com/problems/merge-intervals/
+ * Problem: Merge all overlapping intervals and return the non-overlapping result.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Compare every interval with every other interval.
+ *  - If two overlap, merge them into one and restart the comparison.
+ *  - Repeat until no merges happen.
+ * Time: O(n^2) or worse, Space: O(n)
+ * Why not enough: repeated pairwise merging; sorting reduces it to one pass.
+ *
+ * Approach 2: Sort + Greedy Merge
+ * Algorithm:
+ *  - Sort intervals by start time.
+ *  - Start with currentInterval = intervals[0] and add it to result.
+ *  - For each interval, if currentEnd >= nextStart extend currentInterval[1] = max(currentEnd, nextEnd).
+ *  - Otherwise set currentInterval = interval and add it to result.
+ * Time: O(n log n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Why sort by start? Then only the last merged interval can overlap the next one.
+ *  - Touching intervals ([1,4],[4,5]) should merge.
+ *  - Use max for the end, since a later interval may be contained in the current one.
+ *  - Edge cases: single interval, unsorted input, nested intervals.
+ */
 class MergeIntervals {
 
     public static int[][] merge(int[][] intervals) {

@@ -17,6 +17,32 @@ import java.util.PriorityQueue;
  * Go from 1 to 4 and use a discount for a cost of 11 / 2 = 5.
  * The minimum cost to go from 0 to 4 is 4 + 5 = 9.
  */
+/**
+ * https://leetcode.com/problems/minimum-cost-to-reach-city-with-discounts
+ * Problem: Find the minimum cost to travel from city 0 to city n-1, using at most `discounts` halved-toll highways.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - DFS/backtrack from city 0 over all simple paths to city n-1.
+ *  - Along a path, choose which highways (up to `discounts`) get halved tolls.
+ *  - Track the minimum total cost across all paths and choices.
+ * Time: exponential, Space: O(n)
+ * Why not enough: path and discount choices explode; Dijkstra over (city, discountsUsed) states prunes this to polynomial.
+ *
+ * Approach 2: Dijkstra with discount state
+ * Algorithm:
+ *  - Build an undirected graph from highways with {neighbor, cost}.
+ *  - Push {cost, node, discount} = {0, 0, 0} into a min-heap pq keyed by cost.
+ *  - Poll cur, mark visited[city]; return cost when city == n - 1.
+ *  - For each unvisited neighbour push the full-price entry, and if dis < discounts also push cost + weight / 2 with dis + 1.
+ * Time: O(E log E * discounts), Space: O(n + E)
+ *
+ * Follow-ups / Watch out:
+ *  - Discounts are per highway use and tolls are halved with integer division; confirm rounding.
+ *  - State must include discounts used - plain visited[city] can wrongly discard a cheaper-with-discount arrival (note the visited[] here marks cities only after polling).
+ *  - Return -1 if n-1 is unreachable.
+ *  - Graph is undirected here; cities may be revisited if it saves cost with a different discount count.
+ */
 public class ConnectCitiesWithDiscount {
 
     /**

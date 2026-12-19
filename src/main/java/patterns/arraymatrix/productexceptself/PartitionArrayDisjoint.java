@@ -3,6 +3,41 @@ package patterns.arraymatrix.productexceptself;
 /**
  * https://leetcode.com/problems/partition-array-into-disjoint-intervals
  */
+/**
+ * Problem: Find the smallest left partition length such that every left element <= every right element.
+ * https://leetcode.com/problems/partition-array-into-disjoint-intervals
+ *
+ * Brute Force (all methods, not implemented here):
+ *  - For each split i from 0 to n-2, compute the max of nums[0..i].
+ *  - Compute the min of nums[i+1..n-1] by scanning the right part.
+ *  - Return i + 1 for the first split where leftMax <= rightMin.
+ *  - Time: O(n^2), Space: O(1)
+ *  - Why not enough: it recomputes max and min for every split; prefix max / suffix min arrays reuse them.
+ *
+ * Method: partitionDisjoint()
+ * Approach 1: Prefix Max / Suffix Min Arrays
+ * Algorithm:
+ *  - Build left[i] = max of nums[0..i].
+ *  - Build right[i] = min of nums[i..end].
+ *  - Iterate i from 0 to nums.length-2.
+ *  - Return i + 1 at the first i with left[i] <= right[i + 1].
+ * Time: O(n), Space: O(n)
+ *
+ * Method: partitionDisjointEff()
+ * Approach 2: Single Pass with Running Maxima
+ * Algorithm:
+ *  - Track maxLeft (max of the left partition), max (max seen so far) and partition index p.
+ *  - If nums[i] < maxLeft, extend the left partition: p = i and maxLeft = max.
+ *  - Else if nums[i] > max, update max = nums[i].
+ *  - Return p + 1.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - The left partition must be non-empty and the right partition non-empty; the answer is the smallest valid left length.
+ *  - Equal values are allowed across the split (left <= right), so use <= and not <.
+ *  - All elements equal gives 1; an already sorted array also gives 1.
+ *  - Variation: return the partition itself, or count all valid split points (then prefix max <= suffix min at each i).
+ */
 public class PartitionArrayDisjoint {
 
     /**

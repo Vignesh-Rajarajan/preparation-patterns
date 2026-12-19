@@ -3,6 +3,33 @@ package patterns.trees.inorder;
 import patterns.trees.TreeNode;
 
 // https://leetcode.com/problems/recover-binary-search-tree/
+/**
+ * https://leetcode.com/problems/recover-binary-search-tree/
+ * Problem: Recover a BST in which exactly two nodes have been swapped, without changing its structure.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Do an inorder traversal and store the node values in a list.
+ *  - Sort a copy of the list.
+ *  - Compare the two lists to find the two positions that differ.
+ *  - Swap the values of the two corresponding nodes.
+ * Time: O(n log n), Space: O(n)
+ * Why not enough: it sorts and stores everything; one inorder pass finding the violation pairs needs no sort.
+ *
+ * Approach 2: Inorder Traversal Detecting Violations
+ * Algorithm:
+ *  - Inorder traverse keeping prevElement, the previously visited node.
+ *  - First time prevElement.val >= root.val set firstElement = prevElement.
+ *  - Every violation sets secondElement = root (so the last violation wins).
+ *  - After traversal swap firstElement.val and secondElement.val.
+ * Time: O(n), Space: O(h)
+ *
+ * Follow-ups / Watch out:
+ *  - Adjacent swapped nodes give one violation; non-adjacent give two (first prev, last current).
+ *  - Morris inorder gives O(1) space.
+ *  - Swap values rather than relinking nodes; confirm that is acceptable.
+ *  - Duplicates make the swapped pair ambiguous.
+ */
 public class SwapRecoverBST {
 
     TreeNode firstElement = null;

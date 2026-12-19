@@ -30,6 +30,31 @@ import java.util.List;
  * Line with 4 nodes: O — X — X — O. If you trim the ends once, you are left with 2 center nodes (X — X).
  * You can't trim anymore because they are connected to each other.
  */
+/**
+ * Problem: Find all roots of a tree that give the minimum height rooted tree (the tree centroids).
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For every node, treat it as the root.
+ *  - Run a BFS/DFS to compute the height of the tree rooted at it.
+ *  - Collect the roots with the minimal height.
+ * Time: O(n^2), Space: O(n)
+ * Why not enough: quadratic and times out for n ~ 2 * 10^4; trimming leaves finds the centroid in linear time.
+ *
+ * Approach 2: Topological Sort by trimming leaves
+ * Algorithm:
+ *  - Return [0] when n == 1; build the undirected graph and set indegree[i] = graph[i].size().
+ *  - Add all nodes with indegree 1 (leaves) to the leaves deque.
+ *  - While cnt > 2, remove the current layer of leaves (cnt -= size) and decrement indegree[w] of each neighbour.
+ *  - Neighbours whose indegree becomes 1 are the new leaves; the remaining leaves (1 or 2 nodes) are the answer.
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - There are at most 2 answers (the centroid(s) of the tree).
+ *  - n == 1 and n == 2 are special cases: all nodes are answers.
+ *  - Input is guaranteed to be a tree; for a general graph the idea fails.
+ *  - Deep recursion in the brute force can overflow the stack - use BFS.
+ */
 public class MinimumHeightTrees {
 
     //FUNCTION findMinHeightTreesBruteforce(n, edges):

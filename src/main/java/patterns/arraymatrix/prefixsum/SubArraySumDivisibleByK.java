@@ -15,6 +15,40 @@ import java.util.Map;
  *     at Sj the remainder/surplus is still 2
  *     that means  in between the subarry i...j the sum is divisible by K
  */
+/**
+ * Problem: Count sub-arrays whose sum is divisible by K.
+ *
+ * Brute Force (all methods, not implemented here):
+ *  - Iterate through the array with an index i from 0 to n-1.
+ *  - For each i, extend j from i to n-1 while maintaining a running sum of A[i..j].
+ *  - If the running sum % K == 0, increment the result.
+ *  - Time: O(n^2), Space: O(1)
+ *  - Why not enough: n up to 3 * 10^4; two equal prefix remainders already imply a divisible span, so count remainders.
+ *
+ * Method: subarraysDivByK()
+ * Approach 1: Prefix Sum Modulo + Hash Map
+ * Algorithm:
+ *  - Start with count = {0: 1} so prefixes divisible by K are counted.
+ *  - For each a in A, update prefix = (prefix + a % K + K) % K (keeps it non-negative).
+ *  - Add count.getOrDefault(prefix, 0) to res (equal remainders bound a divisible span).
+ *  - Increment count for prefix.
+ * Time: O(n), Space: O(K)
+ *
+ * Method: subarraysDivByKOptimised()
+ * Approach 2: Prefix Sum Modulo + Count Array
+ * Algorithm:
+ *  - Use int[] map of size K with map[0] = 1.
+ *  - Update prefix = (prefix + a % K + K) % K per element.
+ *  - Add map[prefix] to res before incrementing it.
+ *  - Increment map[prefix] and return res.
+ * Time: O(n), Space: O(K)
+ *
+ * Follow-ups / Watch out:
+ *  - Negative numbers: Java's % can return a negative remainder, hence the + K normalisation.
+ *  - Seed the count with remainder 0 once, so prefixes that are themselves divisible get counted.
+ *  - Result can reach n*(n+1)/2, which fits int for the stated limits but needs long beyond them.
+ *  - Variation: longest or shortest sub-array divisible by K (store first index of each remainder instead of counts).
+ */
 public class SubArraySumDivisibleByK {
 
     public int subarraysDivByK(int[] A, int K) {

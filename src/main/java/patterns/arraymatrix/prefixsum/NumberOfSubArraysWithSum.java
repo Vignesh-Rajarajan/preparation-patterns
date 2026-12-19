@@ -4,6 +4,41 @@ import java.util.HashMap;
 import java.util.Map;
 //https://leetcode.com/problems/binary-subarrays-with-sum/
 // tricky revise
+/**
+ * Problem: Count non-empty sub-arrays of a binary array whose sum equals goal.
+ * https://leetcode.com/problems/binary-subarrays-with-sum/
+ *
+ * Brute Force (all methods, not implemented here):
+ *  - Iterate through the array with an index i from 0 to n-1.
+ *  - For each i, extend j from i to n-1 while maintaining a running sum of nums[i..j].
+ *  - Increment the count each time the running sum equals goal.
+ *  - Time: O(n^2), Space: O(1)
+ *  - Why not enough: n can be 3 * 10^4 and this rescans overlapping ranges; prefix sums and windows reuse work.
+ *
+ * Method: numSubarraysWithSum()
+ * Approach 1: Prefix Sum + Hash Map
+ * Algorithm:
+ *  - Accumulate currSum over nums; if currSum == goal, count the prefix itself.
+ *  - Look up freq for currSum - goal: each earlier prefix with that sum starts a valid sub-array.
+ *  - Add freq.get(currSum - goal) to result.
+ *  - Record currSum in freq and return result.
+ * Time: O(n), Space: O(n)
+ *
+ * Method: numSubarraysWithSumOptimised()
+ * Approach 2: Sliding Window with Prefix Zeros
+ * Algorithm:
+ *  - Expand end, adding nums[end] to currentSum.
+ *  - While start < end and (nums[start] == 0 or currentSum > goal), shrink: count a leading zero in prefixZeros (reset to 0 on a 1) and advance start.
+ *  - If currentSum == goal, add 1 + prefixZeros to totalCount.
+ *  - Return totalCount.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - goal == 0: runs of zeros give n*(n+1)/2 sub-arrays; the sliding window needs care here, the hash map version handles it cleanly.
+ *  - If the array may contain negatives, the sliding window breaks; only the prefix-sum hash map works.
+ *  - Count can exceed int for long runs of zeros in huge arrays; consider long.
+ *  - Variation: atMost(goal) - atMost(goal - 1) with a standard window.
+ */
 public class NumberOfSubArraysWithSum {
     public int numSubarraysWithSum(int[] nums, int goal) {
         int currSum=0;

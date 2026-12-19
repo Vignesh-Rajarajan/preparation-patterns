@@ -7,6 +7,31 @@ import java.util.Arrays;
  *
  * concept is same as shipContainer in D days problem
  */
+/**
+ * https://leetcode.com/problems/split-array-largest-sum/
+ * Problem: Split nums into m contiguous subarrays to minimize the largest subarray sum.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Try each limit from max(nums) up to sum(nums).
+ *  - Greedily count the subarrays needed with sums <= limit.
+ *  - Return the first limit needing at most m subarrays.
+ * Time: O(n * sum), Space: O(1)
+ * Why not enough: sum can be up to about 10^9; feasibility is monotonic so binary search works.
+ *
+ * Approach 2: Binary Search on Answer
+ * Algorithm:
+ *  - Set left = max(nums) and right = sum(nums).
+ *  - For mid, isFeasible() greedily accumulates sum and increments partition when sum > limit.
+ *  - If partition <= m, set right = mid; otherwise left = mid + 1.
+ *  - Return left as the minimized largest sum.
+ * Time: O(n log(sum)), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - m = 1 returns the total sum and m = n returns the max element.
+ *  - DP alternative O(n^2 * m) with prefix sums; greedy + binary search is the optimal approach.
+ *  - Use long if sums can exceed int range.
+ */
 public class SubArraySplitSum {
 
     public int splitArray(int[] nums, int m) {

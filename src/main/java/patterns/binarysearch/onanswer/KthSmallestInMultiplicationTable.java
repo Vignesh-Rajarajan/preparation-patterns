@@ -17,6 +17,31 @@ package patterns.binarysearch.onanswer;
  * In this problem, if num satisfies enough, then of course any value larger than num can satisfy.
  * This monotonicity is the fundament of our binary search algorithm.
  */
+/**
+ * https://leetcode.com/problems/kth-smallest-number-in-multiplication-table/
+ * Problem: Find the kth smallest value in an m x n multiplication table.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Generate all m * n products i * j.
+ *  - Sort them (or use a min-heap and pop k times).
+ *  - Return the kth element.
+ * Time: O(m * n log(m * n)), Space: O(m * n)
+ * Why not enough: m and n can be 3 * 10^4, so storing all products is infeasible.
+ *
+ * Approach 2: Binary Search on Answer
+ * Algorithm:
+ *  - Set left = 1 and right = m * n.
+ *  - For mid, isFeasible() counts values <= mid as sum of min(mid / i, n) for rows i = 1..m.
+ *  - If count >= k, set right = mid; otherwise left = mid + 1.
+ *  - Return left, the smallest value with at least k entries <= it.
+ * Time: O(m log(m*n)), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Counting values <= mid per row is min(mid / i, n); the answer must be a value that actually appears in the table, which the smallest-satisfying search guarantees.
+ *  - Alternative: k-way merge with a min-heap over rows, O(k log m).
+ *  - Swap so m <= n to make the counting loop cheaper.
+ */
 public class KthSmallestInMultiplicationTable {
 
     public int findKthNumber(int m, int n, int k) {

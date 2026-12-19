@@ -6,6 +6,32 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Problem: Path sum problems: does a root-to-leaf path with targetSum exist, and list all such paths.
+ *
+ * Method: hasPathSum() - Recursive DFS
+ * Algorithm:
+ *  - Return false for a null root.
+ *  - At a leaf return true if targetSum - root.val == 0.
+ *  - Recurse into left and right with targetSum - root.val and OR the results.
+ * Time: O(n), Space: O(h)
+ * Brute force (not implemented): enumerate every root-to-leaf path, sum each and compare with targetSum. Time: O(n * h), Space: O(h)
+ *
+ * Method: pathSum() / pathSumUtil() - DFS Backtracking
+ * Algorithm:
+ *  - Add root.val to tempList.
+ *  - At a leaf with targetSum - root.val == 0 add a copy of tempList to result.
+ *  - Recurse left and right with the reduced target.
+ *  - Remove the last element of tempList before returning (backtrack).
+ * Time: O(n^2) worst case, Space: O(h)
+ * Brute force (not implemented): generate all root-to-leaf paths first, then filter those whose sum equals the target. Time: O(n * h), Space: O(n * h)
+ *
+ * Follow-ups / Watch out:
+ *  - Only root-to-leaf paths count; an internal node with a matching sum is not enough.
+ *  - Negative values mean you cannot prune when the remaining target goes below 0.
+ *  - Null root returns false / empty list even when the target is 0.
+ *  - Copy tempList when adding it to the result and remove the last element when backtracking.
+ */
 public class PathSum {
 
 

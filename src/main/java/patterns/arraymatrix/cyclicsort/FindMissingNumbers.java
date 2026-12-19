@@ -50,6 +50,66 @@ import java.util.List;
 //    Both in-place writes race with another reader. Exclusive ownership
 //    for the duration of the call belongs in the contract, next to
 //    "mutation is allowed."
+
+/**
+ * https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/
+ * Method: findDisappearedNumbers(int[] nums)
+ * Problem: Return all numbers in [1, n] that do not appear in nums.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For each v from 1 to n, scan the whole array looking for v.
+ *  - If v is not found, add it to result.
+ * Time: O(n^2), Space: O(1) extra
+ * Why not enough: quadratic; marking presence by index is linear.
+ *
+ * Approach 2: Cyclic Sort
+ * Algorithm:
+ *  - For each i, compute j = nums[i] - 1; if nums[i] == nums[j] do i++, otherwise swap nums[i] and nums[j].
+ *  - After sorting, every present value v sits at index v - 1.
+ *  - Scan i; whenever i + 1 != nums[i], add i + 1 to result.
+ * Time: O(n), Space: O(1)
+ *
+ * Method: findDisappearedNumbersAlter(int[] nums)
+ * Problem: Same as above.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For each v from 1 to n, linear scan nums for v.
+ *  - Add v to result when it is absent.
+ * Time: O(n^2), Space: O(1) extra
+ * Why not enough: same quadratic scan; negative marking reuses the array as a hash.
+ *
+ * Approach 2: Negative Marking
+ * Algorithm:
+ *  - For each num, set i = Math.abs(num) - 1 and mark nums[i] = -Math.abs(nums[i]).
+ *  - Positive values remain only at indices whose number never appeared.
+ *  - Scan nums and add i + 1 to res where nums[i] > 0.
+ * Time: O(n), Space: O(1)
+ *
+ * Method: missingNumber(int[] nums)
+ * Problem: Find the single missing number in [0, n].
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For each v from 0 to n, linear scan nums for v.
+ *  - Return the v that is not found.
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: quadratic; sum formula, XOR or cyclic sort give O(n).
+ *
+ * Approach 2: Cyclic Sort (value v at index v)
+ * Algorithm:
+ *  - While index < n, let correct = nums[index]; if nums[index] < n and nums[index] != nums[correct], swap them; else index++.
+ *  - Values equal to n are ignored (no slot for them).
+ *  - Scan i and return the first i where nums[i] != i.
+ *  - If none, return n.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Cyclic sort and negative marking both mutate the input; ask if modification is allowed, otherwise use a HashSet.
+ *  - Duplicates are why this is harder than the single missing number; missingNumber can use the sum formula n(n+1)/2 or XOR instead.
+ *  - Pitfall: in the cyclic loop compare values (nums[i] == nums[j]) to avoid an infinite swap on duplicates.
+ */
 public class FindMissingNumbers {
 
     //Brute Force

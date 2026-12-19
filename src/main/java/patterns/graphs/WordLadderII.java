@@ -4,6 +4,33 @@ import java.util.*;
 
 //https://leetcode.com/problems/word-ladder-ii
 // tricky hard bfs+dfs
+/**
+ * Problem: Return all shortest transformation sequences from beginWord to endWord, changing one letter at a time using words in wordList.
+ * Link: https://leetcode.com/problems/word-ladder-ii
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Run DFS/backtracking from beginWord changing one letter at a time to words in the list.
+ *  - Record every path that reaches endWord.
+ *  - Keep only the paths of minimum length.
+ * Time: exponential, Space: O(N * L)
+ * Why not enough: explores paths longer than shortest; BFS first limits to shortest levels.
+ *
+ * Approach 2: BFS to build parent map + DFS to rebuild paths
+ * Algorithm:
+ *  - Put wordList in wordSet; return empty results if endWord is missing.
+ *  - bfs(): expand level by level using getNextWords() (change one letter a-z); record adjacencyMap[nextWord] -> currentWord and stop after the level containing endWord.
+ *  - Use levelVisited so words in the same level can have multiple parents, then add it to visited after the level.
+ *  - dfs(endWord, beginWord, path) walks parents backwards, adding to path.
+ *  - On reaching beginWord, add the reversed path to results; backtrack by removing the last word.
+ * Time: O(N * L * 26 + number of paths * L), Space: O(N * L)
+ *
+ * Follow-ups / Watch out:
+ *  - Words are distinct and beginWord need not be in the word list; endWord must be.
+ *  - The number of shortest paths can be exponential, so the output size dominates.
+ *  - Bidirectional BFS reduces the search width.
+ *  - Allow multiple parents per word within the same level only.
+ */
 public class WordLadderII {
     private List<List<String>> results = new ArrayList<>();
     private Map<String, List<String>> adjacencyMap = new HashMap<>();

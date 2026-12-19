@@ -5,6 +5,63 @@ import java.util.Arrays;
 import java.util.Deque;
 import java.util.List;
 
+/**
+ * Problem: Jump game variants on an array of jump lengths.
+ *
+ * Method: canReachEnd()
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - From index 0, recursively try every jump length 1..nums[i].
+ *  - Return true if any path reaches the last index.
+ * Time: O(2^n), Space: O(n)
+ * Why not enough: exponential; farthest-reach tracking is O(n).
+ *
+ * Approach 2: Greedy Farthest Reach
+ * Algorithm:
+ *  - Start with curMax = nums[0].
+ *  - For i from 1 to nums.length - 1, if curMax < i return false (position i unreachable).
+ *  - Otherwise update curMax = max(curMax, i + nums[i]).
+ *  - Return true if the loop finishes.
+ * Time: O(n), Space: O(1)
+ *
+ * Method: canReach()
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - DFS from start trying both index + arr[index] and index - arr[index] without a visited set.
+ *  - Return true on reaching a zero value.
+ * Time: O(2^n), Space: O(n)
+ * Why not enough: revisits states and may loop; visited marking fixes it.
+ *
+ * Approach 2: BFS
+ * Algorithm:
+ *  - Return true if arr[start] == 0; otherwise push {start, arr[start]} into queue and mark visited.
+ *  - Poll an entry and compute jumpIndexFwd = index + value and jumpIndexBack = index - value.
+ *  - For each in-bounds, unvisited target, return true if its value is 0.
+ *  - Otherwise mark it visited and enqueue it; return false when queue empties.
+ * Time: O(n), Space: O(n)
+ *
+ * Method: minJump()
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Recursively try every jump length from each index.
+ *  - Return the minimum jumps over all paths to the last index.
+ * Time: O(2^n), Space: O(n)
+ * Why not enough: exponential; level-wise greedy BFS is O(n).
+ *
+ * Approach 2: Greedy Level-wise BFS
+ * Algorithm:
+ *  - Track curEnd (end of current jump range) and curFarthest (best reach seen).
+ *  - For each i before the last index, update curFarthest = max(curFarthest, i + nums[i]).
+ *  - When i == curEnd, take a jump: result++ and curEnd = curFarthest.
+ *  - Break once curEnd >= nums.length - 1.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Why does tracking the farthest reach prove reachability? Every index up to curMax is reachable, so a failure at i means all earlier jumps fall short.
+ *  - minJump greedy is BFS in disguise: each jump covers a contiguous range of indices.
+ *  - Edge cases: single element (0 jumps/true), nums[0] == 0 with n > 1, zeros in the middle.
+ *  - Jump Game II assumes the end is always reachable; Jump Game I does not.
+ */
 public class JumpsToReachEnd {
 
     /**

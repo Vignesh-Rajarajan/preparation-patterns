@@ -16,6 +16,31 @@ import java.util.Map.Entry;
  * <p>
  * https://github.com/UtkarshBehre/InterviewQuestionsPracticeInJava/blob/master/src/popularQuestionSet/GraphSplitwiseSimplify.java
  */
+/**
+ * Problem: Minimize the number of cash transactions among friends who owe each other money.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Enumerate all possible ways to settle debts among people (try each giver against each taker in all orders).
+ *  - Recursively settle one non-zero balance with another and recurse on the rest.
+ *  - Track the minimum number of transactions found.
+ * Time: O(n!), Space: O(n)
+ * Why not enough: factorial; the greedy settles using net balances in O(V * E).
+ *
+ * Approach 2: Net Balance Greedy Settlement (Graph.simplifyDebts)
+ * Algorithm:
+ *  - Compute net balance per person in debts[]: subtract debt for the giver i, add it to adjNode.adjVertices.
+ *  - Put negative balances into givers and positive balances into takers.
+ *  - Rebuild adjNodesList, then for each giver settle against takers one by one.
+ *  - If amountToTake < amountToGive, clear the taker and continue; otherwise settle the giver fully and break.
+ * Time: O(V * E), Space: O(V)
+ *
+ * Follow-ups / Watch out:
+ *  - Is greedy truly minimal? No: minimizing transactions in general is NP-hard (subset-sum style); greedy minimizes money-flow simplification but not always transaction count.
+ *  - Optimal approach: group zero-sum subsets of balances via bitmask DP / backtracking.
+ *  - Edge cases: everyone already settled (net 0), cycles that cancel out, floating-point money (use integers).
+ *  - Net balance is the only thing that matters; the original graph structure is irrelevant.
+ */
 public class GraphSplitwiseSimplify {
 
     static class Graph {

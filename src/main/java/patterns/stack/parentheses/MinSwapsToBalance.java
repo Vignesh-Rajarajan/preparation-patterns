@@ -14,6 +14,32 @@ import java.util.List;
  *
  *     This can be done by incrementing when we see opening ( bracket and decrementing vice versa.
  */
+/**
+ * Problem: Minimum swaps of brackets needed to balance a string of [ and ].
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Treat each string as a state in a BFS.
+ *  - From each state try every swap of two positions.
+ *  - Stop when a balanced string is found.
+ *  - Return the BFS depth.
+ * Time: Exponential in n, Space: exponential
+ * Why not enough: The state space explodes; the greedy using positions of "[" is linear.
+ *
+ * Approach 2: Greedy (positions of opening brackets)
+ * Algorithm:
+ *  - Collect indices of every '[' in list pos.
+ *  - Scan S: '[' increments OpenBraceCount and nextPosOfOpen, ']' decrements OpenBraceCount.
+ *  - When OpenBraceCount < 0, add pos.get(nextPosOfOpen) - i to sum and swap S[i] with that '['.
+ *  - Increment nextPosOfOpen, reset OpenBraceCount = 1 and return sum.
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - This variant counts adjacent swaps (pos - i), unlike LeetCode 1963 where any two can be swapped.
+ *  - Assumes the string has equal numbers of "[" and "]".
+ *  - The greedy swaps the closing bracket with the next available opening bracket.
+ *  - Already balanced input returns 0.
+ */
 public class MinSwapsToBalance {
     public static long swapCount(String s) {
 

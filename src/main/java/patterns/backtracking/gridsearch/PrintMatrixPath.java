@@ -3,6 +3,31 @@ package patterns.backtracking.gridsearch;
 import java.util.ArrayList;
 import java.util.Collections;
 
+/**
+ * Problem: Print all paths (as U/D/L/R strings) from the top-left to the bottom-right of a binary matrix moving only through 1-cells.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Enumerate all strings of moves U/D/L/R of length up to n * m - 1 (4^(n*m) strings).
+ *  - Simulate each from (0, 0).
+ *  - Keep strings that stay inside the grid, only use 1-cells, never revisit a cell and end at (n-1, m-1).
+ * Time: O(4^(n*m) * n * m), Space: O(n * m)
+ * Why not enough: it simulates invalid move strings to completion; DFS abandons a path the moment it hits a wall, a 0-cell or a visited cell.
+ *
+ * Approach 2: DFS Backtracking
+ * Algorithm:
+ *  - Return an empty result if the matrix is empty or mat[0][0] == 0; create the visited array.
+ *  - In recursionHelper, return if the cell is out of bounds, blocked or visited; add sb to result at the bottom-right cell.
+ *  - Mark visited[i][j] and try Up, Left, Down, Right: append the direction char, recurse, then deleteCharAt the last char.
+ *  - Unmark visited[i][j]; finally sort result lexicographically.
+ * Time: O(4^(n*m)), Space: O(n * m)
+ *
+ * Follow-ups / Watch out:
+ *  - Start or destination cell equal to 0, or an empty matrix: return an empty list.
+ *  - With only right/down moves the visited array is unnecessary and count is C(n+m-2, n-1) in the open grid.
+ *  - Paths may revisit cells only if unmarked after returning; forgetting the unmark is the classic bug.
+ *  - Shortest path only: BFS instead of DFS.
+ */
 public class PrintMatrixPath {
 
     public ArrayList<String> findPath(ArrayList<ArrayList<Integer>> mat) {

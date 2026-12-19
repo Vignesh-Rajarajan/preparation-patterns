@@ -4,6 +4,32 @@ import java.util.*;
 
 //https://leetcode.com/problems/find-the-safest-path-in-a-grid/
 //https://neetcode.io/solutions/find-the-safest-path-in-a-grid
+/**
+ * https://leetcode.com/problems/find-the-safest-path-in-a-grid/
+ * Problem: Find a path from (0, 0) to (n-1, n-1) maximising the minimum Manhattan distance to any thief.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For every cell compute its Manhattan distance to the nearest thief by scanning all thieves.
+ *  - DFS all paths from (0, 0) to (n-1, n-1), tracking the minimum safeness on the path.
+ *  - Return the maximum of those minima.
+ * Time: O(n^4) for distances plus exponential paths, Space: O(n^2)
+ * Why not enough: both parts are slow; multi-source BFS gives distances in O(n^2) and a max-heap Dijkstra / binary search handles the path part.
+ *
+ * Approach 2: Multi-source BFS + Dijkstra (max heap)
+ * Algorithm:
+ *  - Offer every thief cell (value 1) into the queue with dist = 0 and run level-by-level BFS to fill dist[][] for all cells.
+ *  - Offer {dist[0][0], 0, 0} into a max-heap.
+ *  - Poll curr; return distance at (n-1, n-1).
+ *  - For each unvisited neighbour mark visit and offer {min(distance, dist[r2][c2]), r2, c2}.
+ * Time: O(n^2 log n), Space: O(n^2)
+ *
+ * Follow-ups / Watch out:
+ *  - If (0, 0) or (n-1, n-1) holds a thief the answer is 0.
+ *  - This is a maximin path: use min when carrying the safeness and a max-heap.
+ *  - Alternative: binary search on safeness + BFS, or sort cells by distance with Union Find.
+ *  - Distance is Manhattan (BFS in 4 directions on the empty grid gives exactly that).
+ */
 public class SafestPath {
     public int maximumSafenessFactor(List<List<Integer>> grid) {
         int n = grid.size();

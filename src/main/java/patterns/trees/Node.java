@@ -3,6 +3,9 @@ package patterns.trees;
 import lombok.Data;
 import lombok.NonNull;
 
+/**
+ * Generic AVL tree node that stores data, its height and left/right children.
+ */
 @Data
 public class Node<T extends Comparable<T>> {
 

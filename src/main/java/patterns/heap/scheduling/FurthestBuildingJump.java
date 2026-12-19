@@ -6,6 +6,35 @@ import java.util.PriorityQueue;
  * https://leetcode.com/problems/furthest-building-you-can-reach/description/
  * tricky priority queue
  */
+/**
+ * https://leetcode.com/problems/furthest-building-you-can-reach/description/
+ * Problem: Find the furthest building reachable using limited bricks and ladders.
+ *
+ * Method: furthestBuildingBruteForce()
+ * Approach 1: Brute Force (Backtracking)
+ * Algorithm:
+ *  - backtrack(heights, index, bricks, ladders) returns index at the last building.
+ *  - If diff <= 0, move on to index + 1 for free.
+ *  - Try bricks (if bricks >= diff) and try a ladder (if ladders > 0), recursing on both.
+ *  - Return Math.max(useBricks, useLadder).
+ * Time: O(2^n), Space: O(n)
+ *
+ * Method: furthestBuilding()
+ * Approach 2: Max-Heap (greedy with regret)
+ * Algorithm:
+ *  - For each reach, compute diff = heights[reach + 1] - heights[reach]; skip if diff <= 0.
+ *  - Spend bricks on it: bricks -= diff and offer diff to queue (max-heap).
+ *  - If bricks < 0, return reach when ladders == 0.
+ *  - Otherwise use a ladder on the largest jump: ladders-- and bricks += queue.poll().
+ *  - If the loop ends, return heights.length - 1.
+ * Time: O(n log n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Keeping only the `ladders` largest jumps in a min-heap is equivalent: O(n log L) time, O(L) space, and it works online.
+ *  - Jumps with diff <= 0 are free and must not enter the heap; return the index of the last reachable building.
+ *  - If bricks == 0 and ladders == 0 the first positive jump stops you; if ladders >= n - 1 you reach the end.
+ *  - Backtracking is only for tiny inputs; do not memoise on (index, bricks, ladders) when bricks is huge.
+ */
 public class FurthestBuildingJump {
 
     //in games, you want to save your "best" items (ladders) for the biggest obstacles.

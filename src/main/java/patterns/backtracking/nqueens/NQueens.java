@@ -12,6 +12,49 @@ import java.util.List;
  * This is a perfect problem for backtracking - place the queens one by one, and when all possibilities are exhausted,
  * backtrack by removing a queen and placing it elsewhere.
  */
+/**
+ * https://leetcode.com/problems/n-queens/
+ * Problem: Place n queens on an n x n board so none attack each other; return all boards (or their count).
+ *
+ * Method: solveNQueens()
+ * Approach 1: Brute Force: all placements (not implemented here)
+ * Algorithm:
+ *  - Choose n cells out of n^2 for the queens: C(n^2, n) combinations.
+ *  - For each choice, check every pair of queens for same row, column or diagonal.
+ *  - Keep the boards with no attacking pair.
+ * Time: O(C(n^2, n) * n^2), Space: O(n^2)
+ * Why not enough: it ignores the one-queen-per-row structure; row-by-row backtracking only has n! candidates and prunes conflicts immediately.
+ *
+ * Approach 2: Backtracking row by row
+ * Algorithm:
+ *  - Fill board with '.' and call nQueensHelper(row, ...) starting at row 0.
+ *  - For each column i in the row, check isValidPlacement (column, upper-left and upper-right diagonals).
+ *  - If valid, set board[row][i] = 'Q' and recurse to row + 1.
+ *  - Reset to '.' (backtrack); when row == n, add construct(board) to result.
+ * Time: O(n!), Space: O(n^2)
+ *
+ * Method: totalNQueens()
+ * Approach 1: Brute Force: all permutations (not implemented here)
+ * Algorithm:
+ *  - Generate all n^n column choices (one per row) or all n! permutations of columns.
+ *  - Check diagonals for every pair of queens.
+ *  - Count the valid ones.
+ * Time: O(n! * n^2), Space: O(n)
+ * Why not enough: it validates only after full placement; backtracking prunes as soon as a queen is attacked.
+ *
+ * Approach 2: Backtracking with counter
+ * Algorithm:
+ *  - Same row-by-row search in backtrack(r, n, board) using isValidPlacement.
+ *  - Place 'Q' at board[r][c], recurse to r + 1, then reset to '.'.
+ *  - When r == n increment res instead of storing the board.
+ * Time: O(n!), Space: O(n^2)
+ *
+ * Follow-ups / Watch out:
+ *  - n = 2 and n = 3 have no solution; n = 1 has one.
+ *  - Count only: use bitmasks for columns and both diagonals (O(1) conflict checks).
+ *  - Symmetry: solve only the left half of the first row and double (handle the middle column for odd n).
+ *  - isValidPlacement scans the board per placement (O(n)); keeping boolean arrays for column and diagonals makes it O(1).
+ */
 public class NQueens {
 
     int res;

@@ -5,6 +5,33 @@ package patterns.graphs;
 
 import java.util.*;
 
+/**
+ * Problem: Find the minimum number of buses needed to travel from source to target stop (-1 if impossible).
+ * Link: https://leetcode.com/problems/bus-routes/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Treat every stop as a node and connect two stops if some bus serves both.
+ *  - Run BFS from source over stops where each edge costs one bus.
+ *  - Return the BFS distance when target is reached, else -1.
+ * Time: O(R * S^2) to build the stop graph, Space: O(R * S^2)
+ * Why not enough: a bus with S stops adds S^2 edges and BFS on stops blows up; BFS over routes avoids it.
+ *
+ * Approach 2: BFS over stops with visited routes
+ * Algorithm:
+ *  - Build stopToRoutes: map each stop to the list of bus routes passing through it.
+ *  - Push source into queue; track visitedStops and visitedRoutes[], busCount = 0.
+ *  - Process the queue level by level; for each currentStop, take every unvisited busId from stopToRoutes.
+ *  - For each nextStop in routes[busId], return busCount+1 if it equals target, else enqueue unseen stops; mark the route visited.
+ *  - After each level, increment busCount; return -1 if the queue empties.
+ * Time: O(R * S) (R routes, S stops per route), Space: O(R * S)
+ *
+ * Follow-ups / Watch out:
+ *  - Stops can be up to 10^6 so use a HashMap/Set, not an array indexed by stop id.
+ *  - source == target must return 0 before any BFS.
+ *  - Count buses not stops: the answer increments per level of routes, and marking a route visited (not just stops) is what keeps it linear.
+ *  - Follow-up: return the actual sequence of buses - store the parent route for each stop.
+ */
 public class BusStops {
     public int numBusesToDestination(int[][] routes, int source, int target) {
         // Edge case: If start and end are the same, no bus needed.

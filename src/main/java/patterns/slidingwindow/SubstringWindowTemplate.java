@@ -6,6 +6,25 @@ import java.util.List;
 import java.util.Map;
 
 /*https://leetcode.com/problems/find-all-anagrams-in-a-string/discuss/92007/Sliding-Window-algorithm-template-to-solve-all-the-Leetcode-substring-search-problem*/
+/**
+ * https://leetcode.com/problems/find-all-anagrams-in-a-string/discuss/92007/Sliding-Window-algorithm-template-to-solve-all-the-Leetcode-substring-search-problem
+ *
+ * Problem: Generic template for substring search problems (shown with find-all-anagrams): maintain a window over s that covers all chars of t.
+ *
+ * Approach 1: Sliding Window (frequency map + counter)
+ * Algorithm:
+ *  - Build map of char frequencies of t and set counter = map.size().
+ *  - Move end over s; for each char c in map decrement map[c], and when it hits 0 do counter--.
+ *  - While counter == 0 (window valid), take tempc = s.charAt(begin), restore map[tempc]++ and counter++ if it goes above 0.
+ *  - Record/update the result inside this inner loop, then begin++ to shrink the window.
+ * Time: O(n), Space: O(k)
+ *
+ * Follow-ups / Watch out:
+ *  - counter is initialised with map.size() (distinct chars), not the string length, because t may have duplicates.
+ *  - Undo the character at begin when shrinking, not the one at end.
+ *  - Fill in the result collection inside the inner while loop; the template itself leaves it blank.
+ *  - t longer than s returns an empty result immediately.
+ */
 public class SubstringWindowTemplate {
 
     public static List<Integer> slidingWindowTemplateByHarryChaoyangHe(String s, String t) {

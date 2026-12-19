@@ -7,6 +7,34 @@ import java.util.Random;
 /**
  * https://leetcode.com/problems/insert-delete-getrandom-o1/
  */
+/**
+ * https://leetcode.com/problems/insert-delete-getrandom-o1/
+ * Problem: Design a set with O(1) insert, remove and getRandom.
+ *
+ * Approach 1: Brute Force - ArrayList with Linear Operations (not implemented here)
+ * Algorithm:
+ *  - Keep an ArrayList of values.
+ *  - insert(val): scan for val; if absent, append.
+ *  - remove(val): scan and remove it from the list (shifts the tail).
+ *  - getRandom(): return list.get(random index).
+ * Time: insert/remove O(n), getRandom O(1), Space: O(n)
+ * Why not enough: contains and remove are linear.
+ *
+ * Approach 2: ArrayList + HashMap of Value -> Index
+ * Algorithm:
+ *  - list stores the values; map stores value -> its index in list.
+ *  - insert(val): return false if present; otherwise map.put(val, list.size()) and list.add(val).
+ *  - remove(val): get loc = map.get(val); if it is not last, move lastOne to list[loc] and update map[lastOne] = loc.
+ *  - Remove val from map and delete the last element of list.
+ *  - getRandom(): return list.get(rand.nextInt(list.size())).
+ * Time: O(1) average per operation, Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Swap-with-last removal: update the moved element's index BEFORE removing val from the map, and handle removing the last element itself.
+ *  - getRandom on an empty set - define behaviour.
+ *  - For duplicates use the multiset variant (GetRandomWithDuplicates).
+ *  - Random must be uniform; use one Random instance, and synchronise for multithreading.
+ */
 class OwnDataStructureUtil {
     ArrayList<Integer> list;
     HashMap<Integer, Integer> map;

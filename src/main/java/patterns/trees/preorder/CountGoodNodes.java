@@ -15,6 +15,37 @@ import java.util.Queue;
  *
  * Return the number of good nodes in the binary tree.
  */
+/**
+ * https://leetcode.com/problems/count-good-nodes-in-binary-tree/
+ * Problem: Count nodes that are not smaller than any node on the path from the root.
+ *
+ * Approach 1: Brute Force with Path List (goodNodesBruteForce)
+ * Algorithm:
+ *  - Keep tempList with all values on the current path.
+ *  - Copy and sort it; if root.val >= the largest element increment result.
+ *  - Recurse left and right, then remove the last element (backtrack).
+ * Time: O(n * h log h), Space: O(h)
+ *
+ * Approach 2: DFS carrying Path Max (goodNodes)
+ * Algorithm:
+ *  - recursionHelper(root, max) starts with max = Integer.MIN_VALUE.
+ *  - If root.val >= max update max = root.val and increment result.
+ *  - Recurse into left and right with the updated max.
+ * Time: O(n), Space: O(h)
+ *
+ * Approach 3: BFS with Pair (goodNodesBFS)
+ * Algorithm:
+ *  - Queue stores Pair(node, max value on the path).
+ *  - If t.val >= p.val increment count.
+ *  - Offer children with Math.max(child.val, p.val) as their path max.
+ * Time: O(n), Space: O(w)
+ *
+ * Follow-ups / Watch out:
+ *  - A node is good if its value is >= every ancestor; the root is always good.
+ *  - Initial max should be the minimum possible value (or root.val).
+ *  - Null root returns 0.
+ *  - DFS uses O(h) space; BFS uses O(w); skewed trees can overflow the recursion stack.
+ */
 public class CountGoodNodes {
 
     int result = 0;

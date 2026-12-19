@@ -21,6 +21,32 @@ package patterns.greedy;
  */
 
 // unsolved
+/**
+ * Problem: Minimum operations (add 1 to one element, or double all elements) to build target from an all-zero array.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - BFS over arrays: start from all zeros.
+ *  - From each array state, generate next states by incrementing one element or doubling all elements.
+ *  - Return the number of levels when the target array is reached.
+ * Time: O(exponential in values), Space: O(states)
+ * Why not enough: state space explodes; reverse greedy counts bits directly.
+ *
+ * Approach 2: Reverse Greedy with Bit Counting
+ * Algorithm:
+ *  - For each num in target, repeatedly work backwards until num is 0.
+ *  - If num is odd (num & 1), do totalIncrements++ and num--.
+ *  - If num is still > 0, halve it (num >>= 1) and count currentDoubles++.
+ *  - Doubling is shared by all elements, so maxDoubles = max(maxDoubles, currentDoubles).
+ *  - Return totalIncrements + maxDoubles.
+ * Time: O(n log maxValue), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Why reverse? Going backward, an odd number must have come from +1 and an even number from doubling, so the moves are forced.
+ *  - Doubling is shared across all elements, so it costs only the max bit-length, while increments are per element (popcount).
+ *  - Edge cases: all zeros (answer 0), single element, large values near int limit.
+ *  - Answer = sum of popcounts + (max highest-bit position).
+ */
 class CountMinimumStepsToFormDesiredInputArray {
     public static int countMinOperations(int[] target) {
         int totalIncrements = 0;

@@ -6,6 +6,32 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * Problem: Build the minimum spanning tree of a weighted undirected graph and report its edges and total weight.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Enumerate all subsets of n - 1 edges.
+ *  - Keep subsets that connect all vertices without cycles.
+ *  - Return the one with minimum total weight.
+ * Time: O(C(E, n-1) * n), Space: O(n)
+ * Why not enough: combinatorial; sorting edges and skipping cycle-forming ones gives the MST greedily.
+ *
+ * Approach 2: Kruskal's with Union Find
+ * Algorithm:
+ *  - Copy graph into the edges list and sort it by weight (index 2).
+ *  - Create DisjointSetByRank ds of size n.
+ *  - For each edge {u, v, w}, if ds.findParent(u) != ds.findParent(v) call ds.union(u, v).
+ *  - Add the edge to mst and w to sum; return mst as an array.
+ * Time: O(E log E), Space: O(V + E)
+ *
+ * Follow-ups / Watch out:
+ *  - Disconnected graph yields a minimum spanning forest, not a tree - check for n - 1 edges.
+ *  - Ties in weights can give different but equally valid MSTs.
+ *  - The MST is unique if all edge weights are distinct.
+ *  - Directed graph: this does not apply (needs Chu-Liu/Edmonds minimum arborescence).
+ *  - Kruskal's suits sparse graphs, Prim's suits dense graphs.
+ */
 public class KruskalMST {
 
     public static void main(String[] args) {

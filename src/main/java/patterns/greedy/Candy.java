@@ -5,6 +5,33 @@ import java.util.Arrays;
 /**
  * https://leetcode.com/problems/candy/
  */
+/**
+ * https://leetcode.com/problems/candy/
+ * Problem: Give each child at least one candy such that higher-rated children get more than their neighbors; minimize total.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Start with 1 candy per child.
+ *  - Repeat: scan all adjacent pairs; if a higher-rated child does not have more candy, raise it by 1.
+ *  - Stop when a full pass makes no change.
+ *  - Sum the candies.
+ * Time: O(n^2) worst case (long monotone slope), Space: O(n)
+ * Why not enough: slopes cause many repeated passes; two passes suffice.
+ *
+ * Approach 2: Two-Pass Greedy
+ * Algorithm:
+ *  - Initialise num[] with 1 candy for every child.
+ *  - Left to right: if ratings[i] > ratings[i - 1], set num[i] = num[i - 1] + 1.
+ *  - Right to left: if ratings[i - 1] > ratings[i], set num[i - 1] = max(num[i] + 1, num[i - 1]).
+ *  - Sum num[] into result.
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Why two passes? Left pass satisfies left-neighbor rule, right pass satisfies right-neighbor rule; max keeps both satisfied.
+ *  - Equal ratings impose no constraint, so neighbors with equal ratings may get different candy counts.
+ *  - Can it be done in O(1) space? Yes, by counting up/down slope lengths and handling the peak with max(up, down).
+ *  - Pitfall: in the right-to-left pass use max with the existing value, not plain assignment.
+ */
 class Candy {
 
 

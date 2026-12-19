@@ -16,6 +16,32 @@ package patterns.greedy.linesweep;
  * Sum:       -2       2        3      2      -2
  * PrefixSum: -2       0        3      5       3
  */
+/**
+ * https://leetcode.com/problems/range-addition/
+ * Problem: Apply many range updates [start, end, val] to a zero array of given length and return the result.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Start with an array of zeros.
+ *  - For each update loop from start to end and add val to every cell.
+ *  - Return the array.
+ * Time: O(n * k), Space: O(1) extra
+ * Why not enough: long ranges are re-walked per update; a difference array makes each update O(1).
+ *
+ * Approach 2: Difference Array (Line Sweep)
+ * Algorithm:
+ *  - Create result[length] filled with zeros.
+ *  - For each update, add val at result[start].
+ *  - Subtract val at result[end + 1] if end < length - 1.
+ *  - Take a prefix sum: result[i] += result[i - 1] for i from 1 to length - 1.
+ * Time: O(n + k), Space: O(1) extra
+ *
+ * Follow-ups / Watch out:
+ *  - Difference array: update only the boundaries and prefix-sum once at the end.
+ *  - Check the end + 1 < length guard to avoid out-of-bounds.
+ *  - Edge cases: updates covering the whole array, negative values, overlapping updates.
+ *  - If queries were interleaved with updates, a Fenwick tree would be needed.
+ */
 public class ModifyArray {
 
     public int[] getModifiedArray(int length, int[][] updates) {

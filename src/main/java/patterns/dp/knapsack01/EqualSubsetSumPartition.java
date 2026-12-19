@@ -4,6 +4,51 @@ package patterns.dp.knapsack01;
 import java.util.Arrays;
 
 // https://leetcode.com/problems/partition-equal-subset-sum/
+/**
+ * https://leetcode.com/problems/partition-equal-subset-sum/
+ *
+ * Problem: Decide whether nums can be partitioned into two subsets with equal sum.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - If the total sum is odd, return false immediately.
+ *  - Recurse over the elements with target = sum / 2: either take nums[i] or skip it.
+ *  - Return true if target hits 0; return false if target < 0 or elements run out.
+ *  - The answer is the OR of both branches.
+ * Time: O(2^n), Space: O(n) recursion stack
+ * Why not enough: exponential; the (index, target) states repeat and fit a boolean table.
+ *
+ * Approach 2: Tabulation (canPartition)
+ * Algorithm:
+ *  - If sum is odd return false; otherwise target half = sum / 2 (subset-sum to half).
+ *  - State: dp[i][j] = true if some subset of nums[0..i] sums to j.
+ *  - Base case: dp[i][0] = true; dp[0][nums[0]] = true if nums[0] <= half.
+ *  - Transition: dp[i][j] = dp[i-1][j] (without) || dp[i-1][j - val] (with, if j >= val).
+ *  - Answer = dp[n-1][half].
+ * Time: O(n * sum), Space: O(n * sum)
+ *
+ * Approach 3: Memoization (canPartitionBottomUp / sumPossible)
+ * Algorithm:
+ *  - State: cache[i][target] = can nums[i..] form target.
+ *  - Base cases: target < 0 -> false; target == 0 -> true; i >= n -> false.
+ *  - Transition: sumPossible(i+1, target - nums[i]) || sumPossible(i+1, target).
+ *  - Answer = sumPossible(0, sum / 2).
+ * Time: O(n * sum), Space: O(n * sum)
+ *
+ * Approach 4: Space-Optimised DP (canPartitionSpace)
+ * Algorithm:
+ *  - Keep only a row dp[j] = can sum j be formed from elements processed so far; dp[0] = true.
+ *  - For each nums[j], build current[target] = dp[target] || dp[target - nums[j]].
+ *  - Replace dp = current after each element.
+ *  - Answer = dp[half].
+ * Time: O(n * sum), Space: O(sum)
+ *
+ * Follow-ups / Watch out:
+ *  - Reconstruct the two subsets: walk back through the dp table, taking nums[i] when dp[i-1][j] is false but dp[i-1][j - nums[i]] is true.
+ *  - 1D boolean array iterated from half down to nums[i] avoids the extra row copy used in canPartitionSpace.
+ *  - Edge cases: odd sum, single element, nums[0] > half (the first-row init is skipped), and zeros.
+ *  - Partitioning into k equal subsets is a different (backtracking / bitmask) problem; large sums can use a bitset shift.
+ */
 class EqualSubsetSumPartition {
 
 // 			  0	  1	  2   3   4  5

@@ -3,6 +3,31 @@ package patterns.stack.simulation;
 /**
  * tricky
  */
+/**
+ * Problem: Find the celebrity (known by all, knows nobody) among n people using knows(a, b).
+ *
+ * Method: findCelebrityGraph()
+ * Approach 1: Brute Force - Graph In-degree / Out-degree (check every pair)
+ * Algorithm:
+ *  - For every pair (j, i) with j != i, if knows(j, i) do outDegree[j]++ and inDegree[i]++.
+ *  - The celebrity has inDegree == n - 1 and outDegree == 0.
+ *  - Return that index, else -1.
+ * Time: O(n^2), Space: O(n)
+ *
+ * Method: findCelebrity()
+ * Approach 2: Elimination (Two Pass)
+ * Algorithm:
+ *  - Start with candidate = 0; for i from 1 to n-1, if knows(candidate, i) then candidate = i.
+ *  - Verify: for every i != candidate, candidate must not know i and i must know candidate.
+ *  - Return candidate if verified, else -1.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - At most one celebrity can exist.
+ *  - Verification pass is required: elimination only finds a candidate.
+ *  - Calls to knows() are the cost metric; elimination uses at most 3(n - 1).
+ *  - n == 1 returns that person.
+ */
 public class CelebrityProblem {
     /**
      * @param n a party with n people

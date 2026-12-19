@@ -7,6 +7,50 @@ import java.util.Map;
 
 //https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal
 
+/**
+ * https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal
+ * Problem: Build a binary tree from its inorder and postorder traversal arrays.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Take the last element of the current postorder range as the root.
+ *  - Linearly search the inorder range for that value to find the split position.
+ *  - Copy the left and right parts of both arrays into new subarrays and recurse (right part builds from the postorder tail).
+ *  - Join the two built subtrees under the root.
+ * Time: O(n^2), Space: O(n^2) from the array copies
+ * Why not enough: the linear search per node and array copying are slow; a HashMap of inorder indices and index windows fix both.
+ *
+ * Approach 2: Recursion + HashMap (buildTree)
+ * Algorithm:
+ *  - Store value -> index of inorder in inorderIndexMap.
+ *  - postorderIndex starts at the last element: the next root is postorder[postorderIndex--].
+ *  - Locate rootValue in inorderIndexMap to split inorder into left and right ranges.
+ *  - Build the right subtree first, then the left (reverse of LEFT-RIGHT-ROOT).
+ * Time: O(n), Space: O(n)
+ *
+ * Approach 3: Recursion with Index Windows (buildTreeAlternative / helperFn)
+ * Algorithm:
+ *  - Map inorder values to indices, then root = postorder[pe] with divider = map.get(root.val).
+ *  - leftWindow = divider - iStart is the size of the left subtree.
+ *  - Left subtree uses inorder [iStart, divider-1] and postorder [ps, ps+leftWindow-1].
+ *  - Right subtree uses inorder [divider+1, iEnd] and postorder [ps+leftWindow, pe].
+ * Time: O(n), Space: O(n)
+ *
+ * Approach 4: Iterative with Stack (buildTreeIterative)
+ * Algorithm:
+ *  - Create root from the last postorder element and push it on the stack; inorderPos starts at the end.
+ *  - For each remaining postorder value create cur.
+ *  - While stack.peek().val == inorder[inorderPos], pop into node and decrement inorderPos.
+ *  - If node != null make cur its left child, otherwise make cur the right child of stack.peek().
+ *  - Push cur on the stack.
+ * Time: O(n), Space: O(h)
+ *
+ * Follow-ups / Watch out:
+ *  - Values must be unique, otherwise the inorder split is ambiguous.
+ *  - Build the right subtree before the left when consuming postorder from the end.
+ *  - Preorder + postorder alone does not identify a unique tree (only for full binary trees); inorder is needed.
+ *  - Skewed input makes recursion O(n) deep; the iterative stack version avoids that. Handle empty arrays.
+ */
 public class ConstructTreeFromInorderAndPostorder {
     int postorderIndex;
     public TreeNode buildTree(int[] inorder, int[] postorder) {

@@ -40,6 +40,32 @@ package patterns.graphs.unionfind;
 
 
  */
+/**
+ * https://leetcode.com/problems/redundant-connection-ii/
+ * Problem: Find the edge to remove from a directed graph so it becomes a rooted tree.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For each edge in reverse order, remove it from the graph.
+ *  - Check whether the remaining graph is a rooted tree (one root, every other node has in-degree 1, all reachable, no cycle).
+ *  - Return the first (latest) edge whose removal yields a valid rooted tree.
+ * Time: O(n^2), Space: O(n)
+ * Why not enough: O(n) check for each of n edges; Union Find with a two-parent detection solves it in one pass.
+ *
+ * Approach 2: Union Find with two-parent detection
+ * Algorithm:
+ *  - Scan edges filling parent[v] = u; if parent[v] is already set record edgeHasMultipleParent = i (the second parent edge).
+ *  - Run UnionFind skipping edgeHasMultipleParent; the first failed union sets edgeMakesCycle.
+ *  - If there is no node with two parents return edges[edgeMakesCycle].
+ *  - If a cycle still exists, the first parent edge {parent[v], v} is the answer; otherwise return edges[edgeHasMultipleParent].
+ * Time: O(n * alpha(n)), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Three cases: a node with two parents (no cycle), a cycle only, or both.
+ *  - When both exist, the right answer is the earlier of the two parent edges (the one that is in the cycle).
+ *  - If several answers are valid return the one that appears last in the input.
+ *  - The undirected version (Redundant Connection I) is a plain Union Find.
+ */
 public class RedundantConnectionII {
     public int[] findRedundantDirectedConnection(int[][] edges) {
         int numNodes = edges.length, edgeHasMultipleParent = -1, edgeMakesCycle = -1;

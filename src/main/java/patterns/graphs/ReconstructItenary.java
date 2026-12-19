@@ -3,6 +3,33 @@ package patterns.graphs;
 import java.util.*;
 
 //https://leetcode.com/problems/reconstruct-itinerary/
+/**
+ * Problem: Rebuild a flight itinerary starting at JFK that uses all tickets once and is lexically smallest.
+ * Link: https://leetcode.com/problems/reconstruct-itinerary/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Build a graph of tickets and try every ordering of destinations from JFK with backtracking.
+ *  - Stop a branch when a ticket is reused or no ticket is left.
+ *  - Among valid itineraries use all tickets, keep the lexically smallest.
+ * Time: O(E!) in the worst case, Space: O(E)
+ * Why not enough: backtracking tries many orderings, Hierholzer solves it in O(E log E).
+ *
+ * Approach 2: Hierholzer's algorithm (DFS post-order)
+ * Algorithm:
+ *  - Build targets: map each source airport to a PriorityQueue of destinations (lexical order).
+ *  - Call visit("JFK", targets, route).
+ *  - In visit, while the airport has destinations, poll the smallest nextAirport (removing the ticket) and recurse.
+ *  - When stuck, add the airport to the front of route (post-order handles dead ends).
+ *  - route then holds the final itinerary.
+ * Time: O(E log E), Space: O(E)
+ *
+ * Follow-ups / Watch out:
+ *  - A valid itinerary is guaranteed to exist (Eulerian path); without that guarantee you need a degree check.
+ *  - Multiple tickets for the same pair are allowed, so use a multiset / PriorityQueue with removal.
+ *  - Dead-end airports go to the route first, hence the reversed construction.
+ *  - Directed graph: do not add the reverse edge.
+ */
 public class ReconstructItenary {
 
     public List<String> findItinerary(List<List<String>> tickets) {

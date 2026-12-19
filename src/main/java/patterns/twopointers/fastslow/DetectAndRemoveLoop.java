@@ -1,5 +1,46 @@
 package patterns.twopointers.fastslow;
 
+/**
+ * Problem: Detect a loop in a linked list and remove it (or find where the cycle begins).
+ *
+ * Method: detectAndRemoveLoop() / removeLoop()
+ * Brute Force (not implemented here):
+ * Algorithm:
+ *  - Traverse the list storing every visited node in a HashSet.
+ *  - The first node seen twice marks the loop; the previous node is the last node of the loop.
+ *  - Set that previous node's next to null.
+ * Time: O(n), Space: O(n)
+ * Why not enough: extra memory; Floyd's uses O(1) space.
+ * Approach 1: Floyd Cycle Detection with Brute-Force Removal
+ * Algorithm:
+ *  - Move slow one step and fast two steps until they meet (loop present) or fast hits null.
+ *  - On meeting, call removeLoop(slow, node).
+ *  - In removeLoop, start ptr1 at the head and for each ptr1 walk ptr2 around the loop from loop.
+ *  - If ptr2.next == ptr1, the loop's last node is ptr2; otherwise move ptr1 = ptr1.next.
+ *  - Set ptr2.next = null to break the loop.
+ * Time: O(n^2) worst case, Space: O(1)
+ *
+ * Method: detectCycle()
+ * Brute Force (not implemented here):
+ * Algorithm:
+ *  - Store visited nodes in a HashSet while traversing.
+ *  - The first repeated node is the cycle start.
+ * Time: O(n), Space: O(n)
+ * Why not enough: extra memory; Floyd's phase two finds the start in O(1) space.
+ * Approach 2: Floyd Cycle Start Detection
+ * Algorithm:
+ *  - Return null for an empty or single-node list.
+ *  - Move fast two steps and slow one step until fast == slow.
+ *  - Reset root = head and move slow and root one step each until they meet.
+ *  - Return that node as the start of the cycle (null if fast reaches the end).
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Why Floyd works: after meeting, the distance from head to the cycle start equals the distance from the meeting point to the start (modulo the cycle length).
+ *  - Handle empty list, single node and a self-loop (node pointing to itself).
+ *  - Follow-up: also find the cycle length by walking from the meeting point until you return to it.
+ *  - If the loop includes the head, removal needs a special case.
+ */
 class DetectAndRemoveLoop { 
   
     static Node head; 

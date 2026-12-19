@@ -14,6 +14,32 @@ import java.util.Map;
  *       -> map.key.startsWith(prefix) add it to sum
  *     -> return sum
  */
+/**
+ * https://leetcode.com/problems/map-sum-pairs/
+ * Problem: Design a map supporting insert(key, val) and sum(prefix) returning the sum of values of all keys with that prefix.
+ *
+ * Approach 1: Brute Force - HashMap + Scan on sum (not implemented here)
+ * Algorithm:
+ *  - Keep a HashMap key -> value.
+ *  - insert(key, val): put(key, val) (overwrites).
+ *  - sum(prefix): iterate through all keys and add the values of keys that startWith(prefix).
+ * Time: insert O(1), sum O(n * L), Space: O(n * L)
+ * Why not enough: sum checks every key each time.
+ *
+ * Approach 2: Trie with Prefix Sums + Diff Tracking
+ * Algorithm:
+ *  - insert(key, val): compute diff = val - sumStorage.getOrDefault(key, 0) and store sumStorage[key] = val (handles overwrites).
+ *  - Walk/create TrieNode children for each char of key and add diff to head.value at every node on the path.
+ *  - sum(prefix): walk the trie along prefix, returning 0 if any child is missing.
+ *  - Return the value stored at the last node, which is the sum of all keys sharing the prefix.
+ * Time: insert O(L), sum O(L), Space: O(total chars)
+ *
+ * Follow-ups / Watch out:
+ *  - Re-inserting an existing key replaces its value - the trie stores the delta, not the new value.
+ *  - Prefix that does not exist returns 0.
+ *  - Negative values are allowed unless stated otherwise; use int/long carefully.
+ *  - Delete/decrement support requires the same diff approach; concurrent updates need synchronisation.
+ */
 public class MapSum {
 
     TrieNode root;

@@ -21,6 +21,32 @@ package patterns.stack.parentheses;
  * hacker cup: started :):): YES
  * :((: NO
  */
+/**
+ * Problem: Check whether a message has balanced parentheses, treating ":(" and ":)" as emoticons.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Find every ":(" and ":)" that could be an emoticon.
+ *  - For each, try treating it as an emoticon and as a normal bracket.
+ *  - Validate each full assignment with a counter.
+ *  - Return true if any assignment is balanced.
+ * Time: O(2^e * n) where e is emoticon count, Space: O(e)
+ * Why not enough: Exponential; tracking the min and max open count covers all choices in one pass.
+ *
+ * Approach 2: Counting (min/max open range)
+ * Algorithm:
+ *  - Track minOpen and maxOpen possible number of unclosed "(".
+ *  - On "(": maxOpen++ always; minOpen++ only when i == 0 or the previous char is ':' (as coded).
+ *  - On ")": minOpen = Math.max(0, minOpen - 1); if not an emoticon, maxOpen-- and break if maxOpen < 0.
+ *  - Return maxOpen >= 0 && minOpen == 0.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Empty message is balanced.
+ *  - An emoticon char sequence such as ":)" can still act as a closing bracket, hence the range of possibilities.
+ *  - The min/max open counters must clamp at zero.
+ *  - Other characters are ignored.
+ */
 public class BalancedSmiley {
 
     /**

@@ -5,6 +5,34 @@ package patterns.slidingwindow.variablesize;
  * <p>
  * revise
  */
+/**
+ * https://leetcode.com/problems/longest-repeating-character-replacement/
+ *
+ * Problem: Longest substring that can be made of one repeated char with at most k replacements.
+ *
+ * Method: characterReplacementBruteForce()
+ * Approach 1: Brute Force
+ * Algorithm:
+ *  - For each start i, create a fresh cache[26] and maxCharCount = 0.
+ *  - Extend j from i, increment cache[currentChar - 'A'] and update maxCharCount.
+ *  - If j - i + 1 - maxCharCount <= k, the substring is valid: result = Math.max(result, j - i + 1).
+ * Time: O(n^2), Space: O(1)
+ *
+ * Method: characterReplacement()
+ * Approach 2: Sliding Window
+ * Algorithm:
+ *  - For each right, increment freq[currentChar - 'A'] and update mostFreqLetter.
+ *  - lettersToChange = (right - left + 1) - mostFreqLetter.
+ *  - If lettersToChange > k, decrement freq of s.charAt(left), left++ and recompute mostFreqLetter over freq[26].
+ *  - maxLength = Math.max(maxLength, right - left + 1).
+ * Time: O(26 * n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Uppercase A-Z is assumed (freq[26]); lowercase or mixed input would index out of range.
+ *  - mostFreqLetter does not need to decrease on shrink for the length answer, but this code recomputes it, costing O(26) per shrink.
+ *  - k >= n returns n; k == 0 is the longest run of one character.
+ *  - Streaming: window can be extended online; to return the substring track the window start of the best length.
+ */
 public class LongestRepeatCharReplace {
 
     public int characterReplacementBruteForce(String s, int k){

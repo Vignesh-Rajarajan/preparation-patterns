@@ -7,6 +7,36 @@ import java.util.Map;
  * https://leetcode.com/problems/longest-substring-without-repeating-characters/
  */
 
+/**
+ * https://leetcode.com/problems/longest-substring-without-repeating-characters/
+ *
+ * Problem: Length of the longest substring without repeating characters.
+ *
+ * Method: lengthOfLongestSubstring()
+ * Approach 1: Sliding Window (frequency map + duplicate counter)
+ * Algorithm:
+ *  - Increment map count of s.charAt(end); if it exceeds 1, counter++ (a duplicate exists).
+ *  - While counter > 0, decrement the count of s.charAt(begin) (counter-- if it was > 1) and begin++.
+ *  - result = Math.max(result, end - begin + 1); end++.
+ * Time: O(n), Space: O(k)
+ *  - Brute force (not implemented here): for each start i extend j adding chars to a set until a duplicate appears, tracking the longest. Time: O(n^2), Space: O(min(n, charset)).
+ *
+ * Method: lengthOfLongestSubstringOpt()
+ * Approach 2: Sliding Window (last seen index array)
+ * Algorithm:
+ *  - arr[ch] stores the index + 1 where ch was last seen.
+ *  - startIndex = Math.max(startIndex, arr[s.charAt(curr)]) skips past the previous occurrence.
+ *  - res = Math.max(res, curr - startIndex + 1).
+ *  - Set arr[s.charAt(curr)] = curr + 1.
+ * Time: O(n), Space: O(1)
+ *  - Brute force (not implemented here): check every substring for duplicates with a set (or sort). Time: O(n^3), Space: O(min(n, charset)).
+ *
+ * Follow-ups / Watch out:
+ *  - The optimized version uses arr[256]; characters beyond the extended ASCII range would crash.
+ *  - Empty string returns 0; all same characters return 1.
+ *  - Return the substring itself by remembering startIndex of the best length.
+ *  - Streaming: the last-seen index map works online; the window start only moves forward via Math.max.
+ */
 public class LongestUniqueSubstring {
 
     public static int lengthOfLongestSubstring(String s) {

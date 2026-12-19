@@ -7,6 +7,31 @@ import java.util.Map;
 /**
  * https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/
  */
+/**
+ * https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/
+ * Problem: Build a binary tree from its preorder and inorder traversal arrays.
+ *
+ * Approach 1: Brute Force - Recursion with Array Copies (buildTreeAlter)
+ * Algorithm:
+ *  - root = new TreeNode(preorder[0]).
+ *  - Linearly search inorder for root.val to find mid.
+ *  - Recurse with Arrays.copyOfRange for the left (preorder 1..mid, inorder 0..mid-1) and right parts.
+ * Time: O(n^2), Space: O(n^2) from array copies
+ *
+ * Approach 2: Recursion + HashMap (buildTree)
+ * Algorithm:
+ *  - Store value -> index of inorder in hm.
+ *  - preorder[index++] is the next root (currValue).
+ *  - Use hm.get(currValue) to bound the left range [left, pos-1] and right range [pos+1, right].
+ *  - Build node.left first, then node.right; return null when right < left.
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Values must be unique, otherwise the inorder split is ambiguous.
+ *  - Build left before right when consuming preorder from the front.
+ *  - Pre + post order without inorder cannot rebuild a unique tree; clarify which traversals are given.
+ *  - Skewed input makes recursion O(n) deep; an iterative stack version exists. Handle empty arrays.
+ */
 class ConstructTreeFromInorderAndPreorder {
 
     // The basic idea is here:

@@ -5,6 +5,32 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Problem: Expand a string such as "{a,b}c{d,e}" into all possible sorted words by choosing one option per brace group.
+ *
+ * Approach 1: Brute Force: iterative prefix expansion (not implemented here)
+ * Algorithm:
+ *  - Scan the string and, for each '{', find its group of options.
+ *  - Repeatedly rebuild the list of strings: for each current prefix, append every option of the next group.
+ *  - Plain text segments are appended to every prefix unchanged.
+ *  - Sort the final list.
+ * Time: O(N * 3^(N/7)), Space: O(3^(N/7) * N)
+ * Why not enough: it materialises the full list of prefixes at every group (large intermediate memory); backtracking shares a single StringBuilder and writes results only when complete.
+ *
+ * Approach 2: Parse into Blocks + Backtracking
+ * Algorithm:
+ *  - parseStringIntoBlocks splits s into blocks: a "{a,b}" group becomes a sorted options array, plain text becomes a single-item array.
+ *  - backtrack(index, blocks, currentPath, results) adds currentPath to results when index == blocks.size().
+ *  - For each option in blocks.get(index), append it and recurse with index + 1.
+ *  - Shrink currentPath by option.length() (backtrack); finally sort results.
+ * Time: O(N * 3^(N/7)), Space: O(N)
+ *
+ * Follow-ups / Watch out:
+ *  - Nested braces such as "{a,{b,c}}" are not supported by this parser; would need a stack or recursive descent.
+ *  - Duplicate options like "{a,a}": decide whether to dedupe the results (use a TreeSet) or keep duplicates.
+ *  - Empty string returns [""] here (one empty block list); confirm the expected output with the interviewer.
+ *  - Output can be huge; if only the k-th word is needed, compute it with mixed-radix indexing instead of generating all.
+ */
 public class ExpandBraces {
 
     //Time complexity: O ( N ⋅ 3 ^N / 7 )

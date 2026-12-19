@@ -2,6 +2,48 @@ package patterns.dp.unboundedknapsack;
 
 import java.util.*;
 
+/**
+ * Problem: Find the least number of perfect squares that sum to n.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Recurse on n.
+ *  - Try every square i*i <= n: 1 + solve(n - i*i).
+ *  - Return the minimum; solve(0) = 0.
+ *  - No caching, so subproblems repeat.
+ * Time: O(sqrt(n)^n) roughly, Space: O(n) recursion stack
+ * Why not enough: exponential; the DP / BFS reuse values for each n.
+ *
+ * Approach 2: Tabulation (numSquaresDp)
+ * Algorithm:
+ *  - State: ns[i] = least number of perfect squares summing to i; base case ns[0] = 0.
+ *  - For each i start with min = i (all 1s) and try every j from sqrt(i) down to 1.
+ *  - min = min(min, ns[i - j*j] + 1).
+ *  - Answer = ns[n].
+ * Time: O(n * sqrt(n)), Space: O(n)
+ *
+ * Approach 3: BFS (numSquares)
+ * Algorithm:
+ *  - Start the queue q at 0 with a visited set; each level (depth) adds one more square.
+ *  - For each removed value, push removed + i*i for i*i <= n if not visited.
+ *  - If a value equals n, return the current depth.
+ *  - Values above n are skipped (break).
+ * Time: O(n * sqrt(n)), Space: O(n)
+ *
+ * Approach 4: Memoization (numSquaresRecur)
+ * Algorithm:
+ *  - State: dp[n] = least squares summing to n.
+ *  - Base case: n <= 0 -> 0; n == 1 -> 1.
+ *  - Transition: count = min over i in 1..sqrt(n) of 1 + numSquaresRecur(n - i*i).
+ *  - Store dp[n] = count and return it.
+ * Time: O(n * sqrt(n)), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Lagrange's four-square theorem: the answer is at most 4; Legendre's three-square test gives an O(sqrt(n)) maths solution.
+ *  - Return the squares used by recording the best j for each n.
+ *  - BFS finds the shortest path in the same graph (levels = number of squares).
+ *  - Initialise min as i (all 1s) so the loop always has a valid answer.
+ */
 class PerfectSquare {
     // let's solve by dynamic programming approach
     // if we take value 13, the number of perfect squares less than

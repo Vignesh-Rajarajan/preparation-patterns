@@ -9,6 +9,40 @@ import java.util.Arrays;
  * the difference with other rod cutting problem is
  * Must make all specified cuts, Each cut position is used exactly once
  */
+/**
+ * Problem: Minimum total cost to make all given cuts in a stick of length n (cost of a cut = current piece length).
+ * https://leetcode.com/problems/minimum-cost-to-cut-a-stick
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Sort the cuts and recursively choose which cut to make first on the current stick segment.
+ *  - The cost is the length of the current segment.
+ *  - Recurse on the left and right pieces and take the minimum over all first cuts.
+ * Time: O(m!) / exponential, Space: O(m)
+ * Why not enough: the same segment (i, j) of the cuts array is recomputed.
+ *
+ * Method: minCost()   (Tabulation)
+ * Algorithm:
+ *  - Add 0 and n to cuts and sort into cutsWithLen.
+ *  - State: dp[i][j] = min cost to make all cuts i..j.
+ *  - Transition: cutLen = cutsWithLen[j+1] - cutsWithLen[i-1]; dp[i][j] = min over k in i..j of cutLen + dp[i][k-1] + dp[k+1][j].
+ *  - Answer: dp[1][len-2].
+ * Time: O(m^3), Space: O(m^2)  (m = number of cuts)
+ *
+ * Method: minCostRecursive()   (Memoization)
+ * Algorithm:
+ *  - State: dp[i][j] = min cost to make cuts i..j of sorted cutsWithLengthOfRod.
+ *  - Base: i > j returns 0.
+ *  - Transition: min over mid of (cuts[j+1] - cuts[i-1]) + rec(i, mid-1) + rec(mid+1, j).
+ *  - Answer: recursionHelper(cutsWithLen, 1, len-2, dp).
+ * Time: O(m^3), Space: O(m^2)
+ *
+ * Follow-ups / Watch out:
+ *  - Same as Burst Balloons: think in terms of the LAST cut so the two sides become independent.
+ *  - Knuth's optimisation reduces O(m^3) to O(m^2).
+ *  - Pitfall: add 0 and n as sentinels and sort the cuts first; cuts must be distinct.
+ *  - Follow-up: print the order of cuts using stored split points.
+ */
 public class RodCuttingMinimise {
 
     public static void main(String args[]) {

@@ -7,6 +7,31 @@ import java.util.Collections;
  * Given a string s consisting of n lowercase letters, you have to delete the minimum number of characters from s so that every letter in s appears a unique number of times.
  * We only care about the occurrences of letters that appear at least once in result.
  */
+/**
+ * Problem: Delete the minimum characters so that every letter present has a unique occurrence count.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Try every combination of deletions per letter.
+ *  - Check whether all remaining non-zero frequencies are distinct.
+ *  - Keep the minimum total deletions.
+ * Time: O(product of frequencies), Space: O(1)
+ * Why not enough: exponential; sorted frequencies allow a linear greedy.
+ *
+ * Approach 2: Frequency Sort + Greedy
+ * Algorithm:
+ *  - Count letters into freqOfLetter[26] and sort it descending.
+ *  - For i from 1, stop when freqOfLetter[i] == 0.
+ *  - If freqOfLetter[i] >= freqOfLetter[i-1], lower it to freqOfLetter[i-1] - 1 and add the difference to numDelete.
+ *  - If freqOfLetter[i-1] is 0, delete the whole letter: numDelete += freqOfLetter[i].
+ * Time: O(n + 26 log 26), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Why reduce a frequency to just below the previous one? It deletes the fewest characters while staying unique.
+ *  - Frequencies can hit 0 and then letters vanish entirely.
+ *  - Alternative: use a HashSet of used counts and decrement until free.
+ *  - Edge cases: all letters distinct frequencies, all same frequency, a single letter.
+ */
 public class MinDeletionToMakeUniqueCount {
 
 //    Input: "eeeeffff"

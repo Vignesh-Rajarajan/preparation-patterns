@@ -6,6 +6,33 @@ import java.util.Queue;
 import java.util.Set;
 
 //https://leetcode.com/problems/sliding-puzzle/submissions/1855228317/
+/**
+ * Problem: Find the minimum moves to solve a 2x3 sliding puzzle (reach "123450") or -1.
+ * Link: https://leetcode.com/problems/sliding-puzzle/submissions/1855228317/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - From the start board try every legal swap of 0 with a neighbouring tile via DFS.
+ *  - Keep the minimal number of moves that reaches 123450.
+ *  - Stop a branch when depth exceeds a bound.
+ * Time: O(4^depth), Space: O(depth)
+ * Why not enough: DFS wanders and revisits boards, BFS with a visited set bounds it by 720 states.
+ *
+ * Approach 2: BFS over board states as strings
+ * Algorithm:
+ *  - Flatten board into startState; define neighbors[][] listing swappable indices for each of the 6 positions.
+ *  - BFS level by level with a queue and visited set, counting moves per level.
+ *  - If current equals target, return moves.
+ *  - Find zeroIdx and for each neighborIdx build nextState = swap(current, zeroIdx, neighborIdx).
+ *  - Enqueue unvisited nextState; return -1 if the queue empties.
+ * Time: O(6! * 4) = O(1) bounded, Space: O(6!)
+ *
+ * Follow-ups / Watch out:
+ *  - Half of the 720 permutations are unsolvable; a parity (inversion count) check answers -1 immediately.
+ *  - Encode the board as a string or an int so it can live in a HashSet.
+ *  - Generalise to NxM boards: state space explodes, think A* with Manhattan distance.
+ *  - Check whether the start state already equals the target (0 moves).
+ */
 public class SlidingPuzzle {
 
     public int slidingPuzzle(int[][] board) {

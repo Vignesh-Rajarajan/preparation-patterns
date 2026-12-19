@@ -2,6 +2,39 @@ package patterns.dp.fibonacci;
 
 import java.util.Arrays;
 
+/**
+ * Problem: Maximise points by deleting nums[i] to earn nums[i], which also deletes all nums[i]-1 and nums[i]+1.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Sort the numbers and recursively decide for each distinct value: take it or skip it.
+ *  - Taking value x earns x times its count and removes all x-1 and x+1, so jump past them.
+ *  - Skipping moves to the next distinct value; return the maximum of the two.
+ * Time: O(2^d) where d is the number of distinct values, Space: O(d)
+ * Why not enough: the best score from each suffix is recomputed along many take / skip paths.
+ *
+ * Method: deleteAndEarn()   (Sort + Memoization)
+ * Algorithm:
+ *  - Sort nums; dp[idx] = max points from index idx onward.
+ *  - Base: idx == nums.length returns 0.
+ *  - Take: earned = sum of all equal values, skip past them and past values equal to nums[idx]+1, then add recursionUtil(skip).
+ *  - Skip: recursionUtil(idx + 1); dp[idx] = max(earned, skipped).
+ * Time: O(n log n), Space: O(n)
+ *
+ * Method: deleteAndEarnBottomUp()   (Space-Optimised DP, House Robber style)
+ * Algorithm:
+ *  - values[x] = total points available for number x (x * count).
+ *  - Taking x forbids x-1 and x+1, same as robbing non-adjacent houses.
+ *  - For each value: temp = max(skip + value, take); skip = take; take = temp.
+ *  - Answer: take.
+ * Time: O(n + maxVal), Space: O(maxVal)
+ *
+ * Follow-ups / Watch out:
+ *  - Reduces to House Robber on the bucketed sums array; the bottom-up version uses a fixed size 10001, so bigger values need a sort and compress approach.
+ *  - Pitfall: duplicates must be summed together (taking one occurrence means taking them all).
+ *  - Follow-up: if the value range is huge, group by distinct sorted values and only treat consecutive values as adjacent.
+ *  - Edge case: single element, and values with gaps (no adjacency penalty across a gap).
+ */
 public class DeleteAndEarn {
 
     public int deleteAndEarn(int[] nums) {

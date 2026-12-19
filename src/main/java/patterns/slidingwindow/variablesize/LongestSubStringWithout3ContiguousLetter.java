@@ -10,6 +10,35 @@ import java.util.Map;
 //
 //        Input: "aabbaaaaabb"
 //        Output: "aabbaa"
+/**
+ * Problem: Longest substring of a string of a/b with no more than two contiguous equal letters.
+ *
+ * Method: validLongestSubstring()
+ * Approach 1: Two Pointers (run length tracking)
+ * Algorithm:
+ *  - Track current letter c and its consecutive count while end scans forward.
+ *  - On a repeated letter with count == 2, update maxLen/start if end - cur + 1 is larger.
+ *  - When count exceeds 2, move cur = end - 1 to start a new valid substring.
+ *  - On a different letter, reset c and count = 1 and update maxLen/start; return s.substring(start, start + maxLen).
+ * Time: O(n), Space: O(1)
+ *  - Brute force (not implemented here): for each start i extend j tracking the current run length of equal letters, stop when a run reaches 3. Time: O(n^2), Space: O(1).
+ *
+ * Method: slidingWindowPattern()
+ * Approach 2: Sliding Window (frequency map)
+ * Algorithm:
+ *  - Add s.charAt(left) to map; if its count >= 3, count++ (window is invalid).
+ *  - While count > 0, shrink from right and reduce the character counts.
+ *  - If left - right + 1 > result, store result, start = right, end = left.
+ *  - left++ and return s.substring(start, start + result).
+ * Time: O(n), Space: O(1)
+ *  - Brute force (not implemented here): same start/extend scan with a run counter, recording the longest substring seen. Time: O(n^2), Space: O(1).
+ *
+ * Follow-ups / Watch out:
+ *  - Only equal letters in a row matter (aaa), not total frequency; a plain frequency map is the wrong model here.
+ *  - Generalize to at most m contiguous equal letters by comparing the run length to m.
+ *  - Ties: the first longest substring is returned; strings shorter than 3 are returned as is.
+ *  - Fixed: slidingWindowPattern used to look up map.getOrDefault(right, 1) with the int index instead of the character (rightchar); it now decrements the right character's count.
+ */
 public class LongestSubStringWithout3ContiguousLetter {
 
     public  String validLongestSubstring(String s) {
@@ -68,7 +97,7 @@ public class LongestSubStringWithout3ContiguousLetter {
 
             while(count>0 ){
                 char rightchar=s.charAt(right);
-                map.put(rightchar,map.getOrDefault(right,1)-1);
+                map.put(rightchar,map.getOrDefault(rightchar,1)-1);
                 if(map.get(temp)<=2) count--;
                 right++;
                 //count--;

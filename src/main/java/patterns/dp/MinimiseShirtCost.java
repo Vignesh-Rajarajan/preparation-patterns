@@ -15,6 +15,39 @@ import java.util.Arrays;
  * <p>
  * output: ['r', 'g' b', 'r'] (total cost of 36).
  */
+/**
+ * Problem: Minimum total cost of buying one shirt per day (blue/green/red costs) with no same colour on consecutive days.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Recursively choose a colour for day 0, then for each next day choose any colour different from the previous day.
+ *  - Add the cost of the chosen colour each day.
+ *  - At the end of all days return the total and keep the minimum over all colour sequences.
+ * Time: O(3 * 2^(n-1)), Space: O(n)
+ * Why not enough: the future cost depends only on (day, previous colour), so the exponential tree repeats the same states.
+ *
+ * Method: LowestCost()   (Tabulation)
+ * Algorithm:
+ *  - State: dp[day][j] = min cost up to day with the shirt on that day of colour j (0 blue, 1 green, 2 red).
+ *  - Base: dp[0][0..2] = blueCosts[0], greenCosts[0], redCosts[0].
+ *  - Transition: dp[day][c] = min(dp[day-1][other two colours]) + cost of c on that day.
+ *  - Answer: min(dp[n-1][0], dp[n-1][1], dp[n-1][2]).
+ * Time: O(n), Space: O(n)
+ *
+ * Method: LowestCostRecursion()   (Memoization)
+ * Algorithm:
+ *  - State: memo[day][prevColor] = min cost from this day onward (prevColor 3 = none yet).
+ *  - Base: day == blueCosts.length returns 0.
+ *  - Transition: for each colour != prevColor, cost[day] + findMinimumCost(day+1, colour); keep the min.
+ *  - Answer: findMinimumCost(..., 0, 3, memo).
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Reconstruct the colour order (the expected output in the comment, e.g. r g b r) by storing the chosen colour per state and walking back.
+ *  - Space optimise: only the previous day's 3 values are needed (O(1) space).
+ *  - Generalise to k colours: the transition becomes O(k) per colour naively, or O(1) using the best and second best of the previous day.
+ *  - Pitfall: LowestCostRecursion uses prevColor = 3 as 'none', so the memo needs 4 columns.
+ */
 public class MinimiseShirtCost {
 
     public static void main(String[] args) {

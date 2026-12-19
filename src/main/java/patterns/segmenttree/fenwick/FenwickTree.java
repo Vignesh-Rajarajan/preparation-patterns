@@ -14,6 +14,33 @@ package patterns.segmenttree.fenwick;
  * the prefix sum which will take O(N).
  * Fenwick tree solves this by making both get and update as O(log n)
  */
+/**
+ * Problem: Support point updates and range sum queries on an array.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Keep the plain array arr.
+ *  - update(i, val): set arr[i] = val.
+ *  - sumRange(i, j): loop k from i to j adding arr[k].
+ *  - Return the sum.
+ * Time: O(1) update, O(n) query, Space: O(1) extra
+ * Why not enough: too slow with many queries; prefix sums make queries O(1) but updates O(n).
+ *
+ * Approach 2: Fenwick Tree (Binary Indexed Tree)
+ * Algorithm:
+ *  - Build fen[1..n] from prefix sums, then for i from n down to 1 subtract fen[i - (i & -i)].
+ *  - update(i, val): compute extra = val - arr[i], then increment(i + 1, extra).
+ *  - increment(): while i <= n, add val to fen[i] and move i += i & -i.
+ *  - sum(i): while i > 0, add fen[i] to res and move i -= i & -i.
+ *  - sumRange(i, j) returns sum(j + 1) - sum(i).
+ * Time: O(n) build, O(log n) update/query, Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Follow-up: Fenwick vs segment tree - BIT is shorter but supports only invertible ops (sum, xor), not min/max.
+ *  - Pitfall: 1-based indexing; sumRange(i, j) = sum(j + 1) - sum(i) with the shifted index.
+ *  - Variation: range add + point query (difference array in BIT) and range add + range sum (two BITs).
+ *  - Edge: single element array and update to the same value.
+ */
 public class FenwickTree{
 
     // the array size is always incremented by 1, because the first entry is

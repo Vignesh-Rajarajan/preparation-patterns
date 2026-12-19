@@ -1,6 +1,33 @@
 package patterns.strings.stringmatching;
 
 //https://leetcode.com/problems/repeated-string-match/
+/**
+ * https://leetcode.com/problems/repeated-string-match/
+ * Problem: Find the minimum number of times base must be repeated so that target is a substring of it.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Repeat base k times for k = 1, 2, ... .
+ *  - Check whether target is a substring using indexOf.
+ *  - Stop at the first k that works.
+ *  - Give up after k exceeds a bound (about target.length() / base.length() + 2) and return -1.
+ * Time: O(k * n * m), Space: O(k * n)
+ * Why not enough: rechecking every k from scratch is wasteful; only the minimum k and k+1 need testing.
+ *
+ * Approach 2: Repeat and Substring Check
+ * Algorithm:
+ *  - Start with repeatCount = 1 and repeated = new StringBuilder(base).
+ *  - Append base while repeated.length() < target.length(), incrementing repeatCount.
+ *  - If repeated.indexOf(target) >= 0, return repeatCount.
+ *  - Append base once more (to cover a wrap-around match) and check again, returning repeatCount + 1 on success.
+ *  - Otherwise return -1.
+ * Time: O(n * m), Space: O(n + m)
+ *
+ * Follow-ups / Watch out:
+ *  - Only repeatCount and repeatCount + 1 can possibly work; beyond that the pattern would already have appeared.
+ *  - If base lacks a character of target, the answer is -1 immediately.
+ *  - Follow-up: avoid building the long string using KMP over virtual wrap-around indexing.
+ */
 public class RepeatedStringMatch {
     //The logic is based on the idea that for a string B to be composed from repeated A,
     // we may need to repeat A several times. The maximum number of repetitions needed to check is when:

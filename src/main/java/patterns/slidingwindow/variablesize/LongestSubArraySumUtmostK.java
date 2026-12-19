@@ -20,6 +20,34 @@ package patterns.slidingwindow.variablesize;
  * {1, 0, 1, 1, 0} =>5 sum = 3, length = 5
  */
 // array is non-negative
+/**
+ * https://www.geeksforgeeks.org/longest-subarray-sum-elements-atmost-k/
+ *
+ * Problem: Longest subarray (non-negative elements) whose sum is at most target.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For each start i from 0 to n-1, set sum = 0.
+ *  - Extend j from i, adding arr[j] to sum.
+ *  - Stop as soon as sum > target.
+ *  - Otherwise update maxCount with j - i + 1.
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: Quadratic; with non-negative values the window can be maintained incrementally.
+ *
+ * Approach 2: Sliding Window (variable size)
+ * Algorithm:
+ *  - Maintain sum and count (current window length).
+ *  - If sum + arr[i] <= target, add arr[i] to sum and count++.
+ *  - Else if sum != 0, slide the window: sum = sum - arr[i - count] + arr[i] (length unchanged).
+ *  - Track maxCount = Math.max(count, maxCount) each step.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Array must be non-negative: negative numbers break the shrink/extend monotonicity; use prefix sums with a monotonic structure or binary search instead.
+ *  - Zeros are fine and extend the window for free.
+ *  - If every element is greater than target the answer is 0.
+ *  - This version slides the window at constant length once it cannot grow; the length never shrinks, which is enough for the maximum.
+ */
 class LongestSubArraySumUtmostK {
 
     public static int utMostSum(int[] arr, int n, int target) {

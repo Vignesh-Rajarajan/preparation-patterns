@@ -1,5 +1,15 @@
 package patterns.linkedlist;
 
+/**
+ * Problem: General purpose node for linked lists and trees.
+ *
+ * Approach 1: Data Structure (no algorithm)
+ * Algorithm:
+ *  - Holds an int data and the references left, right, next, child and prev.
+ *  - Provides getters and setters for these fields.
+ *  - Used by the other linked list solutions to build lists.
+ * Time: O(1) per node, Space: O(1)
+ */
 public class Node {
 
 	public Node left;

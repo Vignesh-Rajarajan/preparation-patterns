@@ -15,6 +15,32 @@ package patterns.arraymatrix;
  * Output: 5
  * Explanation: You need to sort [6, 4, 8, 10, 9] in ascending order to make the whole array sorted in ascending order.
  */
+/**
+ * https://leetcode.com/problems/shortest-unsorted-continuous-subarray/
+ * Problem: Find the length of the shortest subarray which, if sorted, makes the whole array sorted.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Copy nums into sorted and sort the copy.
+ *  - Find the first index begin where nums[i] != sorted[i].
+ *  - Find the last index end where nums[i] != sorted[i].
+ *  - Return end - begin + 1, or 0 if the arrays match.
+ * Time: O(n log n), Space: O(n)
+ * Why not enough: sorting and the copy cost extra time and space.
+ *
+ * Approach 2: Two Passes (running min from right, running max from left)
+ * Algorithm:
+ *  - Return 0 for null or length < 2.
+ *  - Scan i from the end tracking min; the last i where nums[i] > min becomes begin (if none, return 0).
+ *  - Scan i from the start tracking max; the last i where nums[i] < max becomes end.
+ *  - Return end - begin + 1.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Already sorted array must return 0; the code uses begin/end sentinels, so check that case explicitly.
+ *  - Duplicates: use strict comparisons (nums[i] > min and nums[i] < max) so equal values are not counted as out of place.
+ *  - Stack-based solution is an alternative with O(n) space; mention it if asked for a different O(n) approach.
+ */
 public class MaximumUnsortedSubarray {
 
     public static int findUnsortedSubarray(int[] nums) {

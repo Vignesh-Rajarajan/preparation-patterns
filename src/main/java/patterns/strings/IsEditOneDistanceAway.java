@@ -11,6 +11,41 @@ package patterns.strings;
  * Output: true
  * Explanation: We can insert 'c' into s to get t.
  */
+/**
+ * https://leetcode.com/problems/one-edit-distance/
+ * Problem: Check whether two strings are exactly one edit (insert, delete, replace) apart.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Try every single edit on s.
+ *  - Try deleting each character of s and compare with t.
+ *  - Try inserting each possible character at each position and compare with t.
+ *  - Try replacing each character and compare with t.
+ * Time: O(n^2 * alphabet), Space: O(n)
+ * Why not enough: every edit builds and compares a new string; a single scan to the first mismatch is enough.
+ *
+ * Approach 2: Two Pointers with Diff Counter (isOneEdit)
+ * Algorithm:
+ *  - Return false if the strings are equal or their length difference is more than 1.
+ *  - Walk i over first and j over second; on equal chars advance both.
+ *  - On a mismatch, increment diff and advance i (delete), j (insert) or both (replace) based on lengths.
+ *  - Return false as soon as diff > 1.
+ *  - Finally validate leftover characters with the length condition.
+ * Time: O(n), Space: O(1)
+ *
+ * Approach 3: First Mismatch and Substring Compare (isOneEditDistance)
+ * Algorithm:
+ *  - Loop i up to min(s.length(), t.length()) looking for the first mismatch.
+ *  - If lengths are equal, return s.substring(i+1).equals(t.substring(i+1)).
+ *  - If s is shorter, return s.substring(i).equals(t.substring(i+1)); otherwise the mirror case.
+ *  - If no mismatch is found, return Math.abs(s.length() - t.length()) == 1.
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Identical strings are NOT one edit apart (distance 0) - handle explicitly.
+ *  - Length difference greater than 1 can be rejected immediately.
+ *  - Follow-up: general edit distance (k edits) needs DP, O(n*m).
+ */
 public class IsEditOneDistanceAway {
     static boolean isOneEdit(String first, String second) {
         // if the input string are same

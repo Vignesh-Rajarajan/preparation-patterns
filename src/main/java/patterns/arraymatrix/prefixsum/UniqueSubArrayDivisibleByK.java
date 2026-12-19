@@ -16,6 +16,24 @@ import java.util.Set;
  * Rolling Hash (Simple)
  * We need to do the collision check, but here I omitted it for simplicity (see third solution below if you want to handle collisions).
  */
+/**
+ * Problem: Count distinct sub-arrays with at most k elements divisible by p.
+ * https://leetcode.com/problems/k-divisible-elements-subarrays/
+ *
+ * Approach 1: Brute Force with Rolling Hash
+ * Algorithm:
+ *  - For each start i, reset cnt = 0 and the running hash hc = 1.
+ *  - Extend j from i, updating hc = 199 * hc + nums[j].
+ *  - Increment cnt when nums[j] % p == 0.
+ *  - While cnt <= k, add hc to the ways set; return ways.size().
+ * Time: O(n^2), Space: O(n^2)
+ *
+ * Follow-ups / Watch out:
+ *  - A rolling hash can collide; the safe version stores the actual sub-array (as a list or string) in the set, at O(n^3) cost.
+ *  - A trie over the sub-arrays gives exact dedup in O(n^2) without hash collisions.
+ *  - A sliding window does not work: it counts windows, not distinct contents.
+ *  - Once cnt exceeds k for a start i, the inner loop can break because cnt never decreases.
+ */
 public class UniqueSubArrayDivisibleByK {
 
     public int countDistinct(int[] nums, int k, int p) {

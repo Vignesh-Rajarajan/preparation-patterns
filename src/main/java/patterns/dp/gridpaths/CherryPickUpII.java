@@ -3,6 +3,40 @@ package patterns.dp.gridpaths;
 // https://leetcode.com/problems/cherry-pickup-ii/
 // https://youtu.be/QGfn7JeXK54
 // Tricky 3D DP Revise
+/**
+ * Problem: Max cherries collected by two robots starting at top-left and top-right, moving down to (col-1, col, col+1) each row.
+ * https://leetcode.com/problems/cherry-pickup-ii/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Move both robots simultaneously row by row.
+ *  - Each robot has 3 choices (col-1, col, col+1), so try all 9 combinations.
+ *  - Add the cherries at both positions (counted once if both robots are on the same cell) and take the max.
+ * Time: O(9^m), Space: O(m)
+ * Why not enough: state (row, col1, col2) repeats often; memoisation reduces it to O(m * n^2 * 9).
+ *
+ * Method: cherryPickup()   (Memoization)
+ * Algorithm:
+ *  - State: cache[row][roboPos1][roboPos2] = max cherries from this row down with robots at those columns.
+ *  - Base: column out of bounds returns -10000; last row returns grid[row][pos1] (+ grid[row][pos2] if different).
+ *  - Transition: current cherries (counted once if same cell) + max of rec(row+1, pos1+i, pos2+j) over the 9 moves i, j in -1..1.
+ *  - Answer: recursiveUtil(grid, 0, 0, n-1, cache).
+ * Time: O(m * n^2 * 9), Space: O(m * n^2)
+ *
+ * Method: cherryPickupTabulation()   (Tabulation)
+ * Algorithm:
+ *  - State: dp[i][j1][j2] = max cherries from row i down with robots at columns j1, j2.
+ *  - Base: last row dp[m-1][j1][j2] = grid[m-1][j1] (+ grid[m-1][j2] if j1 != j2).
+ *  - Transition: for i from m-2 down to 0, best of dp[i+1][j1+di][j2+dj] over 9 moves plus current cherries (invalid columns get a huge penalty).
+ *  - Answer: dp[0][0][n-1].
+ * Time: O(m * n^2 * 9), Space: O(m * n^2)
+ *
+ * Follow-ups / Watch out:
+ *  - Space optimise the tabulation to two layers of n x n (O(n^2)).
+ *  - Key idea: moving the robots in lockstep by row avoids tracking them independently.
+ *  - Pitfall: do not double count a cell when both robots are on it; invalid columns must return a large negative value.
+ *  - Follow-up: Cherry Pickup I (single robot going down and back), which is harder because of the interaction.
+ */
 public class CherryPickUpII {
 
     public int cherryPickup(int[][] grid) {

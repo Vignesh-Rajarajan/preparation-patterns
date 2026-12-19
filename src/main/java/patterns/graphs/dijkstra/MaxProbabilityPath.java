@@ -12,6 +12,32 @@ import java.util.PriorityQueue;
 /**
  * https://leetcode.com/problems/path-with-maximum-probability
  */
+/**
+ * https://leetcode.com/problems/path-with-maximum-probability
+ * Problem: Find the path from start to end in an undirected graph with the maximum success probability.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - DFS from start over all simple paths to end.
+ *  - Multiply the edge probabilities along each path.
+ *  - Return the maximum product found (0 if none).
+ * Time: exponential, Space: O(V)
+ * Why not enough: number of simple paths is huge; Dijkstra with a max heap works because probabilities <= 1 never increase along a path.
+ *
+ * Approach 2: Dijkstra with Max Heap
+ * Algorithm:
+ *  - Build a graph map of Pair(neighbor, probability) for both directions.
+ *  - Offer (start, 1.0) into a PriorityQueue ordered by highest probability.
+ *  - Remove the best temp; skip if costs[currNode] is already set, else store currProb and stop at end.
+ *  - Push each unfinalised adjacent node with currProb * adjProb; return costs[end] or 0 if null.
+ * Time: O(E log V), Space: O(V + E)
+ *
+ * Follow-ups / Watch out:
+ *  - Works only because probabilities are in [0, 1] - products never grow, mirroring non-negative weights.
+ *  - Alternative: Bellman-Ford with early exit, or Dijkstra on -log(p) weights.
+ *  - Return 0 when end is unreachable.
+ *  - Precision: multiply directly instead of summing logs unless numbers underflow.
+ */
 public class MaxProbabilityPath {
     public double maxProbability(int n, int[][] edges, double[] succProb, int start, int end) {
         // Create the weighted undirected graph (adjacency list).

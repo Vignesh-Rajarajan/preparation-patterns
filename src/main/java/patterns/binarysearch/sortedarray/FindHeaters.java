@@ -6,6 +6,32 @@ import java.util.Arrays;
  * https://leetcode.com/problems/heaters/
  * tricky
  */
+/**
+ * https://leetcode.com/problems/heaters/
+ * Problem: Find the minimum heater radius so every house is covered.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For every house, iterate through every heater.
+ *  - Compute the absolute distance between the house and each heater.
+ *  - Keep the minimum distance for that house (nearest heater).
+ *  - Take the maximum of these minimum distances over all houses.
+ * Time: O(n * m), Space: O(1)
+ * Why not enough: n * m is too slow for large inputs; sorting enables a linear merge or binary search per house.
+ *
+ * Approach 2: Sort + Two Pointers
+ * Algorithm:
+ *  - Sort houses and heaters; keep heater pointer i = 0 and result = 0.
+ *  - For each house, advance i while heaters[i + 1] is at least as close as heaters[i].
+ *  - Update result = max(result, |house - heaters[i]|).
+ *  - Return result.
+ * Time: O(n log n + m log m), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Heaters may be at the same position as a house (distance 0) and duplicates are allowed; unsorted input needs sorting first.
+ *  - Alternative: sort heaters and binary search the nearest heater for each house, O(n log m), which does not require sorting houses.
+ *  - Empty houses should give radius 0; there is always at least one heater, otherwise the answer is undefined.
+ */
 public class FindHeaters {
 
     //Brute Force Logic

@@ -4,6 +4,31 @@ package patterns.arraymatrix;
  * https://leetcode.com/problems/next-permutation
  * https://www.youtube.com/watch?v=LuLCLgMElus
  */
+/**
+ * https://leetcode.com/problems/next-permutation
+ * Problem: Rearrange nums into the next lexicographically greater permutation, in place.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Generate all permutations of nums and sort them lexicographically.
+ *  - Find the position of the current permutation.
+ *  - Return the next one (or the first one if current is last).
+ * Time: O(n! * n), Space: O(n!)
+ * Why not enough: factorial blow-up; the break-point, swap, reverse approach is linear.
+ *
+ * Approach 2: Break-point, Swap, Reverse
+ * Algorithm:
+ *  - Scan from i = n-2 down to find idx, the first index with nums[i] < nums[i+1].
+ *  - If idx == -1 the array is descending: reverse the whole array and return.
+ *  - Scan from the end for the first nums[i] > nums[idx] and swap it with nums[idx].
+ *  - Reverse the suffix from idx + 1 to n - 1 using start/end pointers.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Duplicates are fine: the strict nums[i] < nums[i+1] and nums[i] > nums[idx] comparisons handle them.
+ *  - Previous permutation is the mirror image (flip the comparisons).
+ *  - Descending array wraps around to the smallest permutation; single element array stays unchanged.
+ */
 public class NextPermutation {
     public void nextPermutation(int[] nums) {
         if (nums.length == 0)

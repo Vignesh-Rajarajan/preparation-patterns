@@ -3,6 +3,32 @@ package patterns.stack.monotonicstack;
 import java.util.ArrayDeque;
 import java.util.Deque;
 
+/**
+ * Problem: Maximum of (min of subarray * sum of subarray) over all subarrays.
+ *
+ * Method: maxSumMinProduct()
+ * Approach 1: Brute Force
+ * Algorithm:
+ *  - For each i, keep min and sum starting at nums[i].
+ *  - For each j > i, update min = Math.min(nums[j], min) and sum += nums[j].
+ *  - result = Math.max(result, sum * min); return result % mod.
+ * Time: O(n^2), Space: O(1)
+ *
+ * Method: maxSumMinProductEff()
+ * Approach 2: Monotonic Stack + Prefix Sum
+ * Algorithm:
+ *  - Build prefix[] sums of nums.
+ *  - With stacks s1/s2 compute leftMaxIndex[i] and rightMaxIndex[i]: nearest smaller element on each side.
+ *  - For each i, subArraySum = prefix[rightIndex] - prefix[leftIndex + 1].
+ *  - Track max of nums[i] * subArraySum and return max % 1_000_000_007.
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Apply the modulus only at the end; compare using long before taking mod.
+ *  - Works for positive numbers; negatives break the min*sum reasoning.
+ *  - Prefix sums need long to avoid overflow.
+ *  - Return the subarray bounds by keeping the left and right indices of the best.
+ */
 public class MaxSubarrMinProduct {
     /**
      * The main idea is

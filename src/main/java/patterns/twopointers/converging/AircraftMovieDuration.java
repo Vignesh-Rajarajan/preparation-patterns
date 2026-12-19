@@ -10,6 +10,33 @@ import java.util.*;
  * <p>
  * Find the pair of movies with the longest total duration and return they indexes. If multiple found, return the pair with the longest movie.
  */
+/**
+ * Problem: Pick two movies whose total duration is the largest value not exceeding d - 30 and return their indices.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Iterate i over all movies from 0 to n-2.
+ *  - For each i, iterate j over movies from i+1 to n-1.
+ *  - Check whether duration[i] + duration[j] <= d - 30.
+ *  - Track the pair with the largest valid sum and return its indices.
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: quadratic for large n; sorting plus two pointers is O(n log n).
+ *
+ * Approach 2: Sort and Two Pointers
+ * Algorithm:
+ *  - Pair each duration with its original index in movies[][] and sort by duration.
+ *  - Set left = 0, right = n - 1 and maxTotalDuration = -1.
+ *  - Compute currentSum = movies[left][0] + movies[right][0].
+ *  - If currentSum <= limit, record a better sum in result and do left++; otherwise do right--.
+ *  - Return result with the original indices.
+ * Time: O(n log n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Clarify tie-breaking (longest single movie?) and return -1 pair or empty when no pair fits.
+ *  - Each movie can be used only once, so the two indices must differ.
+ *  - Sorting loses original indices - keep index alongside duration.
+ *  - The limit is d - 30, not d.
+ */
 public class AircraftMovieDuration {
 
     public static void main(String[] args) {

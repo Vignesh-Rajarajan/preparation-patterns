@@ -1,5 +1,31 @@
 package patterns.segmenttree.fenwick;
 
+/**
+ * Problem: Support point updates and sub-rectangle sum queries on a 2D matrix.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Store the matrix as is.
+ *  - update(row, col, val): overwrite matrix[row][col].
+ *  - sumRegion: loop over rows row1..row2 and cols col1..col2 adding each cell.
+ *  - Return the sum.
+ * Time: O(1) update, O(m*n) query, Space: O(1) extra
+ * Why not enough: query is too slow when there are many sumRegion calls; a 2D prefix sum fixes queries but makes updates O(m*n).
+ *
+ * Approach 2: 2D Fenwick Tree (Binary Indexed Tree)
+ * Algorithm:
+ *  - Build tree[m+1][n+1] by calling update(i, j, matrix[i][j]) for every cell.
+ *  - update(): compute delta = val - oldVal, then for i = row+1 step i += i & -i and j = col+1 step j += j & -j add delta to tree[i][j].
+ *  - sum(row, col): for i = row+1 step i -= i & -i and j = col+1 step j -= j & -j accumulate tree[i][j].
+ *  - sumRegion(): use inclusion-exclusion sum(row2, col2) + sum(row1-1, col1-1) - sum(row1-1, col2) - sum(row2, col1-1).
+ * Time: O(m*n*log m*log n) build, O(log m * log n) update/query, Space: O(m*n)
+ *
+ * Follow-ups / Watch out:
+ *  - Follow-up: immutable matrix - a 2D prefix sum array gives O(1) queries (Range Sum Query 2D - Immutable).
+ *  - Pitfall: Fenwick indices are 1-based, so use row + 1 and col + 1 and guard row1 - 1 / col1 - 1 when they are -1.
+ *  - Edge: empty matrix, single cell, and updates that set the same value (delta 0).
+ *  - Variation: range update + point query, or range update + range query needs multiple BITs.
+ */
 public class Fenwick2D {
 
     // Instance variables

@@ -5,6 +5,32 @@ package patterns.arraymatrix.setmatrixzeroes;
  * <p>
  * https://leetcode.com/problems/game-of-life/
  */
+/**
+ * Problem: Compute the next generation of Conway's Game of Life in place.
+ * https://leetcode.com/problems/game-of-life/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Create a copy of the board.
+ *  - For each cell, count alive neighbours in the 8 directions using the copy.
+ *  - Apply the rules (reproduction, under-population, survival, over-population) and write the result into the original board.
+ * Time: O(m*n), Space: O(m*n)
+ * Why not enough: the problem asks for an in-place update, and the copy costs O(m*n) extra memory.
+ *
+ * Approach 2: In-Place State Encoding
+ * Algorithm:
+ *  - For each cell (r, c), count alive neighbours over the 8 directions using isAlive().
+ *  - Mark a dead cell with exactly 3 neighbours as DEAD_TO_ALIVE (2).
+ *  - Mark a live cell with alive not 2 or 3 as ALIVE_TO_DEAD (3); isAlive() treats 3 as still alive.
+ *  - In a second pass, convert DEAD_TO_ALIVE to ALIVE and ALIVE_TO_DEAD to DEAD.
+ * Time: O(m*n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Infinite board: the live region can grow beyond the array, so store only live cells (a set of coordinates) and update just live cells and their neighbours.
+ *  - Sparse board: iterating every cell is wasteful; track live cells and neighbour counts in a map.
+ *  - Pitfall: neighbour checks must treat ALIVE_TO_DEAD (3) as alive and DEAD_TO_ALIVE (2) as dead for the current generation.
+ *  - Empty board (board.length == 0) would fail on board[0].length; guard if inputs may be empty.
+ */
 public class GameOfLife {
     // all eight possible directions
     private static final int[][] directions = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}, {1, 1}, {-1, -1}, {-1, 1}, {1, -1}};

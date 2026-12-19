@@ -1,6 +1,40 @@
 package patterns.dp;
 
 // https://takeuforward.org/data-structure/dynamic-programming-ninjas-training-dp-7/
+/**
+ * Problem: Maximum points over N days choosing one of 3 tasks per day, never the same task on consecutive days.
+ * https://takeuforward.org/data-structure/dynamic-programming-ninjas-training-dp-7/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Recursively pick a task for each day, skipping the task used on the previous day.
+ *  - Add points[day][task] and recurse to the next day with that task as the restriction.
+ *  - Return the maximum over all valid task sequences.
+ * Time: O(3 * 2^(N-1)), Space: O(N)
+ * Why not enough: the best result depends only on (day, last task), so the recursion repeats the same states.
+ *
+ * Method: maximumPointsTabulation()   (Tabulation)
+ * Algorithm:
+ *  - State: dp[day][last] = max points up to day when `last` was the task done the next day (3 = no restriction).
+ *  - Base: dp[0][last] = max of points[0][task] for task != last.
+ *  - Transition: dp[day][last] = max(points[day][task] + dp[day-1][task]) over task != last.
+ *  - Answer: dp[N-1][3].
+ * Time: O(N * 4 * 3), Space: O(N * 4)
+ *
+ * Method: maximumPoints()   (Memoization)
+ * Algorithm:
+ *  - State: cache[day][lastTask] = max points from day 0..day when lastTask was used after it.
+ *  - Base: day 0 has no previous contribution (add only points[0][i]).
+ *  - Transition: for i != lastTask, points[day][i] + recursionHelper(day-1, i); keep the max.
+ *  - Answer: recursionHelper(points, N-1, 3, cache).
+ * Time: O(N * 4 * 3), Space: O(N * 4)
+ *
+ * Follow-ups / Watch out:
+ *  - Space optimise: only the previous day's row of 4 values is needed, so O(1) extra space.
+ *  - Follow-up: return the chosen tasks by backtracking through the dp table.
+ *  - Pitfall: greedy (taking the best task each day) is wrong because of the consecutive-day restriction.
+ *  - Generalise to K tasks: use best and second best of the previous day to keep it O(N * K).
+ */
 public class NinjaTraining {
 
     public int maximumPointsTabulation(int[][] points, int N) {

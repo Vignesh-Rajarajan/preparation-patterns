@@ -3,6 +3,50 @@ package patterns.dp.lis;
 import java.util.Arrays;
 
 // https://leetcode.com/problems/longest-increasing-subsequence/
+/**
+ * https://leetcode.com/problems/longest-increasing-subsequence/
+ *
+ * Problem: Find the length of the longest strictly increasing subsequence of nums.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Recurse over the index with the previous chosen index.
+ *  - For each element: skip it, or take it if it is greater than the previous element (add 1).
+ *  - Base case: index == n -> 0.
+ *  - Return the max of the two choices.
+ * Time: O(2^n), Space: O(n) recursion stack
+ * Why not enough: exponential; (index, prev) repeats, and O(n log n) is possible.
+ *
+ * Approach 2: Tabulation (lisLength)
+ * Algorithm:
+ *  - State: result[i] = length of the LIS ending at index i; base case result[i] = 1.
+ *  - For each j < i with nums[i] > nums[j]: result[i] = max(result[i], result[j] + 1).
+ *  - Track maximumSoFar = max(result[i]).
+ *  - Answer = maximumSoFar.
+ * Time: O(n^2), Space: O(n)
+ *
+ * Approach 3: Memoization (lengthOfLISBottomUp / solve)
+ * Algorithm:
+ *  - State: dp[prevIndex + 1][curr] = LIS length from index curr given the previous picked index prevIndex.
+ *  - Base case: curr == nums.length -> 0.
+ *  - If prevIndex < 0 or nums[curr] > nums[prevIndex]: max(1 + solve(curr, curr+1), solve(prevIndex, curr+1)); else skip curr.
+ *  - Answer = solve(nums, -1, 0, dp).
+ * Time: O(n^2), Space: O(n^2)
+ *
+ * Approach 4: Binary Search / Patience Sorting (lengthOfLIS)
+ * Algorithm:
+ *  - Keep increasingSequence[0..len-1], sorted, holding the smallest tail of an increasing subsequence per length.
+ *  - If nums[i] > increasingSequence[len-1], append it and len++.
+ *  - Else findPositionToReplace does binary search for the first element >= nums[i] and overwrites it.
+ *  - Answer = len.
+ * Time: O(n log n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Strict vs non-strict: strictly increasing uses the first element >= x for replacement, non-decreasing uses the first element > x.
+ *  - The tails array in the binary-search method is NOT the actual LIS; reconstruct with predecessor indices (PrintLIS).
+ *  - Counting the LIS (NumberOfLIS) needs the O(n^2) count array or a BIT.
+ *  - For n around 1e5 only the O(n log n) approach passes.
+ */
 public class LongestIncreasingSubsequence {
 
     public static void main(String[] args) {

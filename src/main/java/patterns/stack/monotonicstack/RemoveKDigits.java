@@ -7,6 +7,34 @@ import java.util.Deque;
  * https://leetcode.com/problems/remove-k-digits
  */
 
+/**
+ * https://leetcode.com/problems/remove-k-digits
+ *
+ * Problem: Remove k digits from a number string to make the smallest possible number.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Repeat k times.
+ *  - Scan from the left to find the first digit greater than its next digit (or the last digit).
+ *  - Delete that digit.
+ *  - Strip leading zeros and return "0" if empty.
+ * Time: O(n * k), Space: O(n)
+ * Why not enough: Rescanning for each removal is quadratic; a monotonic stack removes digits in one pass.
+ *
+ * Approach 2: Monotonic Stack (increasing)
+ * Algorithm:
+ *  - If k == num.length() return "0".
+ *  - For each digit pop while k > 0 and stack.peek() > digit (k--), then push digit.
+ *  - If k remains, pop k more from the top (largest digits).
+ *  - Build the string in reverse order, strip leading zeros, return "0" if empty.
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Leading zeros must be stripped but the result "0" must remain.
+ *  - If k is left over after the scan, remove from the end.
+ *  - k == length returns "0".
+ *  - The number is a string because it may exceed long.
+ */
 public class RemoveKDigits {
     //Core Idea: Monotonically Increasing Stack
     // Notice that removing a larger digit that comes before a

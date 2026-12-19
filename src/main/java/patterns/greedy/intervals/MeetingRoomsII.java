@@ -11,6 +11,50 @@ import java.util.PriorityQueue;
  * https://www.lintcode.com/problem/meeting-rooms-ii/
  */
 
+/**
+ * https://www.lintcode.com/problem/meeting-rooms-ii/
+ * Problem: Find the minimum number of meeting rooms required for the given intervals.
+ *
+ * Method: minMeetingRooms()
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Find the maximum number of meetings overlapping at any time by checking every meeting start.
+ *  - For each start time, count meetings with start <= t < end.
+ *  - Return the largest count.
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: quadratic; heap or sweep gives O(n log n).
+ *
+ * Approach 2: Sort + Min Heap
+ * Algorithm:
+ *  - Sort intervals by start time.
+ *  - Keep a min-heap queue of end times; push the first meeting's end.
+ *  - For each next interval, poll the earliest end if queue.peek() <= intervals[i][0] (room reused).
+ *  - Push intervals[i][1]; the answer is queue.size().
+ * Time: O(n log n), Space: O(n)
+ *
+ * Method: employeeFreeTime()
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Compute all gaps by testing every pair of time points between employees.
+ *  - For each candidate gap check it is not covered by any interval.
+ *  - Collect maximal gaps.
+ * Time: O(n^2), Space: O(n)
+ * Why not enough: quadratic; merging sorted intervals finds gaps in one pass.
+ *
+ * Approach 2: Min Heap Merge
+ * Algorithm:
+ *  - Add every Interval of all employees to a min-heap que ordered by start.
+ *  - Poll intervals in start order, tracking the largest end seen in max.
+ *  - If top.start > max (and max is set), add the gap Interval(max, top.start) to rt.
+ *  - Update max = max(max, top.end).
+ * Time: O(n log n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Alternative without a heap: sort starts and ends separately and use two pointers (sweep).
+ *  - Back-to-back meetings (end == start) do not need a second room.
+ *  - Edge cases: empty input, all meetings identical, one meeting covering all others.
+ *  - Employee free time: ignore gaps before the earliest start and after the latest end.
+ */
 public class MeetingRoomsII {
     // [(0,30),(5,10),(15,20)]
 

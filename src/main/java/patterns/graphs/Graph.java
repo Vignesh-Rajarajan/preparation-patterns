@@ -4,6 +4,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+/**
+ * Helper class: generic undirected graph holding a list of Edge objects (allEdges) and a map of Vertex objects (adjacentList);
+ * addEdge() registers both endpoints and stores the edge in both directions with its weight.
+ */
 public class Graph<T> {
 
 	List<Edge<T>> allEdges = new ArrayList<Edge<T>>();

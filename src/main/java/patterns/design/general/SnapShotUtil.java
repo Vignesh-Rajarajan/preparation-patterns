@@ -9,6 +9,31 @@ import java.util.stream.IntStream;
 /**
  * https://leetcode.com/problems/snapshot-array/
  */
+/**
+ * https://leetcode.com/problems/snapshot-array/
+ * Problem: Design a snapshot array supporting set(index, val), snap() and get(index, snap_id).
+ *
+ * Approach 1: Brute Force - Copy Array on Every Snapshot
+ * Algorithm:
+ *  - set(index, val): write arr[index] = val and track maxIndex.
+ *  - snap(): store Arrays.copyOfRange(arr, 0, maxIndex + 1) in snapShot and return snapShot.size() - 1.
+ *  - get(index, snap_id): read the stored copy and return 0 if index is beyond its length, else arr[index].
+ * Time: snap O(n), others O(1), Space: O(n * snaps)
+ *
+ * Approach 2: Optimised: Per-Index TreeMap of Snap Id -> Value
+ * Algorithm:
+ *  - shot holds one TreeMap per index, mapping snap id -> value.
+ *  - setOptimised(index, val): shot[index].put(count, val), where count is the current snap id.
+ *  - snapOptimised(): return count++.
+ *  - getOptimised(index, snap_id): floorKey(snap_id) on shot[index]; return its value or 0 if null.
+ * Time: set/get O(log s), snap O(1), Space: O(number of sets)
+ *
+ * Follow-ups / Watch out:
+ *  - Memory is the main concern - sparse arrays with few sets between snaps favour the TreeMap/list of changes approach.
+ *  - get with snap_id uses floorKey, since an index may not have changed since that snapshot.
+ *  - Binary search on a per-index list of (snapId, value) pairs works and avoids TreeMap overhead as snap ids only grow.
+ *  - Unset indices default to 0; validate index bounds and snap_id.
+ */
 class SnapShotUtil {
 
     int[] arr;

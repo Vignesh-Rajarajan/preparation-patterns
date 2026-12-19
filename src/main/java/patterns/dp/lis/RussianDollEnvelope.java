@@ -2,6 +2,31 @@ package patterns.dp.lis;
 
 import java.util.Arrays;
 
+/**
+ * Problem: Find the maximum number of envelopes that can be nested (both width and height strictly larger).
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Recurse choosing the next envelope that is strictly larger in both width and height.
+ *  - Try every envelope as the innermost start and every larger one as the next.
+ *  - Return the longest chain.
+ * Time: O(2^n) / O(n!) without memo, Space: O(n)
+ * Why not enough: exponential; sorting reduces it to an LIS problem (O(n log n)).
+ *
+ * Approach 2: Sort + LIS with Binary Search
+ * Algorithm:
+ *  - Sort envelopes by width ascending; on equal width sort height descending (so equal widths cannot chain).
+ *  - Keep increasingHeight[0..result-1] = smallest tail height for each LIS length.
+ *  - For each envelope, binary search (left, right) for the first tail >= envelope[1] and overwrite it.
+ *  - If left == result, extend the LIS: result++. Answer = result.
+ * Time: O(n log n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Sort by width ascending and height descending so envelopes of equal width cannot chain.
+ *  - Strict containment in both dimensions; rotation is not allowed.
+ *  - O(n^2) LIS DP times out for n around 1e5; keep the binary-search version.
+ *  - Return the chain itself by remembering the index that created each tail.
+ */
 public class RussianDollEnvelope {
 
     public int maxEnvelopes(int[][] envelopes) {

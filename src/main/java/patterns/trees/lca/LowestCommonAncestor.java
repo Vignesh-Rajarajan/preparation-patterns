@@ -7,6 +7,68 @@ import java.util.Set;
 
 //https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/
 //https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/
+/**
+ * https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/
+ * Problem: Find the lowest common ancestor (LCA) of two nodes in different tree variants.
+ *
+ * Method: lowestCommonAncestorBinarySearchTree() - BST Iterative
+ * Algorithm:
+ *  - While root != null: if both p.val and q.val are smaller than root.val go root = root.left.
+ *  - If both are bigger go root = root.right.
+ *  - Otherwise root splits them (or equals one) so return root.
+ * Time: O(h), Space: O(1)
+ * Brute force (not implemented): store the root-to-p and root-to-q paths and return the last common node. Time: O(h), Space: O(h)
+ *
+ * Method: lowestCommonAncestor(root, p, q) - Binary Tree Recursion
+ * Algorithm:
+ *  - Return root if it is null, p or q.
+ *  - Compute lcaLeft and lcaRight from the two subtrees.
+ *  - If both are non-null, root is the LCA.
+ *  - Otherwise return the non-null one.
+ * Time: O(n), Space: O(h)
+ * Brute force (not implemented): find the root-to-p and root-to-q paths with DFS and return the last common node. Time: O(n), Space: O(h)
+ *
+ * Method: lowestCommonAncestorII() - p or q May Not Exist
+ * Algorithm:
+ *  - LCAHelper() does the same recursion but sets exists[0] / exists[1] when p / q are found.
+ *  - Return lca only if both exists[0] and exists[1] are true, else null.
+ * Time: O(n), Space: O(h)
+ * Brute force (not implemented): find both root paths first (confirming both exist), then compare them. Time: O(n), Space: O(h)
+ *
+ * Method: lowestCommonAncestorIIIExtraSpace() - Parent Pointers + HashSet
+ * Algorithm:
+ *  - Walk from p to the root adding every ancestor to the set seen.
+ *  - Walk from q upward and return the first node contained in seen.
+ * Time: O(h), Space: O(h)
+ *
+ * Method: lowestCommonAncestorIII() - Two Runners
+ * Algorithm:
+ *  - pRunner starts at p and qRunner at q.
+ *  - Each moves to its parent; when one reaches the root (parent null) it jumps to the other's start node.
+ *  - Both runners meet at the LCA after equalizing path lengths.
+ * Time: O(h), Space: O(1)
+ *
+ * Method: lowestCommonAncestor(Node p, Node q) - Depth Alignment
+ * Algorithm:
+ *  - Compute pDepth and qDepth with getDepth().
+ *  - Move the deeper node up until both depths are equal.
+ *  - Move p and q up together until p == q and return p.
+ * Time: O(h), Space: O(1)
+ *
+ * Method: lowestCommonAncestor(root, nodes[]) - Multiple Nodes
+ * Algorithm:
+ *  - Put all node values into the set s.
+ *  - lcaHelper() returns root if s contains root.val.
+ *  - Recurse left and right; if both are non-null return root, else return the non-null one.
+ * Time: O(n), Space: O(h)
+ * Brute force (not implemented): fold pairwise LCA over the array, lca = LCA(lca, nodes[i]). Time: O(k * n), Space: O(h)
+ *
+ * Follow-ups / Watch out:
+ *  - p equal to q, or one node being an ancestor of the other, should return that node.
+ *  - If p or q may be missing from the tree, you need the existence check (lowestCommonAncestorII).
+ *  - Parent pointers allow O(1) space (two runners / depth alignment).
+ *  - BST descent is O(h) but only valid for BSTs; skewed trees make recursion O(n) deep.
+ */
 public class LowestCommonAncestor {
 
     public TreeNode lowestCommonAncestorBinarySearchTree(TreeNode root, TreeNode p, TreeNode q) {

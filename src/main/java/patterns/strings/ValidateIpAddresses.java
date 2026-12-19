@@ -25,6 +25,30 @@ package patterns.strings;
  * Output: "IPv6"
  * Explanation: This is a valid IPv6 address, return "IPv6".
  */
+/**
+ * Problem: Determine whether a string is a valid IPv4, IPv6 or Neither.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Try to split the string by '.' and check the IPv4 rules for each of the 4 parts.
+ *  - If that fails, try splitting by ':' and check the IPv6 rules for each of the 8 groups.
+ *  - Return the matching type or Neither.
+ * Time: O(n), Space: O(n)
+ * Why not enough: this is already the standard approach; a regex is a shorter alternative but harder to maintain.
+ *
+ * Approach 2: Count Separators and Validate Parts
+ * Algorithm:
+ *  - Return "Neither" for null/empty IP.
+ *  - If IP has 3 dots, split on "\\." (limit -1) and check each part: non-empty, no leading zero, only digits, value <= 255; then return "IPv4".
+ *  - Else if IP has 7 colons, split on ":" and check each part has length 1-4 and only hex characters; then return "IPv6".
+ *  - Otherwise return "Neither".
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - IPv4: no leading zeros ("01"), each part 0-255, exactly 4 parts, no empty parts (use split with limit -1 to keep trailing empties).
+ *  - IPv6: 1-4 hex digits per group, case-insensitive, exactly 8 groups (no :: compression in this version).
+ *  - Guard against signs ("+1", "-0") and non-ASCII digits that Character.isDigit accepts.
+ */
 public class ValidateIpAddresses {
     // the condition for IPv4 is
     // there should be 4 components separated by 3 dots

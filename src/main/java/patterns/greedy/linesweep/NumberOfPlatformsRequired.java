@@ -5,6 +5,31 @@ import java.util.PriorityQueue;
 
 //Goal: Find the minimum number of platforms needed so that no train has to wait for a platform.
 //Approach: Determine the maximum number of overlapping intervals at any point in time.
+/**
+ * Problem: Find the minimum number of platforms so no train has to wait.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For each train arrival time, count trains whose [arrival, departure] interval contains it.
+ *  - The maximum count across all arrivals is the number of platforms.
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: quadratic; sorting arrivals and departures gives O(n log n).
+ *
+ * Approach 2: Sort + Min Heap
+ * Algorithm:
+ *  - Pair arr[i] and dep[i] into trains and sort by arrival time.
+ *  - Push the first departure into minHeap and set platformsNeeded = 1.
+ *  - For each next train, compare currentArrival with earliestDeparture (minHeap.peek()).
+ *  - If currentArrival > earliestDeparture reuse the platform (poll), else platformsNeeded++.
+ *  - Push the train's departure into minHeap.
+ * Time: O(n log n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Equal arrival and departure times: usually a train departing at time t still occupies the platform at t (arrival must be strictly greater), clarify.
+ *  - Alternative: sort arrivals and departures separately and sweep with two pointers.
+ *  - Edge cases: single train, all trains overlapping, identical times.
+ *  - Time given as HHMM ints: values like 0900 are fine as numbers.
+ */
 public class NumberOfPlatformsRequired {
     static int findPlatform(int arr[], int dep[]) {
         // Create an array of trains with arrival and departure times

@@ -12,6 +12,32 @@ import java.util.Arrays;
  * [-1, 2, -3, 4, 5, 6, -7, 8, 9]
  * output [9, -7, 8, -3, 5, -1, 2, 4, 6] or[4, -3, 5, -1, 6, -7, 2, 8, 9]
  */
+/**
+ * https://www.geeksforgeeks.org/rearrange-positive-and-negative-numbers-publish/
+ * Problem: Rearrange an array so positive and negative numbers alternate, with leftovers at the end.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Copy positives and negatives into two separate lists.
+ *  - Merge them alternately into the original array.
+ *  - Append the leftovers of the longer list at the end.
+ * Time: O(n), Space: O(n)
+ * Why not enough: uses extra space; in-place swapping achieves O(1).
+ *
+ * Approach 2: Partition then Swap Alternate
+ * Algorithm:
+ *  - Partition: scan j over arr and swap arr[j] with arr[i] whenever arr[j] < 0, incrementing i (negatives first).
+ *  - Set pos = i (first positive) and negPos = 0.
+ *  - While pos < n, negPos < pos and arr[negPos] < 0, swap arr[negPos] with arr[pos].
+ *  - Increment pos by 1 and negPos by 2 to leave a gap for the next positive/negative.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Clarify whether the original relative order must be kept (stable) - the swap approach does not preserve it.
+ *  - Zero handling: treat 0 as non-negative or non-positive explicitly.
+ *  - Decide which sign starts the alternation.
+ *  - Leftover elements of the majority sign go at the end.
+ */
 class AlternateOddAndEvenNumbers {
 
     static void rearrange(int[] arr, int n) {

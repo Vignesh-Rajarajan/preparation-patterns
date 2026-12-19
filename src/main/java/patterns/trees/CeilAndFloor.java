@@ -5,6 +5,33 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * Problem: Find the ceil and floor of a key (and of many queries) in a BST.
+ *
+ * Method: ceilAndFloor() / ceilAndFloorHelper() - BST Descent
+ * Algorithm:
+ *  - Start at root; if root.val == key set both result[0] and result[1] to it and stop.
+ *  - If root.val > key store root.val in result[0] (candidate ceil) and go to root.left.
+ *  - Otherwise store root.val in result[1] (candidate floor) and go to root.right.
+ *  - Return result when root becomes null.
+ * Time: O(h), Space: O(h) recursion
+ * Brute force (not implemented): traverse every node and track the smallest value >= key and the largest value <= key. Time: O(n), Space: O(h)
+ *
+ * Method: closestNodes() / closestNodesHelper() - BST Descent per Query
+ * Algorithm:
+ *  - For every q in queries create ceilAndFloor filled with -1.
+ *  - closestNodesHelper() on equality sets both entries to root.val and returns.
+ *  - If root.val > target record root.val as the larger bound and go left, else record it as the smaller bound and go right.
+ *  - Add Arrays.asList(ceilAndFloor[0], ceilAndFloor[1]) to result for each query.
+ * Time: O(q * h) (O(q * n) on a skewed tree), Space: O(h)
+ * Brute force (not implemented): for each query scan the whole tree for its ceil and floor. Time: O(q * n), Space: O(h)
+ *
+ * Follow-ups / Watch out:
+ *  - Define the result when no ceil or floor exists; -1 is ambiguous if values can be negative.
+ *  - Skewed BST makes O(h) degrade to O(n); mention a balanced tree.
+ *  - For many queries on a static tree, an inorder array plus binary search gives O(log n) per query after one O(n) build.
+ *  - Iterative descent avoids the O(h) recursion stack; check duplicates and keys equal to the root.
+ */
 public class CeilAndFloor {
 
     public int[] ceilAndFloor(TreeNode root, int key) {

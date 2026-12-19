@@ -6,6 +6,32 @@ import java.util.Arrays;
 /**
  * https://leetcode.com/problems/total-appeal-of-a-string
  */
+/**
+ * https://leetcode.com/problems/total-appeal-of-a-string
+ * Problem: Return the total appeal (number of distinct characters) summed over all substrings of s.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Enumerate every substring with indices i and j.
+ *  - Count its distinct characters using a set or 26-slot array.
+ *  - Add the count to the total appeal.
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: too slow for large n; contribution counting by last occurrence is linear.
+ *
+ * Approach 2: Contribution Counting
+ * Algorithm:
+ *  - Keep lo[26] with the last occurrence index of each character, initialised to -1.
+ *  - For each i, compute right = l - i - 1 and the character index cc.
+ *  - If the character is new, left = i; otherwise left = (i - lo[cc]) - 1.
+ *  - Add (left + 1) * (right + 1) to ans.
+ *  - Set lo[cc] = i and return ans.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Contribution of s[i] is (i - last[s[i]]) * (n - i); the code splits this as (left+1)*(right+1).
+ *  - Answer can exceed int - use long.
+ *  - Contrast with the sibling problem that counts characters appearing exactly once.
+ */
 public class UniqueCharactersInSubStringII {
 
 

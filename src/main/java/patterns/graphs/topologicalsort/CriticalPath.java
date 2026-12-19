@@ -7,6 +7,24 @@ import java.util.List;
 
 // tricky MST problem with kruskal's algorithm
 //https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/
+/**
+ * https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/
+ * Problem: Find the critical and pseudo-critical edges of a graph's minimum spanning tree.
+ *
+ * Approach 1: Brute Force - Kruskal's MST with Union Find (rebuild the MST for every edge)
+ * Algorithm:
+ *  - Attach the original index to every edge, sort edgeList by weight and build the base MST to get mstWeight.
+ *  - For each edge build ufWithout skipping it; if the graph is not connected or weight > mstWeight, add it to critical.
+ *  - Otherwise build ufWith that unions the edge first (weight = edge[2]), then run Kruskal over the rest.
+ *  - If weight == mstWeight the edge is pseudo-critical; return both lists.
+ * Time: O(E^2 * alpha(V)), Space: O(V + E)
+ *
+ * Follow-ups / Watch out:
+ *  - Output indices refer to the original edge order, not the sorted order.
+ *  - Edges with the same weight form groups; Tarjan's bridge finding per group gives an O(E log E) solution.
+ *  - A critical edge is never also pseudo-critical.
+ *  - Parallel edges with identical endpoints and weight are all pseudo-critical, none critical.
+ */
 public class CriticalPath {
     public List<List<Integer>> findCriticalAndPseudoCriticalEdges(int n, int[][] edges) {
         List<int[]> edgeList = new ArrayList<>();

@@ -2,6 +2,35 @@ package patterns.graphs.dijkstra;
 
 import java.util.*;
 
+/**
+ * Problem: Find the shortest distance from a source to every node in an undirected graph with unit edge weights.
+ *
+ * Method: shortestPathToAllNodesWithUnitDistance()
+ *   Brute force idea: Run a separate search per target node to find its distance from source.
+ *   Brute force: Time: O(V * (V + E)), Space: O(V)
+ * Approach 1: BFS
+ * Algorithm:
+ *  - Build an undirected adjList and set res[] to MAX_VALUE with res[source] = 0.
+ *  - Offer {source, 0} into the queue.
+ *  - Poll currNode and compute nextDistance = currNode[1] + 1.
+ *  - For each neighbour with res[neighbour] > nextDistance, update res and offer it.
+ * Time: O(V + E), Space: O(V + E)
+ *
+ * Method: shortestPathToAllNodesWithUnitDistanceDfs()
+ * Approach 2: DFS with distance relaxation
+ * Algorithm:
+ *  - Build adjList and set res[] to MAX_VALUE.
+ *  - For each node still at MAX_VALUE call dfs(i, 0, res, adjList).
+ *  - dfs returns if result[node] <= distance, else sets result[node] = distance.
+ *  - Recurse into every neighbour with distance + 1.
+ * Time: O(V * E) worst case, Space: O(V + E)
+ *
+ * Follow-ups / Watch out:
+ *  - Unit weights mean BFS is enough - Dijkstra would be unnecessary overhead.
+ *  - Unreachable nodes stay at MAX_VALUE (or -1) - state your convention.
+ *  - Disconnected graph: the DFS method loops over all nodes; BFS from a single source only reaches its own component.
+ *  - The DFS version can re-visit nodes repeatedly and also blow the recursion stack; prefer BFS.
+ */
 public class ShortestPath {
 
     public static void main(String[] args) {

@@ -1,5 +1,32 @@
 package patterns.segmenttree.segmenttree;
 
+/**
+ * Problem: Support point updates and range maximum queries on an array.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Keep the plain array data.
+ *  - update(index, val): set data[index] = val.
+ *  - query(l, r): loop k from l to r tracking the max.
+ *  - Return the max.
+ * Time: O(1) update, O(n) query, Space: O(1) extra
+ * Why not enough: O(n) per query is too slow for many queries; the tree gives O(log n).
+ *
+ * Approach 2: Recursive Segment Tree
+ * Algorithm:
+ *  - build(): at a leaf (start == end) store data[start]; else recurse on leftNode = 2*node+1 and rightNode = 2*node+2 with mid.
+ *  - Set tree[node] = Math.max(tree[leftNode], tree[rightNode]).
+ *  - update(): descend to the leaf by comparing index with mid, set val, then recompute max on the way back.
+ *  - query(l, r): return Integer.MIN_VALUE on no overlap and tree[node] on total overlap.
+ *  - On partial overlap, return Math.max of leftMax and rightMax from both children.
+ * Time: O(n) build, O(log n) update/query, Space: O(4n)
+ *
+ * Follow-ups / Watch out:
+ *  - Pitfall: array size 4n is required for a recursive tree built on arbitrary n.
+ *  - No-overlap must return the identity (Integer.MIN_VALUE for max), not 0.
+ *  - Follow-up: range updates need lazy propagation; also compare against sparse table for static range max (O(1) query, no updates).
+ *  - Edge: l > r or out-of-range indices should be rejected.
+ */
 public class SegmentTreeRecursive {
     private int[] tree;
     private int n;

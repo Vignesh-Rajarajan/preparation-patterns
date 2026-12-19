@@ -2,6 +2,30 @@ package patterns.trees.inorder;
 
 import patterns.trees.TreeNode;
 
+/**
+ * Problem: Find the inorder successor of node p in a BST.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Do a full inorder traversal and store all nodes in a list.
+ *  - Find the node p in the list.
+ *  - Return the next element of the list, or null if p is last.
+ * Time: O(n), Space: O(n)
+ * Why not enough: it walks the whole tree; the BST ordering finds the answer in one root-to-leaf path.
+ *
+ * Approach 2: Recursive BST Descent
+ * Algorithm:
+ *  - If root.val > p.val root is a candidate: set result = root and go to root.left.
+ *  - Otherwise go to root.right.
+ *  - Stop at null; result holds the smallest value greater than p.val.
+ * Time: O(h), Space: O(h)
+ *
+ * Follow-ups / Watch out:
+ *  - With parent pointers: if p has a right child take its leftmost node, else go up until you arrive from a left child.
+ *  - No successor (largest node) returns null.
+ *  - Descent compares values, so it needs unique values and p present in the tree.
+ *  - Predecessor is the mirror image; skewed tree makes this O(n).
+ */
 public class InOrderSuccessor {
     /*
      * @param root: The root of the BST.

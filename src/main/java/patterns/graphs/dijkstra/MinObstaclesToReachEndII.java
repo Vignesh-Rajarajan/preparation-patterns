@@ -5,6 +5,39 @@ import java.util.Arrays;
 import java.util.Deque;
 import java.util.PriorityQueue;
 
+/**
+ * Problem: Find the minimum cost to reach the bottom-right cell where each cell has an arrow direction (1-4) and changing direction costs 1.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - DFS/backtrack over all paths from (0, 0) to the bottom-right.
+ *  - At each cell try following its arrow (cost 0) or any other direction (cost 1).
+ *  - Return the minimum total cost.
+ * Time: exponential, Space: O(m*n)
+ * Why not enough: revisits cells with exponentially many paths; Dijkstra / 0-1 BFS finalises each cell once.
+ *
+ * Approach 2: Dijkstra (minCost)
+ * Algorithm:
+ *  - Keep minCost[][] set to MAX_VALUE and a min-heap pq of [cost, row, col] starting at [0, 0, 0].
+ *  - Poll curr and skip if minCost[row][col] != cost.
+ *  - For dir = 1..4 compute newCost = cost + (dir != grid[row][col] ? 1 : 0).
+ *  - If minCost[newRow][newCol] > newCost, update it and offer to pq; return minCost[last][last].
+ * Time: O(m*n log(m*n)), Space: O(m*n)
+ *
+ * Approach 3: 0-1 BFS (minCostOptimised)
+ * Algorithm:
+ *  - Start with deque {0, 0} and minCost[0][0] = 0.
+ *  - Poll from the front and try dir 0..3 with cost = (grid[row][col] != dir + 1) ? 1 : 0.
+ *  - If minCost[row][col] + cost improves minCost[newRow][newCol], update it.
+ *  - offerLast when cost == 1, offerFirst when cost == 0.
+ * Time: O(m*n), Space: O(m*n)
+ *
+ * Follow-ups / Watch out:
+ *  - Cost is 0 only when moving in the arrow's direction; changing the arrow costs 1 regardless of which new direction.
+ *  - Cells can be visited more than once through different directions only if cost drops; the minCost check handles it.
+ *  - Directions 1-4 map to right, left, down, up - verify the mapping when converting to 0-based.
+ *  - Also solves problems like 'minimum cost to make a valid path in a grid'.
+ */
 public class MinObstaclesToReachEndII {
     // Direction vectors: right, left, down, up (matching grid values 1,2,3,4)
     int[][] dirs = new int[][]{{0, 1}, {0, -1}, {1, 0}, {-1, 0}};

@@ -10,6 +10,43 @@ import java.util.PriorityQueue;
 /**
  * https://leetcode.com/problems/top-k-frequent-elements/discuss/445815/Java8-Lambda-solution-3-lines-code
  */
+/**
+ * https://leetcode.com/problems/top-k-frequent-elements/discuss/445815/Java8-Lambda-solution-3-lines-code
+ * Problem: Return the k most frequent elements of nums.
+ *
+ * Method: topKFrequentBucket()
+ * Brute Force (not implemented here):
+ *  - Count frequencies in a map.
+ *  - Sort all distinct elements by frequency descending and take the first k.
+ * Time: O(n + u log u), Space: O(u)
+ * Why not enough: sorting all distinct values is more than needed.
+ * Approach 1: Bucket Sort
+ * Algorithm:
+ *  - Count frequencies in frequencyMap.
+ *  - Put each key into bucket[frequency].
+ *  - Walk pos from bucket.length - 1 down to 0, adding bucket[pos] to res.
+ *  - Stop when res.size() >= k.
+ * Time: O(n), Space: O(n)
+ *
+ * Method: topKFrequent()
+ * Brute Force (not implemented here):
+ *  - Count frequencies in a map.
+ *  - Repeat k times: scan the whole map for the entry with the highest count, record it and remove it.
+ * Time: O(n + k * u), Space: O(u)
+ * Why not enough: rescans the map k times; the heap cuts each pick to O(log u).
+ * Approach 2: Max-Heap
+ * Algorithm:
+ *  - Count frequencies in map.
+ *  - Add all map entries to pq ordered by value descending.
+ *  - Remove the top of pq k times, adding each key to result.
+ * Time: O(n + u log u), Space: O(u)
+ *
+ * Follow-ups / Watch out:
+ *  - If k > number of distinct values, the bucket version returns an array padded with nulls (new Integer[k]); guard against it.
+ *  - Ties at the k-th frequency: any choice is valid unless the problem demands an order.
+ *  - QuickSelect on the frequency list gives O(u) average time; for streams use a count-min sketch plus a size-k heap.
+ *  - Bucket array has size n + 1 because a frequency can equal n.
+ */
 public class TopKFrequentElements {
 
     public Integer[] topKFrequentBucket(int[] nums, int k) {

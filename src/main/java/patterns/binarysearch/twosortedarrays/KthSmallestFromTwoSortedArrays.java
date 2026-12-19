@@ -4,6 +4,32 @@ package patterns.binarysearch.twosortedarrays;
  * this is same as median for 2 sorted arrays, with little bit modification
  *
  */
+/**
+ * Problem: Find the kth smallest element in the union of two sorted arrays.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Merge the two arrays with two pointers i and j, taking the smaller element each step.
+ *  - Stop after k elements have been taken.
+ *  - Return the kth taken element.
+ * Time: O(k), Space: O(1)
+ * Why not enough: k can be as large as m + n, giving linear time instead of logarithmic.
+ *
+ * Approach 2: Binary Search on Partition
+ * Algorithm:
+ *  - Swap so input1 is the shorter array; set low = 0 and high = x.
+ *  - Take mid1 = (low + high) / 2 elements from input1 and mid2 = k - mid1 from input2.
+ *  - Compute left1/right1/left2/right2 around the partition (using MIN/MAX sentinels at the edges).
+ *  - If left1 <= right2 and left2 <= right1, return max(left1, left2).
+ *  - If left1 > right2, high = mid1 - 1; otherwise low = mid1 + 1.
+ * Time: O(log(min(x, y))), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - k must be between 1 and m + n; k larger than the total or k <= 0 is invalid input.
+ *  - When k < the length of the shorter array, restrict the partition range: low = max(0, k - y), high = min(x, k).
+ *  - Duplicate values across arrays and empty arrays (use MIN/MAX sentinels) must work.
+ *  - Generalize to k sorted arrays with a min-heap in O(k log K).
+ */
 class KthSmallestFromTwoSortedArrays {
 
 

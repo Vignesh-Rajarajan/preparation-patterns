@@ -5,6 +5,32 @@ package patterns.greedy;
  *
  * tricky
  */
+/**
+ * https://leetcode.com/problems/non-decreasing-array/description/
+ * Problem: Check whether the array can become non-decreasing by modifying at most one element.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For each index i, try changing nums[i] to nums[i - 1], to nums[i + 1], or leave it.
+ *  - After each trial check whether the whole array is non-decreasing.
+ *  - Return true if any single modification works.
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: re-checks the array for every candidate; one pass decides locally.
+ *
+ * Approach 2: Greedy Single Pass
+ * Algorithm:
+ *  - Scan i from 1 while count <= 1.
+ *  - On a violation nums[i - 1] > nums[i], do count++.
+ *  - If i - 2 < 0 or nums[i - 2] <= nums[i], lower nums[i - 1] = nums[i].
+ *  - Otherwise raise nums[i] = nums[i - 1]; return count <= 1.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Why look at nums[i - 2]? It decides whether to lower nums[i - 1] (keeps the prefix as small as possible) or raise nums[i].
+ *  - Always prefer lowering nums[i - 1] when allowed because that keeps later elements easier to satisfy.
+ *  - Edge cases: violation at index 1, length <= 2, two separate violations (false).
+ *  - The code modifies the input array.
+ */
 class NonDecreasingArray {
     /**
      * Whenever we encounter a violation at a particular index i, we need to check what modification we can make to make the array sorted

@@ -47,6 +47,33 @@ toe.move(2, 1, 1); -> Returns 1 (player 1 wins)
 |O|O| |    // Player 1 makes a move at (2, 1).
 |X|X|X|
  */
+/**
+ * Problem: Design an n x n Tic-Tac-Toe game and report the winner after each move.
+ *
+ * Approach 1: Brute Force - Scan the Whole Board (not implemented here)
+ * Algorithm:
+ *  - Keep an n x n grid filled with the player id.
+ *  - After each move, place the mark at (row, col).
+ *  - Scan row, column and both diagonals (when applicable) to check whether all n cells equal the player.
+ *  - Return the player on a win, else 0.
+ * Time: O(n) per move, Space: O(n^2)
+ * Why not enough: the O(n) line scan per move and O(n^2) board are avoidable with counters.
+ *
+ * Approach 2: Row/Column/Diagonal Counters
+ * Algorithm:
+ *  - Keep int arrays rows[n], cols[n] and counters diagonal and antiDiagonal.
+ *  - In move(row, col, player), set toAdd = +1 for player 1 and -1 for player 2.
+ *  - Add toAdd to rows[row] and cols[col]; also to diagonal if row == col and to antiDiagonal if row + col == n - 1.
+ *  - If the absolute value of any of these four counters equals n, return player (that player owns the whole line).
+ *  - Otherwise return 0 (no winner yet).
+ * Time: O(1) per move, Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Moves are guaranteed valid; if not, you must reject occupied cells and moves after the game ended.
+ *  - Anti-diagonal test is row + col == n - 1; on odd n the centre cell belongs to both diagonals.
+ *  - Using +1/-1 per player works only for two players; for more players use a count per player per line.
+ *  - A draw detection needs a total move counter == n * n.
+ */
 public class DesignTicTacToe {
     private int[] rows;
     private int[] cols;

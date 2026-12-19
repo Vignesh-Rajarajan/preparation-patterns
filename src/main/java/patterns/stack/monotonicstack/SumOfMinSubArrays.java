@@ -8,6 +8,41 @@ import java.util.Deque;
  * https://leetcode.com/problems/sum-of-subarray-minimums/
  * tricky Stack
  */
+/**
+ * https://leetcode.com/problems/sum-of-subarray-minimums/
+ *
+ * Problem: Sum of the minimum of every subarray (mod 1e9 + 7).
+ *
+ * Method: sumSubarrayMinsTLE()
+ * Approach 1: Brute Force
+ * Algorithm:
+ *  - For each i, extend j from i keeping running min = Math.min(min, arr[j]).
+ *  - Add min to result (mod) for every subarray.
+ * Time: O(n^2), Space: O(1)
+ *
+ * Method: sumSubarrayMins()
+ * Approach 2: Monotonic Stack (contribution technique)
+ * Algorithm:
+ *  - nextSmallest[i]: next index with smaller-or-equal value, via stack from the right.
+ *  - previousSmallest[i]: previous index with strictly smaller value, via stack from the left.
+ *  - left = i - previousSmallest[i]; right = nextSmallest[i] - i.
+ *  - result += left * right * arr[i] (mod).
+ * Time: O(n), Space: O(n)
+ *
+ * Method: sumSubarrayMinsMLE()
+ * Approach 3: Dynamic Programming
+ * Algorithm:
+ *  - dp[i][j] holds the min of arr[i..j]; dp[i][i] = arr[i].
+ *  - For length l and each i, dp[i][j] = Math.min(dp[i + 1][j], dp[i][j - 1]).
+ *  - Add every dp[i][j] to result (mod).
+ * Time: O(n^2), Space: O(n^2)
+ *
+ * Follow-ups / Watch out:
+ *  - Tie breaking between equal values must be asymmetric.
+ *  - Cast to long before multiplying left * right * arr[i], then take mod 1e9 + 7.
+ *  - The DP version is O(n^2) memory and exists only for illustration.
+ *  - Sum of ranges (max - min) can be derived from the max and min sums.
+ */
 public class SumOfMinSubArrays {
 
     public static void main(String[] args) {

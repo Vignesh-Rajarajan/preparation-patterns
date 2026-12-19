@@ -6,6 +6,35 @@ import java.util.List;
 import java.util.Set;
 
 //https://leetcode.com/problems/graph-valid-tree/
+/**
+ * https://leetcode.com/problems/graph-valid-tree/
+ * Problem: Check whether n nodes and the given undirected edges form a valid tree (connected and acyclic).
+ *
+ * Method: validTreeUF()
+ *   Brute force idea: For every edge, run a DFS on the edges added so far to see if its endpoints are already connected (cycle), and finally check connectivity.
+ *   Brute force: Time: O(E * (n + E)), Space: O(n + E)
+ * Approach 1: Union Find
+ * Algorithm:
+ *  - Create UnionFind(n) with count = n.
+ *  - For each edge, if uf.find(p) == uf.find(q) a cycle exists, return false.
+ *  - Otherwise uf.union(p, q).
+ *  - Return uf.count == 1 (all nodes connected).
+ * Time: O(E * alpha(n)), Space: O(n)
+ *
+ * Method: validTree()
+ * Approach 2: DFS
+ * Algorithm:
+ *  - Return false if edges.length > n - 1; build the undirected adj list.
+ *  - Run dfs(0, -1, visit, adj) which returns false when it re-visits a node (cycle), skipping the parent.
+ *  - Return visit.size() == n to ensure the graph is connected.
+ * Time: O(n + E), Space: O(n + E)
+ *
+ * Follow-ups / Watch out:
+ *  - A valid tree needs exactly n - 1 edges - a quick early check before any traversal.
+ *  - Both conditions are needed: connected and acyclic (n - 1 edges plus connected implies acyclic).
+ *  - In the undirected DFS skip the parent to avoid false cycle reports.
+ *  - Directed version (is this a rooted tree?) needs in-degree checks.
+ */
 public class GraphValidTree {
 
     public boolean validTreeUF(int n, int[][] edges) {

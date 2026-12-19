@@ -6,6 +6,32 @@ import java.util.Queue;
 /**
  * https://www.techiedelight.com/lee-algorithm-shortest-path-in-a-maze/
  */
+/**
+ * https://www.techiedelight.com/lee-algorithm-shortest-path-in-a-maze/
+ * Problem: Find the shortest path length from a source cell to a destination cell in a binary maze (Lee algorithm).
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - DFS (or recursion) trying all 4 directions from the source and recording the length of every path that reaches the destination.
+ *  - Mark cells visited while on the current path and unmark when backtracking.
+ *  - Return the minimum length over all explored paths.
+ * Time: O(4^(M * N)), Space: O(M * N)
+ * Why not enough: it explores every simple path; BFS finds the shortest path in the first level where the destination appears, in O(M * N).
+ *
+ * Approach 2: BFS
+ * Algorithm:
+ *  - Push the source MazeNode(srcX, srcY, 0) into a queue.
+ *  - Process the queue level by level; if a node equals (destX, destY), print the current level count result and stop.
+ *  - For each of the 4 directions (row[k], col[k]), if isValid, mark the current cell as visited (0) and enqueue a node with dist + 1.
+ *  - Increment result after each level; if the queue empties, the destination is unreachable.
+ * Time: O(M * N), Space: O(M * N)
+ *
+ * Follow-ups / Watch out:
+ *  - Source or destination blocked (value 0), or source == destination (answer 0).
+ *  - Unreachable destination: the loop ends and a message is printed; note the 'result' counter then holds the number of levels, not infinity.
+ *  - Weighted cells need Dijkstra, and diagonal moves change the direction arrays.
+ *  - Marking a cell visited when it is dequeued (as here) can enqueue duplicates; marking on enqueue is safer.
+ */
 public class SearchAMaze {
 
     private static final int M = 10;

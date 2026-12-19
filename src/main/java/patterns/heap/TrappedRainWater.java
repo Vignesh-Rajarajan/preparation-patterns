@@ -4,6 +4,33 @@ import java.util.Comparator;
 import java.util.PriorityQueue;
 
 //https://leetcode.com/problems/trapping-rain-water-ii/
+/**
+ * https://leetcode.com/problems/trapping-rain-water-ii/
+ * Problem: Compute the water volume trapped by a 2D height map.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Initialise level[r][c] = heightMap[r][c] on the border and infinity inside.
+ *  - Repeatedly sweep the grid: level[r][c] = max(height[r][c], min(level of 4 neighbors)) if that lowers the level.
+ *  - Stop when a full sweep changes nothing.
+ *  - Answer is the sum of level[r][c] - height[r][c].
+ * Time: O((m*n)^2) worst case, Space: O(m*n)
+ * Why not enough: needs many full sweeps; the min-heap processes each cell once from the lowest wall.
+ *
+ * Approach 2: Min-Heap Boundary BFS (Dijkstra-like)
+ * Algorithm:
+ *  - Push all border cells {row, col, height} into minHeap and mark them in visited.
+ *  - Poll the lowest boundary cell current.
+ *  - For each unvisited neighbor in dirs, mark it visited and add current[2] - heightMap[newRow][newCol] to waterVolume if positive.
+ *  - Push the neighbor with height max(heightMap[newRow][newCol], current[2]).
+ * Time: O(m*n log(m*n)), Space: O(m*n)
+ *
+ * Follow-ups / Watch out:
+ *  - Grids with fewer than 3 rows or columns trap nothing (the early return handles empty input).
+ *  - Mark a cell visited when it is pushed, not when it is popped, otherwise cells get pushed multiple times.
+ *  - Push max(height, current wall height), not the raw height, so the water surface acts as the new wall.
+ *  - 1D 'Trapping Rain Water' is solvable with two pointers in O(1) space; the 2D version truly needs the heap (or Dijkstra-like order).
+ */
 public class TrappedRainWater {
 
     //Imagine you are an engineer trying to calculate how much water a terrain can hold.

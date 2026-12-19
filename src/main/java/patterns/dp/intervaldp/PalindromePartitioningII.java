@@ -4,6 +4,47 @@ package patterns.dp.intervaldp;
  * revise
  * https://leetcode.com/problems/palindrome-partitioning-ii
  */
+/**
+ * Problem: Minimum cuts needed to partition a string into palindromic substrings.
+ * https://leetcode.com/problems/palindrome-partitioning-ii
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Try every prefix s[idx..i] that is a palindrome.
+ *  - Recursively compute the minimum cuts for the rest of the string.
+ *  - Take the minimum over all palindromic prefixes plus 1 cut.
+ * Time: O(2^n * n), Space: O(n)
+ * Why not enough: the same suffix is solved repeatedly, and isPalindrome is recomputed each time.
+ *
+ * Method: minCutPalindromicSubstringVariant()   (Expand Around Center DP)
+ * Algorithm:
+ *  - State: cutsDp[j] = min cuts for s[0..j]; init cutsDp[i] = i (worst case).
+ *  - For each center (mid, mid) and (mid, mid+1), expand while s[i] == s[j].
+ *  - Update cutsDp[j] = min(cutsDp[j], i == 0 ? 0 : cutsDp[i-1] + 1).
+ *  - Answer: cutsDp[n-1].
+ * Time: O(n^2), Space: O(n)
+ *
+ * Method: minCut()   (Tabulation)
+ * Algorithm:
+ *  - State: dp[i] = min partitions of s[i..n-1]; dp[n] = 0.
+ *  - Transition: for i from n-1 to 0, min over j with isPalindrome(s, i, j) of 1 + dp[j+1].
+ *  - Answer: dp[0] - 1 (partitions minus one = cuts).
+ * Time: O(n^3), Space: O(n)
+ *
+ * Method: minCutRecursive()   (Memoization)
+ * Algorithm:
+ *  - State: cache[idx] = min partitions of s[idx..].
+ *  - Base: idx >= s.length() returns 0.
+ *  - Transition: min over i with isPalindrome(s, idx, i) of 1 + recursionHelper(i+1).
+ *  - Answer: recursionHelper(s, 0, cache) - 1.
+ * Time: O(n^3), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Precompute a boolean isPal[i][j] table in O(n^2) so the partitioning DP becomes O(n^2) (minCut here is O(n^3) because of isPalindrome).
+ *  - Follow-up: return the actual partitions (Palindrome Partitioning I uses backtracking).
+ *  - Pitfall: the answer is partitions - 1 for the tabulation / recursive versions; a palindrome string needs 0 cuts.
+ *  - Edge case: empty or single character string returns 0.
+ */
 public class PalindromePartitioningII {
 
 

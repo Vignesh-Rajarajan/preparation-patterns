@@ -12,6 +12,32 @@ package patterns.misc.sorting;
  * <p>
  * trick is to do in O(N)= > Radix sort
  */
+/**
+ * Problem: Find the maximum difference between successive elements of an array in sorted form.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Return 0 if fewer than 2 elements.
+ *  - Sort nums with a comparison sort.
+ *  - Scan adjacent pairs and track the max of nums[i] - nums[i-1].
+ *  - Return the max.
+ * Time: O(n log n), Space: O(1) to O(n)
+ * Why not enough: the problem asks for linear time; radix sort (or bucket / pigeonhole) achieves it.
+ *
+ * Approach 2: Radix Sort
+ * Algorithm:
+ *  - Return 0 if nums has fewer than 2 elements; find the maximum m.
+ *  - While m / exp > 0, count digits (num / exp) % 10 into count.
+ *  - Convert count to prefix sums, then fill aux from i = nums.length-1 down to 0 (stable).
+ *  - Copy aux back into nums and set exp *= 10.
+ *  - Scan the sorted aux and return max of aux[i] - aux[i - 1].
+ * Time: O(n * d), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Follow-up: bucket (pigeonhole) approach - the max gap is at least (max - min) / (n - 1), so compare only bucket min/max.
+ *  - Edge: n < 2 returns 0, all equal elements return 0; the values are non-negative for radix sort.
+ *  - Pitfall: overflow in exp *= 10 when max is near Integer.MAX_VALUE.
+ */
 public class MaximumGap {
     // The first step is to find the maximum value in nums array, it will
     // be the threshold to end while loop.

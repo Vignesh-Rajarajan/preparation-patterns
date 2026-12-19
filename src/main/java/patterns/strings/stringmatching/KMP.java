@@ -15,6 +15,33 @@ import java.util.Arrays;
  *
  * This LPS tells which index should we move back to in case of pattern match failure
  */
+/**
+ * Problem: Find the first index of needle in haystack (strStr) using linear-time pattern matching.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For every start index i in haystack, compare needle character by character.
+ *  - On a mismatch, move to i+1 and restart the comparison.
+ *  - If all needle characters match, return i.
+ *  - Return -1 if no start works.
+ * Time: O(n * m), Space: O(1)
+ * Why not enough: re-compares characters after a mismatch; KMP reuses the LPS table to avoid that.
+ *
+ * Approach 2: KMP (Longest Prefix Suffix table)
+ * Algorithm:
+ *  - Build lps[] with computeKMPTable(needle): lps[i] is the length of the longest proper prefix that is also a suffix of needle[0..i].
+ *  - Walk i over haystack and j over needle; when characters match advance both.
+ *  - If j == m, return i - m as the match start.
+ *  - On a mismatch with j != 0, fall back with j = lps[j - 1]; if j == 0, just do i++.
+ *  - Return -1 if no match is found.
+ * Time: O(n + m), Space: O(m)
+ *
+ * Follow-ups / Watch out:
+ *  - Empty needle conventionally returns 0.
+ *  - Be able to explain how lps[] is built (same fall back logic on the pattern itself).
+ *  - Follow-up: find all occurrences - after a full match continue with j = lps[m - 1].
+ *  - Alternative with simpler code: Z-function or Rabin-Karp.
+ */
 public class KMP {
 
     public static void main(String[] args) {

@@ -6,6 +6,40 @@ import java.util.PriorityQueue;
 
 //https://leetcode.com/problems/min-cost-to-connect-all-points/
 
+/**
+ * https://leetcode.com/problems/min-cost-to-connect-all-points/
+ * Problem: Connect all points with minimum total Manhattan distance (minimum spanning tree).
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Enumerate all possible spanning trees over the n points.
+ *  - Compute the Manhattan cost of each tree.
+ *  - Return the cheapest.
+ * Time: O(n^(n-2) * n), Space: O(n)
+ * Why not enough: the number of spanning trees is astronomical; Prim's/Kruskal's greedy gives the MST directly.
+ *
+ * Approach 2: Prim's with PriorityQueue (minCostConnectPoints)
+ * Algorithm:
+ *  - Offer {0, 0} (cost, node) into a min-heap and keep a cache[] of best known distance per node.
+ *  - Poll {cost, u}; skip if visited[u], otherwise mark it and add cost to minCost.
+ *  - For every unvisited v compute Manhattan dist to u.
+ *  - If dist < cache[v], update cache[v] and offer {dist, v}.
+ * Time: O(n^2 log n), Space: O(n)
+ *
+ * Approach 3: Prim's without PQ (minCostConnectPointsWithoutPQ)
+ * Algorithm:
+ *  - Start at node 0 with dist[] set to a large value.
+ *  - Mark node visited and update dist[i] = min(dist[i], curDist) for every unvisited i.
+ *  - Track nextNode as the unvisited node with the smallest dist.
+ *  - Add dist[nextNode] to res, move to nextNode and repeat n - 1 times.
+ * Time: O(n^2), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - The graph is complete (n^2 edges), so the heap-less O(n^2) Prim's beats Kruskal's for dense input.
+ *  - Duplicate points have distance 0 and are fine.
+ *  - Single point costs 0.
+ *  - Manhattan distance is the metric; with Euclidean the same MST works but beware floating point.
+ */
 public class MinCostConnectPoints {
 
     // O(n^2 * log(n)) - time

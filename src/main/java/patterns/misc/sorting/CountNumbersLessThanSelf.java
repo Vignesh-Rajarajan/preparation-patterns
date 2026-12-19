@@ -9,6 +9,32 @@ import java.util.List;
  * Input: [5,2,6,1]
  * Output: [2,1,1,0]
  */
+/**
+ * Problem: For each nums[i], count the smaller elements to its right.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For each index i from 0 to n-2.
+ *  - Loop j from i+1 to n-1.
+ *  - If nums[j] < nums[i], increment count[i].
+ *  - Return the counts.
+ * Time: O(n^2), Space: O(1) extra
+ * Why not enough: n up to 10^5 makes O(n^2) too slow; merge sort or BIT gives O(n log n).
+ *
+ * Approach 2: Merge Sort with Original Indices
+ * Algorithm:
+ *  - Wrap each value in ArrayValWithOrigIdx(val, idx) to remember its original position.
+ *  - mergeSortAndCount() recursively sorts [start, mid] and [mid + 1, end].
+ *  - While merging, if nums[leftPos].val > nums[rightPos].val, increment numElemsRightArrayLessThanLeftArray and take the right item.
+ *  - Otherwise add numElemsRightArrayLessThanLeftArray to result[nums[leftPos].idx] and take the left item.
+ *  - Leftover left items also add that counter; return result as a list.
+ * Time: O(n log n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Follow-up: alternatives are a Fenwick tree over compressed values or a BST with subtree sizes.
+ *  - Edge: duplicates (count strictly smaller only), negatives (needs coordinate compression for BIT), single element returns [0].
+ *  - Pitfall: results are indexed by original position, not sorted position.
+ */
 class CountNumbersLessThanSelf {
     // Wrapper class for each and every value of the input array,
 // to store the original index position of each value, before we merge sort the array

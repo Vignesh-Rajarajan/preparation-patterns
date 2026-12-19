@@ -18,6 +18,30 @@ import java.util.Map;
  * <p>
  * The tree has no more than 1,000 nodes and the values are in the range -1,000,000 to 1,000,000.
  */
+/**
+ * Problem: Count downward paths (not necessarily starting at the root or ending at a leaf) that sum to a target.
+ *
+ * Approach 1: Brute Force with Path List (pathSumIII)
+ * Algorithm:
+ *  - Add root.val to list and recurse into left and right.
+ *  - Walk list from the end summing into tempSum; every time sum == tempSum increment count.
+ *  - Remove the last element of list to backtrack.
+ * Time: O(n * h), Space: O(h)
+ *
+ * Approach 2: Prefix Sum + HashMap (pathSumAlter / preorder)
+ * Algorithm:
+ *  - Maintain currSum, the running sum from root to the current node.
+ *  - If currSum == targetSum count++ (path starts at root).
+ *  - count += h.getOrDefault(currSum - targetSum, 0) for paths starting further down.
+ *  - Record currSum in h, recurse left and right, then decrement h[currSum] to backtrack.
+ * Time: O(n), Space: O(h)
+ *
+ * Follow-ups / Watch out:
+ *  - Use long for the prefix sums to avoid overflow.
+ *  - Pitfall: undo the map entry when backtracking or sibling subtrees share wrong prefixes.
+ *  - Paths go downward only but may start and end anywhere.
+ *  - Null root returns 0; negative values rule out simple pruning.
+ */
 public class PathSumIII {
     Map<Integer, Integer> h = new HashMap<>();
     int count = 0;

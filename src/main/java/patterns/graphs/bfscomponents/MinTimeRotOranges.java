@@ -7,6 +7,42 @@ import java.util.Deque;
   https://leetcode.com/problems/rotting-oranges/
  */
 
+/**
+ * https://leetcode.com/problems/rotting-oranges/
+ * Problem: Minimum minutes until no fresh orange remains when rotten ones infect 4-directional neighbors, or -1.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Simulate minute by minute: scan the whole grid each minute.
+ *  - Rot every fresh orange that has a rotten 4-directional neighbor (use a copy so a minute is not skipped).
+ *  - Stop when a minute rots nothing; return -1 if fresh oranges remain, else the number of minutes.
+ * Time: O((m * n)^2), Space: O(m * n)
+ * Why not enough: rescans the whole grid each minute; BFS only touches newly rotten cells
+ *
+ * Method: orangesRotting() - Approach 2: Multi-source BFS
+ * Algorithm:
+ *  - Offer all cells equal to 2 into queue and count fresh cells in countFresh; return 0 if none.
+ *  - Process queue level by level (result starts at -1), checking 4 neighbors from dirs.
+ *  - For a fresh neighbor, set grid[newX][newY] = 2, offer it and decrement countFresh.
+ *  - Increment result after each level.
+ *  - Return -1 if countFresh != 0, else result.
+ * Time: O(m * n), Space: O(m * n)
+ *
+ * Method: orangesRottingDFS() - Approach 3: DFS with time stamps
+ * Algorithm:
+ *  - For each rotten cell, call rotAdjacent(grid, i, j, 2) which stores the minute (offset by 2) in the cell.
+ *  - rotAdjacent() stops on out of bounds, empty cells, or cells already rotten at an earlier minute.
+ *  - Otherwise it sets grid[i][j] = minutes and recurses into 4 neighbors with minutes + 1.
+ *  - Scan the grid: return -1 if any cell is still 1, else track the max value in minutes.
+ *  - Return minutes - 2.
+ * Time: O(m * n) typical (worst case higher), Space: O(m * n) recursion
+ *
+ * Follow-ups / Watch out:
+ *  - No fresh orange at the start returns 0, not -1.
+ *  - Fresh oranges isolated by empty cells make the answer -1.
+ *  - Seed all rotten oranges at once; sequential BFS gives wrong times.
+ *  - The DFS variant is only valid because a cell is overwritten when a smaller time arrives; BFS is the safer answer.
+ */
 public class MinTimeRotOranges {
 
     public static void main(String[] args) {

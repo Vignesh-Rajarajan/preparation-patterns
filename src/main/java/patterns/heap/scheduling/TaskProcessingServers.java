@@ -3,6 +3,34 @@ package patterns.heap.scheduling;
 import java.util.PriorityQueue;
 
 //https://leetcode.com/problems/process-tasks-using-servers/
+/**
+ * https://leetcode.com/problems/process-tasks-using-servers/
+ * Problem: Assign each task to a server (smallest weight, then index) and return the server index per task.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For each task i set time = max(time, i).
+ *  - Scan all servers for the free ones (freeTime <= time) and choose the smallest weight, then smallest index.
+ *  - If none is free, advance time to the earliest freeTime among servers.
+ *  - Assign the task and set that server's freeTime = time + tasks[i].
+ * Time: O(m * n) (m tasks, n servers), Space: O(n)
+ * Why not enough: scans every server per task; two heaps make each assignment O(log n).
+ *
+ * Approach 2: Two Min-Heaps (available + busy)
+ * Algorithm:
+ *  - Keep available ordered by {weight, index} and busy ordered by readyTime.
+ *  - For task i, set time = max(time, i).
+ *  - Move all servers in busy with readyTime <= time back to available.
+ *  - If available is empty, jump time to busy.peek()[0] and release finished servers.
+ *  - Poll a server from available, set res[i] = server[1], and push it to busy with time + tasks[i].
+ * Time: O((n + m) log n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Task i becomes available at second i, which is why time = max(time, i).
+ *  - When all servers are busy, jump time to the earliest finish instead of ticking second by second.
+ *  - Ties: smallest weight first, then smallest index; the available heap comparator must encode both.
+ *  - Large inputs may need long for time; the approach also works online as tasks arrive.
+ */
 public class TaskProcessingServers {
     public int[] assignTasks(int[] servers, int[] tasks) {
         // Available: {weight, index}

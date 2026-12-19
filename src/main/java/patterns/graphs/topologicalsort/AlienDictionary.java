@@ -10,6 +10,33 @@ import java.util.*;
  * <p>
  **/
 
+/**
+ * https://leetcode.com/problems/alien-dictionary
+ * Problem: Given words sorted in an alien language, derive the order of its letters (or "" if invalid).
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Collect the unique letters of all words.
+ *  - Try every permutation of those letters as the candidate alphabet.
+ *  - Verify that the word list is sorted under that ordering; return the first valid permutation.
+ * Time: O(26! * C), Space: O(1)
+ * Why not enough: factorial blow-up; building letter precedence edges and topologically sorting is linear.
+ *
+ * Approach 2: Topological Sort (Kahn's BFS)
+ * Algorithm:
+ *  - Create adjList and inDegree entries for every unique character in words.
+ *  - Compare adjacent words; return "" if word2 is a prefix of word1, else on the first differing chars add source -> target (only if new) and increment inDegree of target.
+ *  - Add all characters with inDegree 0 to the queue.
+ *  - Poll c, append it to sb and decrement inDegree of each next, enqueueing when it hits 0.
+ *  - If sb.length() != inDegree.size() there is a cycle, return ""; else return sb.
+ * Time: O(C) where C = total characters, Space: O(1) (at most 26 letters)
+ *
+ * Follow-ups / Watch out:
+ *  - Invalid input: a longer word placed before its own prefix (e.g. 'abc' before 'ab') must return empty.
+ *  - A cycle among letters means no valid order; several valid orders may exist - confirm any is accepted.
+ *  - Letters that never appear in an edge still must appear in the output.
+ *  - Avoid adding duplicate edges, otherwise in-degrees are over-counted.
+ */
 public class AlienDictionary {
     public String alienOrder(String[] words) {
         // Step 0: Create data structures and find all unique letters.

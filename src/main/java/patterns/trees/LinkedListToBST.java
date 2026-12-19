@@ -1,5 +1,30 @@
 package patterns.trees;
 
+/**
+ * Problem: Convert a sorted doubly linked list (LNode) into a height balanced BST (TNode).
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Copy all list values into an array.
+ *  - Build the BST from the array with the middle element as the root of each range.
+ *  - Recurse on the left and right halves.
+ * Time: O(n), Space: O(n)
+ * Why not enough: it needs O(n) extra memory; the in-order simulation uses O(log n).
+ *
+ * Approach 2: In-order Simulation (count nodes, build bottom-up)
+ * Algorithm:
+ *  - countNodes(head) returns n.
+ *  - sortedListToBSTRecur(n) builds the left subtree from n / 2 nodes first.
+ *  - Create root = new TNode(head.data), set root.left = left and advance head = head.next.
+ *  - root.right = sortedListToBSTRecur(n - n / 2 - 1).
+ * Time: O(n), Space: O(log n)
+ *
+ * Follow-ups / Watch out:
+ *  - head must advance as nodes are consumed (field or shared pointer).
+ *  - Empty list returns null; the left half gets n / 2 nodes.
+ *  - A singly linked list works the same way; finding the middle with slow/fast costs O(n log n).
+ *  - Recursion depth is O(log n) because the result is balanced.
+ */
 class LinkedListToBST {
 
 	static LNode head;

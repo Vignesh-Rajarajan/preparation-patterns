@@ -1,6 +1,41 @@
 package patterns.dp.unboundedknapsack;
 
 // https://www.naukri.com/code360/problems/rod-cutting-problem
+/**
+ * https://www.naukri.com/code360/problems/rod-cutting-problem
+ *
+ * Problem: Cut a rod of length n into pieces (piece length idx + 1 sells for price[idx]) to maximise total price.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Recurse on the remaining rod length.
+ *  - Try every first cut length k from 1 to len: price[k-1] + solve(len - k).
+ *  - Return the maximum; length 0 -> 0.
+ * Time: O(2^n), Space: O(n) recursion stack
+ * Why not enough: exponential; 2^(n-1) ways to cut, but only n lengths.
+ *
+ * Approach 2: Memoization (cutRod / recursionUtil)
+ * Algorithm:
+ *  - State: cache[idx][totalLen] = max price using piece lengths 1..idx+1 for a rod of totalLen.
+ *  - Base case: totalLen <= 0 or idx < 0 -> 0.
+ *  - Transition: without = rec(idx-1, totalLen); with = price[idx] + rec(idx, totalLen - rodLen) if rodLen = idx + 1 <= totalLen.
+ *  - Answer = max(with, without) from (price.length-1, n).
+ * Time: O(n * n), Space: O(n * n)
+ *
+ * Approach 3: Tabulation (cutRodTabulation)
+ * Algorithm:
+ *  - State: dp[i][target] = max price using piece lengths 1..i+1 for rod length target.
+ *  - Base case: dp[0][j] = j * price[0].
+ *  - Transition: dp[i][target] = max(dp[i-1][target], price[i] + dp[i][target - rodLen]) if rodLen = i + 1 <= target.
+ *  - Answer = dp[price.length-1][n].
+ * Time: O(n * n), Space: O(n * n)
+ *
+ * Follow-ups / Watch out:
+ *  - Reconstruct the cut lengths by tracking the best first cut per length.
+ *  - If there is a cut cost, subtract it per cut.
+ *  - A 1D dp over lengths gives O(n) space (same as unbounded knapsack).
+ *  - price array can be shorter than n; handle the idx bounds.
+ */
 public class RodCuttingMaximise {
     public static int cutRod(int price[], int n) {
         Integer[][] cache = new Integer[price.length][n + 1];

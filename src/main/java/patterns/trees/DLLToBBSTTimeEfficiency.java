@@ -2,6 +2,31 @@ package patterns.trees;
 
 import patterns.linkedlist.Node;
 
+/**
+ * Problem: Convert a sorted doubly linked list into a height balanced BST by splitting at the middle.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Copy all list values into an array.
+ *  - Build the BST from the array with the middle element as root of each range.
+ *  - Recurse on the left and right halves.
+ * Time: O(n), Space: O(n)
+ * Why not enough: it uses O(n) extra memory; this file avoids the array by finding the middle in place, trading time for space.
+ *
+ * Approach 2: Find Middle + Recursion
+ * Algorithm:
+ *  - Base cases: null head returns null; single node sets head.prev = null and returns head.
+ *  - findMiddleNode() uses slowPointer/fastPointer to get the middle as root.
+ *  - Walk temp to the node before root and cut the list with temp.next = null.
+ *  - root.prev = formBBST(head) builds the left half; root.next = formBBST(rightStart) builds the right half.
+ * Time: O(n log n), Space: O(log n)
+ *
+ * Follow-ups / Watch out:
+ *  - Even-length lists have two middles; pick one consistently.
+ *  - Pitfall: forgetting to cut the list (temp.next = null) makes the left half run into the right half.
+ *  - Empty and single-node lists are the base cases.
+ *  - The O(n) bottom-up in-order simulation (see DLLToBBST) improves the O(n log n) time.
+ */
 public class DLLToBBSTTimeEfficiency {
 
 	static Node head;

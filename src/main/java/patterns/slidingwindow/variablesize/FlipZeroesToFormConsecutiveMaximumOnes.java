@@ -5,6 +5,34 @@ package patterns.slidingwindow.variablesize;
  * <p>
  * https://www.techiedelight.com/find-maximum-sequence-of-continuous-1s-can-formed-replacing-k-zeroes-ones/
  */
+/**
+ * https://www.geeksforgeeks.org/find-zeroes-to-be-flipped-so-that-number-of-consecutive-1s-is-maximized/
+ *
+ * Problem: Find the longest run of 1s that can be formed by flipping at most k zeroes.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For each start i from 0 to n-1, set zeros = 0.
+ *  - Extend j from i; when A[j] == 0, increment zeros.
+ *  - Stop extending when zeros > k.
+ *  - Otherwise update the longest length j - i + 1 and its start index.
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: Each start rescans overlapping ranges; two pointers reuse the zero count.
+ *
+ * Approach 2: Sliding Window (variable size)
+ * Algorithm:
+ *  - Move right over A; if A[right] == 0, count++.
+ *  - While count > k, if A[left] == 0 then count--; left++.
+ *  - The window [left..right] now has at most k zeroes.
+ *  - If right - left + 1 > window, update window and leftIndex = left, then print the result.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - To print which zeroes to flip, collect indices of 0 inside the best window.
+ *  - k >= number of zeroes means the whole array; k == 0 is the plain longest run of 1s.
+ *  - Ties: only a strictly longer window updates, so the first best window is reported.
+ *  - Streaming bits: the window slides online, only the zero count is needed.
+ */
 class FlipZeroesToFormConsecutiveMaximumOnes {
 
     public static void longestSeq(int[] A, int k) {

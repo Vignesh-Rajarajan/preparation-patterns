@@ -5,6 +5,31 @@ import java.util.Arrays;
 /**
  * https://leetcode.com/problems/capacity-to-ship-packages-within-d-days
  */
+/**
+ * https://leetcode.com/problems/capacity-to-ship-packages-within-d-days
+ * Problem: Find the minimum ship capacity to deliver all weights in order within D days.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Try each capacity from max(weights) up to sum(weights).
+ *  - Simulate loading packages in order, starting a new day when the next package does not fit.
+ *  - Return the first capacity needing at most D days.
+ * Time: O(n * sum), Space: O(1)
+ * Why not enough: sum can be large; the days needed decrease monotonically with capacity so binary search applies.
+ *
+ * Approach 2: Binary Search on Answer
+ * Algorithm:
+ *  - Set lowerBound = max(weights) and upperBound = sum(weights).
+ *  - For mid, binarySearchUtil() greedily loads packages, starting a new day when sum + weight > mid.
+ *  - If daysToCarry <= D, set upperBound = mid; otherwise lowerBound = mid + 1.
+ *  - Return lowerBound as the minimum capacity.
+ * Time: O(n log(sum)), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Packages must be shipped in order (no reordering), which is why the greedy simulation is valid.
+ *  - Lower bound must be max(weights); D = 1 gives sum and D = n gives max.
+ *  - Same pattern as Split Array Largest Sum and Allocate Books.
+ */
 public class ShipPackageWithNDays {
     public static int shipWithinDays(int[] weights, int D) {
         if (weights.length == 0 || D == 0) return 0;

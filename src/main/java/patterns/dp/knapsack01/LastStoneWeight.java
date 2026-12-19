@@ -22,11 +22,54 @@ import java.util.Map;
  * 1 - 0 = 1 (or) 1 - (2 - (5 - 3)) => sum{1,5} - sum{2,3}
  * So do you see why we want the minimum difference between two subsets?(this is just intuition not exact mathematical proof)
  */
+/**
+ * Problem: Smash stones pairwise; return the smallest possible weight left, i.e. split stones into two subsets with minimum sum difference.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Every stone ends up with a + or - sign, i.e. it goes into subset 1 or subset 2.
+ *  - Recurse over the stones with sum1 and sum2 and no cache.
+ *  - At the end return |sum1 - sum2|.
+ *  - Answer = the minimum over all assignments.
+ * Time: O(2^n), Space: O(n) recursion stack
+ * Why not enough: exponential; the cached version still has O(n * total^2) states, while subset-sum to total/2 needs only O(n * total).
+ *
+ * Approach 2: Memoization (lastStoneWeightIIRecur / recursionHelper)
+ * Algorithm:
+ *  - State: (index, sum1, sum2) cached in the cache map under key index-sum1-sum2.
+ *  - At each stone choose: add it to sum1 or add it to sum2.
+ *  - Base case: index == stones.length -> return |sum1 - sum2|.
+ *  - Answer = min over both choices, starting from (0, 0, 0).
+ * Time: O(n * total^2) states, Space: O(n * total^2)
+ *
+ * Approach 3: Space-Optimised DP (lastStoneWeightII)
+ * Algorithm:
+ *  - Let total = sum(stones), target = total / 2; dp[i] = true if subset sum i is reachable (dp[0] = true).
+ *  - For each stone s, update cur[i] = true when dp[i - s] is true (i from s to target).
+ *  - Track S2 = largest reachable sum <= target.
+ *  - Answer = total - 2 * S2.
+ * Time: O(n * total), Space: O(total)
+ *
+ * Approach 4: Tabulation (lastStoneWeightII2D)
+ * Algorithm:
+ *  - State: dp[i][j] = max subset sum <= j using the first i stones.
+ *  - Transition: dp[i][j] = max(dp[i-1][j], dp[i-1][j - currStone] + currStone) if j >= currStone, else dp[i-1][j].
+ *  - Base case: dp[0][j] = 0.
+ *  - Answer = sum - 2 * dp[n][target], with target = sum / 2.
+ * Time: O(n * sum), Space: O(n * sum)
+ *
+ * Follow-ups / Watch out:
+ *  - Reduces to minimum-difference subset-sum: find the reachable sum S2 <= total/2 closest to total/2, answer = total - 2 * S2.
+ *  - Fixed: the static cache is keyed only by index-sum1-sum2, so lastStoneWeightIIRecur clears it at the start of each call to stop results leaking between inputs.
+ *  - Do not confuse with Last Stone Weight I (largest two stones, priority queue).
+ *  - Return the actual stone split by tracking the reachable subset (backtrack the 2D table).
+ */
 public class LastStoneWeight {
     static Map<String, Integer> cache = new HashMap<>();
 
     public static int lastStoneWeightIIRecur(int[] stones) {
 
+        cache.clear();
         int ans = recursionHelper(stones, 0, 0, 0);
         cache.forEach((key, value) -> System.out.print(key + "  :: " + value + ""));
         return ans;

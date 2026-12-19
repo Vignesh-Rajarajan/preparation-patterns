@@ -4,6 +4,32 @@ package patterns.linkedlist.mergesortedlists;
 /**
  * https://www.techiedelight.com/flatten-linked-list/
  */
+/**
+ * https://www.techiedelight.com/flatten-linked-list/
+ * Problem: Flatten a list whose nodes have right (next list) and down pointers into one sorted list via down.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Walk every list (right pointers) and every down chain, collecting all values into an array.
+ *  - Sort the array.
+ *  - Build a single sorted list linked through down pointers.
+ * Time: O(N log N) (N = total nodes), Space: O(N)
+ * Why not enough: ignores that every down chain is sorted; repeated merging reuses the order.
+ *
+ * Approach 2: Recursion + Iterative Merge
+ * Algorithm:
+ *  - flatten(root) recurses first: root.right = flatten(root.right).
+ *  - Base case: root == null or root.right == null returns root.
+ *  - mergeIterative(a, b) merges two sorted down-lists using a dummy node, linking the smaller data via result.down.
+ *  - Append any leftover nodes of a or b, then return dummy.down.
+ * Time: O(total nodes * number of lists) in the worst case, Space: O(number of lists) recursion
+ *
+ * Follow-ups / Watch out:
+ *  - The result uses down pointers only; make sure right pointers are cleared if the structure must be a valid single-level list.
+ *  - A min-heap holding one node per column does a k-way merge in O(N log k).
+ *  - Recursion depth equals the number of columns; an iterative merge from the right avoids stack overflow.
+ *  - Equal values are fine; null root returns null.
+ */
 class FlattenLinkedList {
     Node head;
 

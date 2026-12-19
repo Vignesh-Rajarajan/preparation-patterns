@@ -6,6 +6,33 @@ import java.util.*;
  * tricky trie
  * https://cheonhyangzhang.gitbooks.io/leetcode-solutions/content/642-design-search-autocomplete-system.html
  */
+/**
+ * Problem: Design a search autocomplete system returning the top 3 hot sentences for each typed prefix.
+ *
+ * Approach 1: Brute Force - HashMap + Scan with Prefix (not implemented here)
+ * Algorithm:
+ *  - Keep a HashMap sentence -> count.
+ *  - On each typed char append it to the current prefix.
+ *  - Scan all sentences, keeping those that start with the prefix.
+ *  - Sort by count descending then lexicographically and return the first 3.
+ * Time: O(n * L + n log n) per input, Space: O(n * L)
+ * Why not enough: every keystroke re-scans and sorts all sentences.
+ *
+ * Approach 2: Trie with per-node frequency map
+ * Algorithm:
+ *  - add(s, count): walk/create TrieNode children for each char of s and update curr.counts[s] += count at every node on the path.
+ *  - input(c): if c == '#', add(prefix, 1), reset prefix and return an empty list.
+ *  - Otherwise append c to prefix and walk the trie from root along prefix; return empty list if a char is missing.
+ *  - Push every entry of the reached node's counts into a size-3 PriorityQueue (min-heap by count, ties by reverse lexicographic order).
+ *  - Pop the heap into the result, inserting at index 0 so the best sentence comes first.
+ * Time: O(L) to add, O(L + m log 3) per input (m = sentences under prefix), Space: O(total chars * sentences)
+ *
+ * Follow-ups / Watch out:
+ *  - '#' ends the sentence: save it (increment count) and reset the prefix.
+ *  - Ties are broken by ASCII order - sort comparator must match exactly.
+ *  - Once the prefix has no match, remember a dead node so subsequent chars stay empty cheaply.
+ *  - Memory: storing counts at every trie node is heavy - store top-k lists per node or sentence ids instead; scale via sharding by prefix.
+ */
 class AutoCompleteSystem {
 
    static class TrieNode {

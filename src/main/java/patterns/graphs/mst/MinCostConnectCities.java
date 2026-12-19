@@ -3,6 +3,31 @@ package patterns.graphs.mst;
 import java.util.Arrays;
 import java.util.Comparator;
 
+/**
+ * Problem: Connect n cities with minimum total cost using the given connections, or return -1 if impossible.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Try every subset of connections.
+ *  - Check with a DFS whether the subset connects all n cities.
+ *  - Return the cheapest connecting subset, or -1 if none.
+ * Time: O(2^E * (n + E)), Space: O(n + E)
+ * Why not enough: exponential; Kruskal's picks the cheapest safe edges greedily.
+ *
+ * Approach 2: Kruskal's MST with Union Find
+ * Algorithm:
+ *  - If connections.length < n - 1 return -1 immediately.
+ *  - Sort connections by cost (index 2).
+ *  - For each connection call uf.union(connection[0]-1, connection[1]-1); on success add connection[2] to result.
+ *  - Return result once uf.components == 1; if the loop ends without that return -1.
+ * Time: O(E log E), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Fewer than n - 1 connections means -1 immediately (cannot connect).
+ *  - Connections are bidirectional, 1-indexed cities.
+ *  - Graph may still be disconnected even with enough edges - check components == 1.
+ *  - Parallel and repeated edges are fine.
+ */
 public class MinCostConnectCities {
     public int minimumCost(int n, int[][] connections) {
         // Check edge case, we need at least n - 1 connections to

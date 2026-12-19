@@ -12,6 +12,34 @@ import java.util.Arrays;
  * <p>
  * https://leetcode.com/problems/permutation-in-string/
  */
+/**
+ * https://leetcode.com/problems/permutation-in-string/
+ *
+ * Problem: Check whether s2 contains a permutation of s1 as a substring.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For each start i from 0 to s2.length() - s1.length(), take the substring of s1.length() characters.
+ *  - Sort the substring and sort s1 (or build two count arrays).
+ *  - Compare the two; if equal return true.
+ *  - Return false after all starts are tried.
+ * Time: O((n - m + 1) * m log m), Space: O(m)
+ * Why not enough: Re-sorting or recounting every window repeats work; the window can be updated in O(1) per step.
+ *
+ * Approach 2: Sliding Window (fixed size, char count array)
+ * Algorithm:
+ *  - Fill cache[26] with counts of s1 characters.
+ *  - For each right in s2, decrement cache[s2.charAt(right) - 'a'].
+ *  - When right >= s1.length(), add back the char leaving the window: cache[s2.charAt(right - s1.length()) - 'a']++.
+ *  - If all cache entries sum/cancel to 0, return true; otherwise continue. Return false at the end.
+ * Time: O(26 * n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - s1 longer than s2 can never match; check it explicitly.
+ *  - Fixed: the check used Arrays.stream(cache).sum() == 0, which only tests the total (positive and negative counts can cancel out); it now requires every one of the 26 entries to be 0.
+ *  - Input is assumed lowercase a-z; other characters would index out of bounds.
+ *  - Return the start index instead of a boolean? Record right - s1.length() + 1 on success.
+ */
 public class PermutationInString {
 
     // How do we know string p is a permutation of string s? Easy, each character in p is in s too.
@@ -43,7 +71,7 @@ public class PermutationInString {
             if (right >= s1.length()) {
                 cache[s2.charAt(right - s1.length()) - 'a']++; // sliding the window
             }
-            if (Arrays.stream(cache).sum()==0) {
+            if (Arrays.stream(cache).allMatch(c -> c == 0)) {
                 return true;
             }
             right++;

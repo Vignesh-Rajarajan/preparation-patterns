@@ -8,6 +8,43 @@ import java.util.PriorityQueue;
  * TODO revise
  * tricky binary search
  */
+/**
+ * https://www.youtube.com/watch?v=F9c7LpRZWVQ
+ * Problem: Find the median of two sorted arrays.
+ *
+ * Method: findMedianSortedArraysBruteForce()
+ * Approach 1: Brute Force (Merge)
+ * Algorithm:
+ *  - Merge input1 and input2 into merged using pointers i and j.
+ *  - Copy any leftover elements from either array.
+ *  - If merged.length is even, return the average of the two middle elements.
+ *  - Otherwise return merged[merged.length / 2].
+ * Time: O(m + n), Space: O(m + n)
+ *
+ * Method: findMedianSortedArraysEff()
+ * Approach 2: Two Heaps
+ * Algorithm:
+ *  - Add all elements of nums1 and nums2 into maxHeap.
+ *  - Move val = (n1 + n2 + 1) / 2 largest-first polled elements into minHeap.
+ *  - If minHeap.size() == maxHeap.size(), return the average of both peeks.
+ *  - Otherwise return minHeap.peek().
+ * Time: O((m + n) log(m + n)), Space: O(m + n)
+ *
+ * Method: findMedianSortedArrays()
+ * Approach 3: Binary Search on Partition
+ * Algorithm:
+ *  - Swap so input1 is shorter; set low = 0, high = x and leftHalf = (n + 1) / 2.
+ *  - Take mid1 from input1 and mid2 = leftHalf - mid1 from input2; read left1/right1/left2/right2.
+ *  - If left1 <= right2 and left2 <= right1, return max(left1, left2), or averaged with min(right1, right2) when n is even.
+ *  - If left1 > right2, high = mid1 - 1; otherwise low = mid1 + 1.
+ * Time: O(log(min(x, y))), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Odd versus even total length: average of two middles for even; the partition search uses (n + 1) / 2 for the left half.
+ *  - Always binary search the shorter array to keep O(log(min(m, n))) and avoid negative partition sizes.
+ *  - One empty array: median of the other; both empty is invalid. Use MIN/MAX sentinels and watch for int overflow when averaging (use doubles or long).
+ *  - Generalize to k sorted arrays or a data stream (two heaps) for follow-ups.
+ */
 public class MedianOfTwoSortedArrays {
 
     public static void main(String[] args) {

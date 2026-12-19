@@ -3,6 +3,32 @@ package patterns.arraymatrix.prefixsum;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Problem: For each index, return the sum of distances to all other indices holding the same value.
+ * https://leetcode.com/problems/intervals-between-identical-elements
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For each index i, loop over every index j in the array.
+ *  - If arr[j] == arr[i] and j != i, add |i - j| to output[i].
+ *  - Store the total (as long) in output[i].
+ * Time: O(n^2), Space: O(1) extra
+ * Why not enough: n can be 10^5, so quadratic is too slow; the distance sums can be grouped per value with prefix sums.
+ *
+ * Approach 2: Prefix Sum with Hash Maps (Two Passes)
+ * Algorithm:
+ *  - Left to right: keep sumMap (sum of earlier indices) and countMap (how many) per value.
+ *  - For index i add i * leftcount - leftsum to output[i] (all earlier indices are smaller).
+ *  - Reset both maps and go right to left with the same idea.
+ *  - Add rightsum - i * rightcount to output[i] (all later indices are larger) and return output.
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Distances sum to O(n^2) magnitude, so output must be long and i * count must be cast to long before multiplying.
+ *  - A value that appears once yields 0.
+ *  - Alternative: group indices per value into lists and use a prefix sum over each list in one pass.
+ *  - Variation: sum of distances to the nearest equal element only, which becomes a simple neighbour check.
+ */
 public class IntervalsBetweenIdenticalElements {
 
     /**

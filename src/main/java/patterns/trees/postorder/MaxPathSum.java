@@ -16,6 +16,32 @@ import patterns.trees.TreeNode;
  *  result is 7 (from the path 4 -> -2 -> 5 in the left subtree)
  */
 
+/**
+ * https://leetcode.com/problems/binary-tree-maximum-path-sum/
+ * Problem: Find the maximum path sum of any path in a binary tree (the path need not pass through the root).
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For every node treat it as the highest node of the path.
+ *  - Run a separate DFS to get the best downward sum into the left child and into the right child.
+ *  - Candidate = node.val + max(0, left) + max(0, right); keep the maximum.
+ * Time: O(n^2) worst case, Space: O(h)
+ * Why not enough: downward sums are recomputed per node; post-order returns the best downward gain once.
+ *
+ * Approach 2: Post-order DFS with Global Max
+ * Algorithm:
+ *  - maxPathSumUtil() computes leftRootSum = max(0, left gain) and rightRootSum = max(0, right gain) to ignore negative paths.
+ *  - rootPathSum = leftRootSum + rightRootSum + root.val is the best path that bends at root.
+ *  - Update result[0] = Math.max(rootPathSum, result[0]).
+ *  - Return root.val + Math.max(leftRootSum, rightRootSum) as the best downward path to the parent.
+ * Time: O(n), Space: O(h)
+ *
+ * Follow-ups / Watch out:
+ *  - All-negative tree: the answer is the largest single node, so the global max must start at the minimum value, not 0.
+ *  - A path needs at least one node; clamp negative gains to 0.
+ *  - To return the actual path, store which child was chosen.
+ *  - Use long if sums can overflow int.
+ */
 public class MaxPathSum {
 
     public int maxPathSum(TreeNode root) {

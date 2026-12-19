@@ -1,6 +1,41 @@
 package patterns.dp.editdistance;
 
 // https://leetcode.com/problems/edit-distance/
+/**
+ * Problem: Minimum insert / delete / replace operations to convert word1 into word2.
+ * https://leetcode.com/problems/edit-distance/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Compare the last characters of word1 and word2.
+ *  - If they are equal recurse on both shortened strings with no cost.
+ *  - Otherwise try insert, delete and replace, recursing on the corresponding indices, and add 1.
+ *  - Base: if one string is empty the cost is the remaining length of the other.
+ * Time: O(3^max(m, n)), Space: O(m + n)
+ * Why not enough: the same (i, j) prefix pairs are recomputed many times.
+ *
+ * Method: dynamicEditDistance() / minDistance()   (Tabulation)
+ * Algorithm:
+ *  - State: dp[i][j] = edit distance between first i chars of word1 and first j chars of word2.
+ *  - Base: dp[i][0] = i and dp[0][j] = j.
+ *  - Transition: equal chars dp[i-1][j-1]; else 1 + min(dp[i-1][j-1], dp[i-1][j], dp[i][j-1]).
+ *  - Answer: dp[n][m] (dynamicEditDistance also backtracks via printActualEdits()).
+ * Time: O(n * m), Space: O(n * m)
+ *
+ * Method: minDistanceRecursion()   (Memoization)
+ * Algorithm:
+ *  - State: cache[idx1][idx2] = edit distance of word1[0..idx1] and word2[0..idx2].
+ *  - Base: idx2 < 0 returns idx1 + 1; idx1 < 0 returns idx2 + 1.
+ *  - Transition: equal chars recurse (idx1-1, idx2-1); else 1 + min(replace, insert, delete) of the three neighbours.
+ *  - Answer: recursionUtil(word1, word2, len1-1, len2-1, cache).
+ * Time: O(n * m), Space: O(n * m)
+ *
+ * Follow-ups / Watch out:
+ *  - Reconstruct the actual edit script: printActualEdits() backtracks through the table (it currently only walks and does not print the operations).
+ *  - Space optimise to two rows (O(min(m, n))), but then the path cannot be reconstructed without Hirschberg's algorithm.
+ *  - Variants: different costs per operation, or only insert/delete (then it equals m + n - 2 * LCS).
+ *  - Pitfall: row 0 and column 0 must be initialised to i and j; null strings need handling.
+ */
 public class EditDistance {
 
 

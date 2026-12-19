@@ -6,6 +6,33 @@ import java.util.Queue;
 /**
  * https://leetcode.com/discuss/interview-question/347457/Amazon-or-OA-2019-or-Treasure-Island
  */
+/**
+ * https://leetcode.com/discuss/interview-question/347457/Amazon-or-OA-2019-or-Treasure-Island
+ * Problem: Minimum steps from the top-left cell to the treasure 'X' in a grid where 'D' cells are blocked, or -1.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Run DFS/backtracking from (0, 0) over cells that are not 'D' in 4 directions.
+ *  - Keep a visited set for the current path and count steps.
+ *  - Record the minimum steps whenever 'X' is reached.
+ * Time: O(4^(m * n)), Space: O(m * n)
+ * Why not enough: exponential; BFS gives the shortest path directly
+ *
+ * Approach 2: BFS
+ * Algorithm:
+ *  - Offer Point(0, 0, 0) into q and mark grid[0][0] = 'D' as visited.
+ *  - Poll p and try the 4 DIRS to compute r, c.
+ *  - If isSafe() and grid[r][c] == 'X', return p.steps + 1.
+ *  - Otherwise mark grid[r][c] = 'D' and offer Point(r, c, p.steps + 1).
+ *  - Return -1 if the queue empties.
+ * Time: O(m * n), Space: O(m * n)
+ *
+ * Follow-ups / Watch out:
+ *  - The start cell can itself be blocked: check it.
+ *  - Mark visited when enqueuing to avoid duplicates.
+ *  - Grid mutation is used for visited; copy it if the input must be preserved.
+ *  - Multiple treasures: BFS returns the nearest.
+ */
 public class TreasureIsland {
     private static final int[][] DIRS = { { 1, 0 }, { 0, 1 }, { -1, 0 }, { 0, -1 } };
 

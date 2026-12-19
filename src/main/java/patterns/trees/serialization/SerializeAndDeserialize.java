@@ -11,6 +11,32 @@ import java.util.Queue;
  * The video to explain this code is here: https://www.youtube.com/watch?v=suj1ro8TIVY
  */
 
+/**
+ * https://leetcode.com/problems/serialize-and-deserialize-binary-tree/
+ * Problem: Serialize a binary tree to a string and deserialize it back.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Serialize the tree by writing its inorder and preorder traversals.
+ *  - Deserialize by rebuilding from the two arrays with the inorder/preorder construction.
+ *  - Return the rebuilt root.
+ * Time: O(n) with a map, Space: O(n)
+ * Why not enough: it doubles the data and requires unique values; null markers let one preorder string encode the shape.
+ *
+ * Approach 2: Preorder with Null Marker
+ * Algorithm:
+ *  - serialize() returns NULL_SYMBOL for null, else root.val + DELIMITER + serialize(left) + DELIMITER + serialize(right).
+ *  - deserialize() splits data by DELIMITER into the queue nodesLeftToMaterialize.
+ *  - deserializeHelper() polls a value; null or NULL_SYMBOL returns null.
+ *  - Otherwise create a TreeNode, then build newNode.left and newNode.right recursively in preorder.
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Negative values and multi-digit numbers: use a delimiter and parse tokens.
+ *  - Repeated string concatenation is O(n^2); use a StringBuilder.
+ *  - BFS/level-order serialization avoids deep recursion on skewed trees.
+ *  - Empty tree must round-trip (null marker only).
+ */
 public class SerializeAndDeserialize {
 
     private static final String NULL_SYMBOL = "X";

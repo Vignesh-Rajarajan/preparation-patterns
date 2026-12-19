@@ -5,6 +5,46 @@ import java.util.*;
 /**
  * https://leetcode.com/problems/4sum-ii/
  */
+/**
+ * https://leetcode.com/problems/4sum-ii/
+ * Problem: Count four-sum tuples (fourSumCount) and list unique quadruplets summing to target (fourSum).
+ *
+ * Method: fourSumCount()
+ * Brute Force (not implemented here):
+ * Algorithm:
+ *  - Use four nested loops over A, B, C and D.
+ *  - Count tuples whose sum is 0.
+ * Time: O(n^4), Space: O(1)
+ * Why not enough: too slow; meeting in the middle with a map of pair sums is O(n^2).
+ * Approach 1: Hash Map of Pair Sums
+ * Algorithm:
+ *  - For every value in A and i in B, store sum -> frequency in sumMap.
+ *  - For every i in C and j in D, compute sum = i + j.
+ *  - Add sumMap.getOrDefault(-sum, 0) to count.
+ *  - Return count.
+ * Time: O(n^2), Space: O(n^2)
+ *
+ * Method: fourSum()
+ * Brute Force (not implemented here):
+ * Algorithm:
+ *  - Use four nested loops over indices i < j < k < l.
+ *  - Check nums[i] + nums[j] + nums[k] + nums[l] == target and add to a set to remove duplicates.
+ * Time: O(n^4), Space: O(1) extra
+ * Why not enough: sorting and two pointers reduce one loop level to O(n^3).
+ * Approach 2: Sort + Two Pointers
+ * Algorithm:
+ *  - Sort nums; loop i from 0 to n-4 and j from i+1 to n-3, skipping duplicate values.
+ *  - Set left = j + 1 and right = n - 1, computing a long sum of the four elements.
+ *  - If sum == target, add the quadruplet and skip duplicates on left and right.
+ *  - If sum < target do left++; otherwise do right--.
+ * Time: O(n^3), Space: O(1) extra
+ *
+ * Follow-ups / Watch out:
+ *  - Use long for the sum - four ints can overflow.
+ *  - Skip duplicates on all four positions to avoid repeated quadruplets.
+ *  - k-Sum generalisation: recursion that reduces to 2-sum at the base, O(n^(k-1)).
+ *  - fourSumCount counts index tuples (duplicates count), unlike fourSum which returns unique value quadruplets.
+ */
 public class FourSum {
 
     public static void main(String[] args) {

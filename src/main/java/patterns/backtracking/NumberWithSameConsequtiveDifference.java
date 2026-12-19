@@ -18,6 +18,32 @@ import java.util.List;
  * Input: N = 2, K = 1
  * Output: [10,12,21,23,32,34,43,45,54,56,65,67,76,78,87,89,98]
  */
+/**
+ * https://leetcode.com/problems/numbers-with-same-consecutive-differences/
+ * Problem: Return all N-digit numbers (no leading zeros) where adjacent digits differ by exactly K.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Iterate over every N-digit number from 10^(N-1) to 10^N - 1 (plus 0 when N == 1).
+ *  - For each number check every pair of adjacent digits for an absolute difference of K.
+ *  - Add the number to the result if all pairs pass.
+ * Time: O(10^N * N), Space: O(1)
+ * Why not enough: it scans all 9 * 10^(N-1) numbers, while the DFS only extends digits by +K or -K and generates just the valid ones.
+ *
+ * Approach 2: DFS over digit tree
+ * Algorithm:
+ *  - If N == 1, add 0 to result; start dfs(N - 1, K, result, i) for each leading digit i in 1..9.
+ *  - In dfs, when N == 0 add num to result.
+ *  - Let lastDigit = num % 10; if lastDigit >= K recurse with num * 10 + lastDigit - K.
+ *  - If K > 0 and K + lastDigit < 10 recurse with num * 10 + lastDigit + K (K > 0 avoids duplicates).
+ * Time: O(9 * 2^N), Space: O(N)
+ *
+ * Follow-ups / Watch out:
+ *  - K == 0 makes +K and -K identical, so only one branch is taken; otherwise numbers like 11 would be duplicated.
+ *  - N == 1 must include 0 (and every digit 1..9 is also valid) because the leading-zero rule excludes only multi-digit numbers.
+ *  - Result order is not required; BFS level by level gives the same set.
+ *  - Result is converted to an int[] at the end; for large N this fits int only up to N = 9.
+ */
 public class NumberWithSameConsequtiveDifference {
 
     // the idea is to create a tree with dfs of depth N and in each step(level) we add and subract the K to

@@ -44,6 +44,32 @@ package patterns.dp.intervaldp;
  * The condition for A to win is to make sure either of one condition follows:
  *      memo[0][size-1] > max(memo[1][size-1], memo[0][size-2]).
  */
+/**
+ * Problem: Decide whether Alice (moving first, picking from either end) can win the stone game with optimal play.
+ * https://leetcode.com/problems/stone-game
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Recursively let the player take the left or right pile.
+ *  - The opponent then picks optimally; the current player's gain is the pile plus the minimum of the follow-up outcomes.
+ *  - Alice wins if her total exceeds half of the sum.
+ * Time: O(2^n), Space: O(n)
+ * Why not enough: the same remaining (start, end) interval is evaluated many times.
+ *
+ * Approach 2: Memoization (interval DP, minimax)
+ * Algorithm:
+ *  - State: cache[startIndex][endIndex] = max stones the current player gets from piles[start..end].
+ *  - Base: indices out of range return 0.
+ *  - Transition: take start: piles[start] + min(rec(start+2, end), rec(start+1, end-1)); take end: piles[end] + min(rec(start, end-2), rec(start+1, end-1)); take the max.
+ *  - Answer: dfsHelper(piles, 0, n-1) > totalSum / 2.
+ * Time: O(n^2), Space: O(n^2)
+ *
+ * Follow-ups / Watch out:
+ *  - Since the number of piles is even and the total is odd, Alice always wins: return true in O(1).
+ *  - Use the score-difference dp (nums[i] - dp[i+1][j]) to simplify the recurrence and save space.
+ *  - Pitfall: the comparison with totalSum / 2 uses integer division; this is safe only because the total is odd.
+ *  - Follow-up: Stone Game II / III variants with different move rules.
+ */
 public class StoneGame {
 
     Integer[][] cache;

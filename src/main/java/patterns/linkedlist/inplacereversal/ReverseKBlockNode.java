@@ -7,6 +7,42 @@ import patterns.linkedlist.ListNode;
  * <p>
  * tricky
  */
+/**
+ * https://leetcode.com/problems/reverse-nodes-in-k-group/
+ * Problem: Reverse the nodes of the list k at a time; leftover nodes (< k) stay as is.
+ *
+ * Method: reverseKNodes()
+ * Brute Force (not implemented here):
+ *  - Copy the values into an array, reverse every full block of k inside the array and write values back.
+ * Time: O(n), Space: O(n)
+ * Why not enough: extra space and rewrites values instead of relinking nodes.
+ * Approach 1: Recursion
+ * Algorithm:
+ *  - Advance root k nodes with count; if root becomes null before k nodes, return head.
+ *  - Recursively solve the rest: prev = reverseKNodes(root, k).
+ *  - Reverse the current k nodes: next = head.next, head.next = prev, prev = head, head = next.
+ *  - Return prev as the new head of this block.
+ * Time: O(n), Space: O(n/k) recursion
+ *
+ * Method: reverseKGroup()
+ * Brute Force (not implemented here):
+ *  - Same copy / reverse each block / write back approach.
+ * Time: O(n), Space: O(n)
+ * Why not enough: extra array; in-place pointer reversal is O(1).
+ * Approach 2: Iterative In-Place Reversal
+ * Algorithm:
+ *  - Use dummy and pointer (node before the current group).
+ *  - Check that k nodes exist from pointer; otherwise break.
+ *  - Reverse k nodes using prev, curr, next.
+ *  - Reconnect: tail = pointer.next, tail.next = curr, pointer.next = prev, then pointer = tail.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - A trailing group shorter than k must stay as is; the recursive version checks k nodes exist before reversing.
+ *  - k == 1 or k >= length: unchanged or a single full reversal; k <= 0 should be rejected.
+ *  - Interviewers often forbid changing node values: relink nodes only.
+ *  - Recursion costs O(n/k) stack; the iterative version with a dummy head keeps O(1) space.
+ */
 public class ReverseKBlockNode {
 
     static ListNode head;

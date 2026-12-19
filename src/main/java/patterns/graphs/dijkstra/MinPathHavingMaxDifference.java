@@ -13,6 +13,48 @@ import java.util.PriorityQueue;
  * <p>
  * both are almost similar
  */
+/**
+ * https://leetcode.com/problems/path-with-minimum-effort/
+ * https://leetcode.com/problems/swim-in-rising-water/
+ * Problem: Find a path from the top-left to bottom-right minimising the maximum edge difference (effort) or the maximum cell height (swim in water).
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - DFS from (0, 0) over all simple paths to (m-1, n-1).
+ *  - For each path compute the maximum adjacent height difference (or max cell height).
+ *  - Return the smallest such maximum.
+ * Time: exponential, Space: O(m*n)
+ * Why not enough: path count explodes; Dijkstra, binary search + BFS, or Union Find solves the minimax in polynomial time.
+ *
+ * Approach 2: Dijkstra on max difference (minimumEffortPath)
+ * Algorithm:
+ *  - Initialise dist[][] to MAX_VALUE and offer {0, 0, 0} into a min-heap on cost.
+ *  - Poll node; return cost at the bottom-right cell and skip if dist[row][col] < cost.
+ *  - For each direction newCost = max(cost, |heights[row][col] - heights[newR][newC]|).
+ *  - If newCost < dist[newR][newC], update and offer.
+ * Time: O(m*n log(m*n)), Space: O(m*n)
+ *
+ * Approach 3: Dijkstra / Prim style on max height (swimInWater)
+ * Algorithm:
+ *  - Offer {0, 0, grid[0][0]} into a min-heap on max and mark visited.
+ *  - Poll {i, j, max} and visit each unvisited neighbour, marking it visited.
+ *  - newMax = max(max, grid[newI][newJ]); return newMax at (n-1, n-1).
+ *  - Otherwise offer {newI, newJ, newMax}.
+ * Time: O(n^2 log n), Space: O(n^2)
+ *
+ * Approach 4: Union Find (swimInWaterUnionFind)
+ * Algorithm:
+ *  - Create DisjointSetByRank(N * N) and a map from height (time) to cell index.
+ *  - For each time, take idx = map[time] and union it with neighbours that pass isValid() (height below time).
+ *  - After unions, if ds.isConnected(0, N * N - 1) return time.
+ * Time: O(n^2 * alpha(n^2)), Space: O(n^2)
+ *
+ * Follow-ups / Watch out:
+ *  - This is a minimax path (bottleneck), so use max instead of sum when relaxing.
+ *  - Binary search on the answer plus BFS/DFS is a common alternative: O(m*n log(maxH)).
+ *  - For swim in water, cells are distinct 0..n^2-1, which enables the Union Find by time approach.
+ *  - Single cell grid returns 0.
+ */
 public class MinPathHavingMaxDifference {
     private static final int[][] directions = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}};
 

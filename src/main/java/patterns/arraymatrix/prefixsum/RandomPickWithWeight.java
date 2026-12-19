@@ -5,6 +5,32 @@ package patterns.arraymatrix.prefixsum;
  *
  * tricky
  */
+/**
+ * Problem: Pick an index randomly with probability proportional to its weight.
+ * https://leetcode.com/problems/random-pick-with-weight/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Pick a random number r in [1, total weight].
+ *  - Scan the weights from index 0, subtracting w[i] from r (or keeping a running sum).
+ *  - Return the first index where the running sum reaches r.
+ * Time: O(n) per pick, Space: O(1) extra (or O(total weight) if you expand each index by its weight)
+ * Why not enough: pickIndex is called many times; the prefix sums allow binary search in O(log n).
+ *
+ * Approach 2: Prefix Sum + Binary Search
+ * Algorithm:
+ *  - In the constructor, build sumArr as the cumulative sum of w and keep the total in sum.
+ *  - In pickIndex(), draw idx = (int)(Math.random() * sum) and search for idx + 1.
+ *  - binarySearch() finds the first position where sumArr[mid] >= idx using left/right bounds.
+ *  - Return that index; heavier weights own wider ranges so are chosen more often.
+ * Time: O(n) build, O(log n) per pick, Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Total weight can overflow int if there are many large weights; use long for the sum.
+ *  - Draw in [1, sum] (or search idx + 1 over [0, sum)) so index 0 is not over-weighted.
+ *  - Weights that change over time need a Fenwick tree; O(1) picks are possible with the alias method.
+ *  - Single element and weights of 0 (if allowed) need checking: zero-weight indices must never be returned.
+ */
 class RandomPickWithWeight {
     private int sum;
     private int[] sumArr;

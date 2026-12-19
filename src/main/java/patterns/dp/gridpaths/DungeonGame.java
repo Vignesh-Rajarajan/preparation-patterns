@@ -6,6 +6,40 @@ package patterns.dp.gridpaths;
 // when he reaches -5(energy is consumed) and he's left with +1 health
 // likewise if we backtrack from end to start, we'll need +7 as min initial health to
 // play the game
+/**
+ * Problem: Minimum initial health for a knight to travel from top-left to bottom-right (moving right/down) without health dropping below 1.
+ * https://leetcode.com/problems/dungeon-game/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - From (0, 0) recursively move right or down while tracking the current health.
+ *  - Health must stay at least 1 at all times; fail the path if it drops below.
+ *  - Binary search or try increasing starting health values until a path survives (or take the minimum over all paths).
+ * Time: O(2^(m+n)), Space: O(m + n)
+ * Why not enough: going forward you need the full history; going backward only needs the requirement at the next cell.
+ *
+ * Method: calculateMinimumHP()   (Tabulation, bottom-up)
+ * Algorithm:
+ *  - State: dp[i][j] = min health needed when entering cell (i, j).
+ *  - Base: dp[m-1][n-1] = max(1, 1 - dungeon[m-1][n-1]); fill last row/column from their single next cell.
+ *  - Transition: dp[i][j] = max(1, min(dp[i+1][j], dp[i][j+1]) - dungeon[i][j]).
+ *  - Answer: dp[0][0].
+ * Time: O(m * n), Space: O(m * n)
+ *
+ * Method: calculateMinimumHPRecursion()   (Memoization)
+ * Algorithm:
+ *  - State: minHealth[i][j] = min health required at cell (i, j) to reach the end.
+ *  - Base: end cell returns 1 or 1 - dungeon[i][j]; out of bounds returns MAX_VALUE.
+ *  - Transition: need = min(right, bottom) - dungeon[i][j]; minHealth = need <= 0 ? 1 : need.
+ *  - Answer: calculateMinHealth(0, 0, ...).
+ * Time: O(m * n), Space: O(m * n)
+ *
+ * Follow-ups / Watch out:
+ *  - Key insight: DP must run backwards from the princess because the forward minimum-sum path does not guarantee health stays above 0.
+ *  - Pitfall: always take max(1, ...) so health never needs to be less than 1.
+ *  - Space optimise to a single row of size n (O(n)).
+ *  - Follow-up: reconstruct the path by moving to the neighbour with the smaller requirement.
+ */
 public class DungeonGame {
 
     public int calculateMinimumHP(int[][] dungeon) {

@@ -1,5 +1,30 @@
 package patterns.dp.intervaldp;
 
+/**
+ * Problem: Count the ways to parenthesize a boolean expression of symbols (T/F) and operators (&, |, ^) so it evaluates to true.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Try every operator as the last one evaluated.
+ *  - Recursively count ways the left and right parts evaluate to true / false.
+ *  - Combine counts by the operator truth table (&, |, ^) and sum over all operators.
+ * Time: O(Catalan(n)), Space: O(n)
+ * Why not enough: the same symbol ranges are solved again and again.
+ *
+ * Approach 2: Interval Tabulation
+ * Algorithm:
+ *  - State: T[i][j] / F[i][j] = ways symbols i..j evaluate to true / false.
+ *  - Base: T[i][i] = 1 if symb[i] == 'T'; F[i][i] = 1 if 'F'.
+ *  - Transition: for gap 1..n-1 and split k, combine T/F of [i..k] and [k+1..j] by oper[k] ('&', '|' or '^').
+ *  - Answer: T[0][n-1].
+ * Time: O(n^3), Space: O(n^2)
+ *
+ * Follow-ups / Watch out:
+ *  - Both true and false counts are needed per interval because XOR and AND depend on them.
+ *  - Overflow: counts grow like Catalan numbers; use long or modulo as the problem requires.
+ *  - Follow-up: print the actual parenthesisations, or count ways to get false.
+ *  - Edge case: a single symbol returns 1 for 'T' and 0 for 'F'.
+ */
 class BooleanParenthesization {
 	static int countParenth(char[] symb, char[] oper, int n) {
 		int[][] F = new int[n][n];

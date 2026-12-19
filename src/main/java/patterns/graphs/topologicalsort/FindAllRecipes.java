@@ -3,6 +3,36 @@ package patterns.graphs.topologicalsort;
 import java.util.*;
 
 //https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/
+/**
+ * https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/
+ * Problem: Return all recipes that can be created from the given recipes, ingredients and initial supplies.
+ *
+ * Method: findAllRecipes()
+ *   Brute force idea: Repeatedly scan all recipes and cook any whose ingredients are all available, until a pass adds nothing.
+ *   Brute force: Time: O(R * (R + I)), Space: O(R + I)
+ * Approach 1: DFS with memoization
+ * Algorithm:
+ *  - Put every supply in memo as true and map each recipe to its ingredients in recipeBook.
+ *  - For each recipe call canCook(recipe).
+ *  - canCook returns memo value if known, false if not in recipeBook, and marks the item false while exploring (detects cycles).
+ *  - If all ingredients can be cooked set memo to true and add recipe to result.
+ * Time: O(V + E), Space: O(V + E)
+ *
+ * Method: findAllRecipesTopological()
+ * Approach 2: Topological Sort (Kahn's BFS)
+ * Algorithm:
+ *  - Store supplies in availableSupplies and recipe indices in recipeToIndex.
+ *  - For each missing ingredient add the recipe to dependents and increment missingIngredientsCount[i].
+ *  - Add recipes with count 0 to readyToCook.
+ *  - Poll finishedRecipe, add it to result, decrement counts of its dependents and enqueue those reaching 0.
+ * Time: O(V + E), Space: O(V + E)
+ *
+ * Follow-ups / Watch out:
+ *  - A recipe may depend on another recipe, not only raw supplies - hence the graph.
+ *  - Cyclic recipe dependencies must never be cookable.
+ *  - Ingredients that are neither supplies nor recipes make the recipe impossible.
+ *  - Result order is arbitrary unless the interviewer specifies otherwise.
+ */
 public class FindAllRecipes {
     // A notebook to store the status of every item:
     // null  = Never checked

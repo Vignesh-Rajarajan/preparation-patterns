@@ -20,6 +20,35 @@ import java.util.*;
  * Time = O(|E| + |V|)
  * Space = O(|V| + |E|)
  */
+/**
+ * https://leetcode.com/problems/critical-connections-in-a-network/
+ * Problem: Find all edges (bridges) whose removal disconnects the network.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For each edge, remove it from the graph.
+ *  - Run DFS/BFS from any node and count the reachable nodes.
+ *  - If fewer than n nodes are reachable, the removed edge is a bridge.
+ *  - Restore the edge and continue.
+ * Time: O(E * (V + E)), Space: O(V + E)
+ * Why not enough: one traversal per edge; Tarjan finds all bridges in one DFS
+ *
+ * Approach 2: Tarjan's DFS (lowest discovery time)
+ * Algorithm:
+ *  - Build adjList (undirected) from connections.
+ *  - DFS from server 0, stamping visitedAt[server] = startTime++ on first visit.
+ *  - For each neighbor except parent, recurse and track minVisitedAtOfAllNeighbors.
+ *  - If visitedAt[server] <= minVisitedAtOfAllNeighbors and parent != -1, edge (parent, server) is critical.
+ *  - Return min(visitedAt[server], minVisitedAtOfAllNeighbors) to the caller.
+ * Time: O(V + E), Space: O(V + E)
+ *
+ * Follow-ups / Watch out:
+ *  - The graph is undirected; for directed graphs use strongly connected components instead.
+ *  - Parallel edges: an edge with a duplicate is never a bridge, so skip by edge id rather than parent node.
+ *  - Disconnected graph: run DFS from every unvisited node.
+ *  - Deep recursion on 10^5 nodes can overflow the stack; mention an iterative DFS.
+ *  - Articulation points use a similar low-link with a slightly different condition.
+ */
 public class CriticalConnectionInGraph {
     int startTime = 1;
 

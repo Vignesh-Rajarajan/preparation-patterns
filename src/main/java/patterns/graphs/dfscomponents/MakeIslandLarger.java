@@ -9,6 +9,32 @@ import java.util.Set;
  * https://leetcode.com/problems/making-a-large-island
  * tricky graph coloring problem
  */
+/**
+ * https://leetcode.com/problems/making-a-large-island
+ * Problem: Find the largest island possible after flipping at most one 0 to 1.
+ *
+ * Approach 1: Brute Force DFS (largestIslandBruteForce)
+ * Algorithm:
+ *  - For every water cell (i, j), flip grid[i][j] to 1.
+ *  - Run dfs with a fresh visited matrix to count the connected island size and update result.
+ *  - Revert grid[i][j] back to 0.
+ *  - If no water exists return m * n, else return result.
+ * Time: O((m*n)^2), Space: O(m*n)
+ *
+ * Approach 2: DFS Colouring + HashMap (largestIsland)
+ * Algorithm:
+ *  - Paint each island with a unique colorIndex (starting at 2) via paint() and store its size in map.
+ *  - For every 0 cell collect the colours of its 4 neighbours in a set to avoid double counting.
+ *  - newSize = 1 + sum of map.get(color) for each distinct colour.
+ *  - Track the maximum res (initially the size of colour 2 for the no-water case).
+ * Time: O(m*n), Space: O(m*n)
+ *
+ * Follow-ups / Watch out:
+ *  - An all-1 grid has no water to flip, so the answer is m * n (handled by the no-water case).
+ *  - The same neighbouring island must be counted once - use a set of colours (or ids) per zero cell.
+ *  - Flipping a 0 never decreases the answer, so flipping 'at most one' equals flipping exactly one when a 0 exists.
+ *  - Follow-up: allow k flips - needs a different technique (e.g. BFS with budget / union find plus sliding window).
+ */
 public class MakeIslandLarger {
 
     /**

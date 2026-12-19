@@ -1,5 +1,38 @@
 package patterns.dp;
 
+/**
+ * Problem: Minimum copy-all / paste operations to get exactly n 'A's starting from one 'A'.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Recursively simulate the clipboard: at every state (current count, clipboard) either copy all or paste.
+ *  - Paste adds clipboard to the count; copy sets clipboard to the current count.
+ *  - Stop when the count equals n and keep the minimum number of operations; prune when count > n.
+ * Time: O(2^n) in the worst case, Space: O(n)
+ * Why not enough: the (count, clipboard) pairs repeat heavily and the factor structure of n is ignored.
+ *
+ * Method: minSteps()   (Tabulation)
+ * Algorithm:
+ *  - State: dp[i] = min steps to get i 'A's.
+ *  - Base: dp[1] = 0; dp[i] = i by default (prime numbers).
+ *  - Transition: even i: dp[i/2] + 2; odd i: for each factor j <= sqrt(i), dp[i/j] + 1 (copy) + (j-1) (pastes).
+ *  - Answer: dp[n].
+ * Time: O(n sqrt(n)), Space: O(n)
+ *
+ * Method: minStepRecurs()   (Memoization)
+ * Algorithm:
+ *  - State: dp[n] = min steps to get n 'A's.
+ *  - Base: n == 1 returns 0; default min = n.
+ *  - Transition: for each factor i <= sqrt(n), min(minStepRecurs(n/i) + 1 + (i-1)).
+ *  - Answer: minStepRecurs(n).
+ * Time: O(n sqrt(n)), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Optimal answer equals the sum of the prime factors of n (n == 1 gives 0), which gives O(sqrt(n)) with factorisation and O(1) space.
+ *  - Pitfall: the tabulation special-cases even i using dp[i/2] + 2, which is correct but the general factor loop must start at 2 and only consider j <= sqrt(i).
+ *  - The memo array is sized 1001 so it only works for n <= 1000.
+ *  - Edge case: n == 1 needs 0 steps; a prime n needs exactly n steps.
+ */
 public class TwoKeysKeyBoard {
 
     /**

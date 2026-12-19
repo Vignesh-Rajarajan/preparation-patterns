@@ -3,6 +3,32 @@ package patterns.trees;
 /**
  * https://www.geeksforgeeks.org/remove-bst-keys-outside-the-given-range/
  */
+/**
+ * https://www.geeksforgeeks.org/remove-bst-keys-outside-the-given-range/
+ * Problem: Remove all BST keys that lie outside the range [min, max].
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Do an inorder traversal and keep only the values in [min, max].
+ *  - Rebuild a BST by inserting them one by one (or from the sorted list).
+ *  - Return the new root.
+ * Time: O(n) to O(n log n), Space: O(n)
+ * Why not enough: it rebuilds the tree and loses the original structure; pruning in place keeps shape.
+ *
+ * Approach 2: Recursive Post-order Pruning
+ * Algorithm:
+ *  - Recursively fix root.left and root.right first.
+ *  - If root.data < min the node and its left subtree are invalid, return root.right.
+ *  - If root.data > max return root.left.
+ *  - Otherwise return root unchanged.
+ * Time: O(n), Space: O(h)
+ *
+ * Follow-ups / Watch out:
+ *  - Bounds are inclusive; if min > max the result is empty (null).
+ *  - Whole tree outside the range returns null.
+ *  - BST ordering lets us skip whole subtrees: a node below min discards its left subtree.
+ *  - Recursion depth is O(h) which is O(n) on a skewed tree.
+ */
 public class RemoveBSTGivenOutsideRange {
 
     private static BSTNode removeOutsideRange(BSTNode root, int min, int max) {

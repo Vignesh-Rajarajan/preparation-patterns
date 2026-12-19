@@ -6,6 +6,32 @@ import patterns.trees.TreeNode;
 import java.util.LinkedList;
 import java.util.Queue;
 
+/**
+ * Problem: Serialize and deserialize a binary search tree.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Serialize like a general binary tree: preorder with a marker for every null child.
+ *  - Deserialize by consuming tokens recursively, a marker returns null.
+ *  - Return the rebuilt root.
+ * Time: O(n), Space: O(n)
+ * Why not enough: it wastes space on null markers; BST ordering lets plain preorder suffice.
+ *
+ * Approach 2: Preorder String + Value Partition
+ * Algorithm:
+ *  - serialize() writes a preorder string with NULL_SYMBOL for null children.
+ *  - deserialize() ignores NULL_SYMBOL entries and puts the integers in the queue nodes.
+ *  - deserializeHelper() polls rootVal as the root.
+ *  - Move all following values smaller than rootVal into smallerValues for the left subtree.
+ *  - Remaining values in treeValues form the right subtree.
+ * Time: O(n^2) worst case, Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - BST can be encoded with just preorder values and rebuilt with lower/upper bounds in O(n).
+ *  - The value-partition approach here is O(n^2) on a skewed tree.
+ *  - Empty tree must be handled; duplicates make the ordering ambiguous.
+ *  - Compact encoding (bytes/varints) matters if size is a constraint.
+ */
 class SerializeDeserializeBST {
     private static final String NULL_SYMBOL = "X";
     private static final String DELIMITER = ",";

@@ -5,6 +5,42 @@ import java.util.List;
 import java.util.Queue;
 
 // https://youtu.be/9twcmtQj4DU
+/**
+ * https://youtu.be/9twcmtQj4DU
+ * Problem: Detect whether a directed graph (adjacency list adj) contains a cycle.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For every vertex s, run a DFS/BFS from s.
+ *  - If during the traversal you can reach s again, a cycle exists through s.
+ *  - Return true if any vertex finds a cycle, else false.
+ * Time: O(V * (V + E)), Space: O(V)
+ * Why not enough: repeats a traversal per vertex; Kahn or DFS colouring is O(V + E)
+ *
+ * Method: bfsCycleDetect() - Approach 2: BFS Topological Sort (Kahn's algorithm)
+ * Algorithm:
+ *  - Compute inDegree[] for every vertex from adj.
+ *  - Offer all vertices with inDegree 0 into queue.
+ *  - Poll vertex, increment visitedCount, and decrement inDegree of each neighbor.
+ *  - Offer a neighbor when its inDegree becomes 0.
+ *  - A cycle exists if visitedCount != V.
+ * Time: O(V + E), Space: O(V)
+ *
+ * Method: dfsCycleDetect() - Approach 3: DFS with recursion stack
+ * Algorithm:
+ *  - Keep visited[] and recStack[] arrays; call dfsUtil() from every vertex i.
+ *  - In dfsUtil(), return true if recStack[v] (back edge), false if already visited.
+ *  - Mark visited[v] and recStack[v] true, then recurse on each neighbor.
+ *  - Return true as soon as any recursion finds a cycle.
+ *  - Unmark recStack[v] on exit and return false.
+ * Time: O(V + E), Space: O(V)
+ *
+ * Follow-ups / Watch out:
+ *  - Directed vs undirected: the parent-check trick used for undirected graphs is wrong here; a visited node is only a cycle if it is on the current recursion stack.
+ *  - Disconnected graph: start from every unvisited vertex.
+ *  - Self-loops count as cycles.
+ *  - Return the cycle itself? Keep a parent array and walk back from the back edge; Kahn only tells you which nodes are stuck.
+ */
 public class CycleDetectionDirectedMultipleApproach {
 
     // 0 -> 1 -> 2 -> 3

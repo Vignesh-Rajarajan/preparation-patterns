@@ -3,6 +3,41 @@ package patterns.stack.monotonicstack;
 import java.util.ArrayDeque;
 import java.util.Deque;
 
+/**
+ * Problem: Detect whether nums contains a 132 pattern (i < j < k with nums[i] < nums[k] < nums[j]).
+ *
+ * Method: find132pattern()
+ * Approach 1: Brute Force
+ * Algorithm:
+ *  - Track the running min up to j.
+ *  - Skip j when nums[j] equals min.
+ *  - For k from the end down to j + 1, return true if min < nums[k] && nums[k] < nums[j].
+ * Time: O(n^2), Space: O(1)
+ *
+ * Method: find132patternEffective()
+ * Approach 2: Monotonic Stack (right to left)
+ * Algorithm:
+ *  - Keep maxStack and minValue (best "2" candidate, initially Integer.MIN_VALUE).
+ *  - If nums[i] < minValue, a 132 pattern exists: return true.
+ *  - While maxStack.peek() < nums[i], pop and set minValue = popped value.
+ *  - Push nums[i].
+ * Time: O(n), Space: O(n)
+ *
+ * Method: find132patternMinArr()
+ * Approach 3: Monotonic Stack + Prefix Min Array
+ * Algorithm:
+ *  - Build mins[i], the minimum of nums[0..i].
+ *  - Scan i from n-1 down to 1 with stack stk.
+ *  - While nums[i] > stk.peek(), return true if stk.peek() > mins[i - 1], else pop.
+ *  - Push nums[i].
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - The pattern needs strict inequalities; n < 3 returns false.
+ *  - Initialising minValue with Integer.MIN_VALUE is a trap if the input contains that value.
+ *  - Return the indices i, j, k if asked.
+ *  - Duplicates may not form a pattern because nums[i] < nums[k] < nums[j] is strict.
+ */
 public class Pattern132 {
 
     // record minimum till j and iterate from the end to find a max value which is

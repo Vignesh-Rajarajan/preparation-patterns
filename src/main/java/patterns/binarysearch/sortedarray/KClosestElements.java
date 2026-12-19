@@ -7,6 +7,52 @@ import java.util.List;
  * https://leetcode.com/problems/find-k-closest-elements/
  * Revise
  */
+/**
+ * https://leetcode.com/problems/find-k-closest-elements/
+ * Problem: Return the k elements in a sorted array closest to x (ties favor smaller values).
+ *
+ * Method: findClosestElements()
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Compute the distance |arr[i] - x| for every element.
+ *  - Sort the elements by (distance, value) so ties favor the smaller value.
+ *  - Take the first k elements.
+ *  - Sort the chosen k elements ascending and return them.
+ * Time: O(n log n), Space: O(n)
+ * Why not enough: it ignores that the array is already sorted, so the answer is a contiguous window.
+ *
+ * Approach 2: Binary Search on Window Start
+ * Algorithm:
+ *  - Search the window start with left = 0 and right = arr.length - k.
+ *  - Compute mid; if x - arr[mid] > arr[mid + k] - x, set left = mid + 1.
+ *  - Otherwise set right = mid.
+ *  - Collect arr[left .. left + k - 1] into result.
+ * Time: O(log(n - k) + k), Space: O(1)
+ *
+ * Method: findClosestElementsIntuitive()
+ * Approach 3: Binary Search + Expand Two Pointers
+ * Algorithm:
+ *  - Binary search the first index with arr[mid] >= x; set leftPointer = left - 1 and rightPointer = left.
+ *  - While rightPointer - leftPointer <= k, compare |arr[leftPointer] - x| with |arr[rightPointer] - x|.
+ *  - Move leftPointer-- if the left is closer or equal (or right is out of range), else rightPointer++.
+ *  - Collect elements strictly between the pointers into res.
+ * Time: O(log n + k), Space: O(1)
+ *
+ * Method: findClosestElementsTwoPointers()
+ * Approach 4: Two Pointers
+ * Algorithm:
+ *  - Set lo = 0 and hi = arr.length - 1.
+ *  - While hi - lo >= k, compare |arr[lo] - x| and |arr[hi] - x|.
+ *  - If lo is farther, lo++; otherwise hi--.
+ *  - Collect arr[lo .. hi] into result.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - The result must be returned in ascending order and ties prefer the smaller element; the comparison x - arr[mid] > arr[mid + k] - x (strict) encodes this.
+ *  - Binary search bounds are [0, n - k]; using n - 1 causes arr[mid + k] to go out of bounds.
+ *  - Use long or subtraction carefully when values can be near Integer.MIN_VALUE / MAX_VALUE.
+ *  - If asked for a heap solution: max-heap of size k by distance gives O(n log k).
+ */
 public class KClosestElements {
     /**
      * Now let's see how x - arr[mid] > arr[mid + k] - x works:

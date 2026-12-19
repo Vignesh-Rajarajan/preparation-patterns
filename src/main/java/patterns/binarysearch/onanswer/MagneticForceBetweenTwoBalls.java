@@ -7,6 +7,32 @@ import java.util.Arrays;
  * <p>
  * same as aggressive cows
  */
+/**
+ * https://leetcode.com/problems/magnetic-force-between-two-balls/
+ * Problem: Place m balls in baskets at given positions to maximize the minimum distance between any two balls.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Sort positions.
+ *  - Try each minimum force from 1 up to max - min.
+ *  - Greedily place balls and count placements for the force.
+ *  - Return the largest force that still places m balls.
+ * Time: O(n log n + n * maxDist), Space: O(1)
+ * Why not enough: maxDist can be 10^9; feasibility is monotonic so binary search applies.
+ *
+ * Approach 2: Binary Search on Answer
+ * Algorithm:
+ *  - Sort position; set left = 1 and right = position[n - 1] - position[0].
+ *  - For mid, check() greedily places balls, counting when arr[i] - last >= mid.
+ *  - If check passes (count >= m), set left = mid + 1; otherwise right = mid - 1.
+ *  - Return right as the largest feasible minimum force.
+ * Time: O(n log n + n log(maxDist)), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - m = 2 gives max - min; m = n gives the minimum adjacent gap.
+ *  - Positions must be sorted and the first ball goes in the first basket.
+ *  - Maximize search needs the right = mid - 1 / left = mid + 1 form, or an upper mid to avoid an infinite loop.
+ */
 public class MagneticForceBetweenTwoBalls {
 
 

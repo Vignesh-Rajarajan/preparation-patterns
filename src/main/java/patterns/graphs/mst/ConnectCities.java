@@ -11,6 +11,31 @@ import java.util.List;
  * Explanation:
  * Choosing any 2 edges will connect all cities so we choose the minimum 2.
  */
+/**
+ * Problem: Given N cities and weighted connections, find the minimum cost to connect all cities.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Enumerate every subset of connections that spans all N cities.
+ *  - Check connectivity of each subset with a DFS.
+ *  - Keep the cheapest connected subset.
+ * Time: O(2^E * (N + E)), Space: O(N + E)
+ * Why not enough: exponential; greedy edge picking by weight (Kruskal) is provably optimal.
+ *
+ * Approach 2: Kruskal's MST with Union Find
+ * Algorithm:
+ *  - Sort the connections list B by cost (index 2) in ascending order.
+ *  - Create UnionSet(A) with parent[] and rank[] arrays.
+ *  - For each row call us.union(row.get(0), row.get(1)).
+ *  - If the union merges two different sets, add row.get(2) to result; return result.
+ * Time: O(E log E), Space: O(N)
+ *
+ * Follow-ups / Watch out:
+ *  - If the graph is disconnected there is no spanning tree - check that exactly N - 1 unions succeeded.
+ *  - Cities are 1-indexed here; size parent arrays accordingly.
+ *  - Parallel edges between the same cities are fine - the cheaper one wins after sorting.
+ *  - Sorting dominates; for dense graphs Prim's is an alternative.
+ */
 public class ConnectCities {
     public int solve(int A, ArrayList<ArrayList<Integer>> B) {
 

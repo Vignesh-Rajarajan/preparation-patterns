@@ -14,6 +14,48 @@ package patterns.dp.lcs;
 // and we add the rest of the non palindromic characters in between the lps in reversed fashion
 // "bc" is non palindromic se we reverse it and add it in between the lps
 // s = "abcacba" which is palindrome
+/**
+ * Problem: Find the length of the longest palindromic subsequence of a string (min insertions to make a palindrome = n - this).
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Look at the substring s[i..j], starting with i = 0 and j = n-1.
+ *  - If s[i] == s[j], return 2 + recursion on (i+1, j-1).
+ *  - Otherwise return the max of recursion on (i+1, j) and (i, j-1).
+ *  - Base cases: i == j -> 1, i > j -> 0.
+ * Time: O(2^n), Space: O(n) recursion stack
+ * Why not enough: overlapping substrings; interval DP caches each (i, j) once.
+ *
+ * Approach 2: Tabulation by substring length (calculate1)
+ * Algorithm:
+ *  - State: T[i][j] = LPS length within str[i..j]; base case T[i][i] = 1.
+ *  - Iterate gap l with j = i + l.
+ *  - If str[i] == str[j]: T[i][j] = T[i+1][j-1] + 2 (2 when l == 2); else max(T[i+1][j], T[i][j-1]).
+ *  - Answer = T[0][str.length-1].
+ * Time: O(n^2), Space: O(n^2)
+ *
+ * Approach 3: Tabulation by substring length (longestPalindromeSubseq)
+ * Algorithm:
+ *  - State: dp[i][j] = LPS length of s[i..j]; base case dp[i][i] = 1.
+ *  - For len from 2 to n and each start i, set j = i + len - 1.
+ *  - If s.charAt(i) == s.charAt(j): dp[i][j] = 2 + dp[i+1][j-1]; else max(dp[i+1][j], dp[i][j-1]).
+ *  - Answer = dp[0][n-1].
+ * Time: O(n^2), Space: O(n^2)
+ *
+ * Approach 4: Memoization (longestPalindromeSubseqRecusive / helper)
+ * Algorithm:
+ *  - State: memo[i][j] = LPS length of s[i..j].
+ *  - Base case: i >= s.length() or j < 0 -> 0.
+ *  - If s.charAt(i) == s.charAt(j): 1 + helper(i+1, j-1); else max(helper(i+1, j), helper(i, j-1)).
+ *  - Answer = helper(0, n-1).
+ * Time: O(n^2), Space: O(n^2)
+ *
+ * Follow-ups / Watch out:
+ *  - Equivalent to LCS(s, reverse(s)); min insertions or min deletions to make a palindrome = n - LPS.
+ *  - Reconstruct the palindrome by walking back through the table (match -> both ends, else the larger neighbour).
+ *  - Subsequence vs substring: LongestPalindromicSubstring is a different recurrence (needs the inner part to be a palindrome).
+ *  - Space can be reduced to O(n) with a 1D array while carrying the previous diagonal.
+ */
 public class LongestPalindromicSubsequence {
 
     public static void main(String args[]) {

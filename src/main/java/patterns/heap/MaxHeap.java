@@ -3,6 +3,32 @@ package patterns.heap;
 import java.util.Arrays;
 import java.util.NoSuchElementException;
 
+/**
+ * Problem: Implement a max-heap backed by an array.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Store elements in an unsorted array: add() appends at the end in O(1).
+ *  - remove() scans the whole array for the maximum, then deletes it (swap with last element).
+ *  - Alternative: keep the array sorted and insert with a shift, so remove/peek become O(1) but add is O(n).
+ * Time: add O(1), remove O(n), peek O(n), Space: O(n)
+ * Why not enough: one of the two core operations is linear; the binary heap makes both O(log n).
+ *
+ * Approach 2: Array-Based Binary Heap
+ * Algorithm:
+ *  - Store elements in an array; children of index are 2*index+1 and 2*index+2, parent is (index-1)/2.
+ *  - add(): place the item at elements[size], then shiftUp() swaps with the parent while it is larger.
+ *  - remove(): take elements[0], move the last element to the root, then heapifyDown() swaps with the larger child.
+ *  - ensureExtraCapacity() doubles the array when size == capacity.
+ *  - checkIfArrIsMaxHeap() verifies arr[i] >= both children for each i < n / 2.
+ * Time: add/remove O(log n), peek O(1), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Building a heap from an existing array with bottom-up heapify (from n/2 - 1 down to 0) is O(n), not O(n log n) from n adds.
+ *  - shiftUp() at index 0 relies on the strict > comparison to stop, since getParentIndex(0) is 0 in Java integer division.
+ *  - Arbitrary delete / decrease-key needs an index map; a plain array heap cannot find an element in O(log n).
+ *  - Handle empty remove()/peek() (exception here) and duplicates (equal values never swap).
+ */
 public class MaxHeap {
     private int capacity = 5;
     private int[] elements;

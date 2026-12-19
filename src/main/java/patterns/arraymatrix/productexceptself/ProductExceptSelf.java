@@ -22,6 +22,32 @@ import java.util.Arrays;
  * Lefts:       1    2  2*3 2*3*4
  * Rights:  3*4*5  4*5    5     1
  */
+/**
+ * Problem: Return an array where res[i] is the product of all nums except nums[i], without division.
+ * https://leetcode.com/problems/product-of-array-except-self/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For each index i, start with product = 1.
+ *  - Loop j over the whole array and multiply nums[j] into product when j != i.
+ *  - Store product in res[i].
+ * Time: O(n^2), Space: O(1) extra
+ * Why not enough: quadratic; the "total product / nums[i]" shortcut is forbidden (no division) and fails on zeros.
+ *
+ * Approach 2: Prefix and Suffix Products
+ * Algorithm:
+ *  - Set res[0] = 1 and fill res[i] = res[i - 1] * nums[i - 1] (product of everything left of i).
+ *  - Keep a running variable right = 1.
+ *  - Walk i from n-1 down to 0, doing res[i] *= right.
+ *  - Then update right *= nums[i]; return res.
+ * Time: O(n), Space: O(1) extra
+ *
+ * Follow-ups / Watch out:
+ *  - Zeros: one zero makes every other result 0, two zeros make all results 0; the prefix/suffix method handles this naturally, division does not.
+ *  - If division were allowed, handle zero counts separately.
+ *  - Overflow: products can exceed int range for long arrays; ask about guarantees or use long / modulo.
+ *  - Empty array would throw on res[0] = 1; a single element returns [1].
+ */
 public class ProductExceptSelf {
     public static int[] productExceptSelf(int[] nums) {
         int n = nums.length;

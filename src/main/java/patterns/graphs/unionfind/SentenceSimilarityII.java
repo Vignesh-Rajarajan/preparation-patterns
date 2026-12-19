@@ -12,6 +12,31 @@ import java.util.Map;
  * Note that the similarity relation is transitive. For example, if “great” and “good” are similar, and “fine” and “good” are similar, then “great” and “fine” are similar.
  */
 
+/**
+ * Problem: Determine whether two sentences are similar when word similarity is transitive via given pairs.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For each pair of words (a, b), run a DFS/BFS over the similarity graph to see if b is reachable from a.
+ *  - Return false if any pair is not connected (and the words differ).
+ *  - Return false immediately if the sentences differ in length.
+ * Time: O(W * (P + V)), Space: O(P)
+ * Why not enough: a graph search per word pair; Union Find answers connectivity in near O(1) after building.
+ *
+ * Approach 2: Union Find on words
+ * Algorithm:
+ *  - Return false if words1.length != words2.length.
+ *  - Map each word in pairs to an id in map and call uf.union for the two words of each pair.
+ *  - For each position i skip equal words.
+ *  - Return false if either word is unknown or uf.find of their ids differ; otherwise true.
+ * Time: O((P + W) * alpha(P)), Space: O(P)
+ *
+ * Follow-ups / Watch out:
+ *  - Similarity is transitive and symmetric here (unlike Sentence Similarity I).
+ *  - Words not appearing in any pair are similar only to themselves.
+ *  - Sentence lengths must match first.
+ *  - Case sensitivity and duplicate pairs should be clarified.
+ */
 public class SentenceSimilarityII {
 
         public boolean areSentencesSimilarTwo(String[] words1, String[] words2, String[][] pairs) {

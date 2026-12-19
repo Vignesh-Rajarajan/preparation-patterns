@@ -6,6 +6,32 @@ import java.util.*;
 
 //https://leetcode.com/problems/number-of-good-paths/
 //https://youtu.be/rv2GBYQm7xM
+/**
+ * https://leetcode.com/problems/number-of-good-paths/
+ * Problem: Count good paths (start and end have equal value, all values on the path are <= that value) in a tree.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Enumerate all pairs of nodes (i, j) with equal values.
+ *  - For each pair, walk the unique tree path between them and check that no value exceeds vals[i].
+ *  - Add the single-node paths (n) to the count.
+ * Time: O(n^3), Space: O(n)
+ * Why not enough: cubic; processing values in increasing order with Union Find counts pairs per component.
+ *
+ * Approach 2: Union Find processing values in increasing order
+ * Algorithm:
+ *  - Build adj and group node indices by value in a sorted TreeMap valToIndex.
+ *  - For each val, for every node i with that value union it with neighbours nei where vals[nei] <= vals[i].
+ *  - Then count nodes of this value per component root using the count map.
+ *  - For each node add count.get(root) to res (counts the single node and each pair); return res.
+ * Time: O(n log n + n * alpha(n)), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - A path of length 0 (single node) counts as a good path.
+ *  - Nodes are processed in ascending value so only nodes with value <= current are connected.
+ *  - Pairs in a component with k nodes of the current value add k * (k - 1) / 2 paths.
+ *  - It is a tree, so edges = n - 1 and the path between two nodes is unique.
+ */
 public class NumberOfGoodPath {
     public int numberOfGoodPaths(int[] vals, int[][] edges) {
         int n = vals.length;

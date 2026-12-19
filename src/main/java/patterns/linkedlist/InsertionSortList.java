@@ -10,6 +10,31 @@ package patterns.linkedlist;
  * At each iteration, insertion sort removes one element from the input data, finds the location it belongs within the sorted list, and inserts it there.
  * It repeats until no input elements remain.
  */
+/**
+ * Problem: Sort a linked list using insertion sort.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Copy all node values into an array.
+ *  - Sort the array with a standard sort.
+ *  - Write the sorted values back node by node (or build a new list).
+ * Time: O(n log n), Space: O(n)
+ * Why not enough: uses O(n) extra space and rewrites values; relinking nodes in place keeps O(1) space.
+ *
+ * Approach 2: Insertion Sort with Dummy Node
+ * Algorithm:
+ *  - Start a sorted list at dummy and iterate curr over the input.
+ *  - For each curr, move prev while prev.next.val < curr.val to find the insert position.
+ *  - Save next = curr.next, then link curr.next = prev.next and prev.next = curr.
+ *  - Move curr = next; return dummy.next.
+ * Time: O(n^2), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Insertion sort is O(n^2); the O(n log n) follow-up is merge sort on lists (see MergeSortLinkedList).
+ *  - Optimisation: keep a tail pointer and skip the scan when curr.val >= tail.val, making nearly sorted input O(n).
+ *  - The strict < in the inner loop keeps the sort stable.
+ *  - Empty/single node returns immediately via the dummy node; main discards the returned head.
+ */
 public class InsertionSortList {
     public static ListNode insertionSortList(ListNode head) {
         ListNode dummy = new ListNode(0);

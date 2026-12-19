@@ -9,6 +9,32 @@ package patterns.slidingwindow.variablesize;
  * "deb" is not a smaller window because the elements of T in the window must occur in order.
  */
 // unresolved
+/**
+ * Problem: Find the smallest substring of S in which T appears as a subsequence.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For every index i where S[i] == T[0], start a greedy match.
+ *  - Walk forward through S matching the next unmatched character of T.
+ *  - If all of T is matched ending at index j, candidate window is S[i..j].
+ *  - Keep the shortest candidate (leftmost on ties).
+ * Time: O(|S|^2), Space: O(1)
+ * Why not enough: Restarting from every start repeats scanning; forward-then-backward pass skips redundant starts.
+ *
+ * Approach 2: Two Pointers (forward match, backward shrink)
+ * Algorithm:
+ *  - Move right forward, advancing tIndex whenever S.charAt(right) == T.charAt(tIndex), until all of T is matched.
+ *  - From that right, walk left backward matching T from its last char to find the tightest start.
+ *  - If right - left + 1 < minLen, update minLen and result = S.substring(left, right + 1).
+ *  - Restart the scan with right = left + 1; repeat until right reaches S.length().
+ * Time: O(|S| * |T|), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - T must be a subsequence (order matters, gaps allowed), unlike minimum window substring where order is irrelevant.
+ *  - Ties return the leftmost window, so only update on strictly smaller length.
+ *  - No window exists: return an empty string.
+ *  - A DP over (i, j) with start positions gives O(|S| * |T|) as another option when the scan is hard to get right.
+ */
 public class MinimumWindowSubsequence  {
     public String minWindow(String S, String T) {
         if (S.isEmpty() || T.isEmpty()) {

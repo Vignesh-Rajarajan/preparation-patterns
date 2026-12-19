@@ -5,6 +5,50 @@ import java.util.*;
 /**
  * https://leetcode.com/problems/permutations/
  */
+/**
+ * https://leetcode.com/problems/permutations/
+ * Problem: Return all permutations of an array (and all unique permutations when duplicates exist).
+ *
+ * Method: permute()
+ * Approach 1: Brute Force: all index tuples (not implemented here)
+ * Algorithm:
+ *  - Use n nested loops (or pick n indices) over positions 0..n-1.
+ *  - Skip any selection with a repeated index.
+ *  - Add the resulting arrangement to the result.
+ * Time: O(n^n * n), Space: O(n)
+ * Why not enough: n^n index tuples are enumerated while only n! are valid; the used[] array rejects repeats as early as possible.
+ *
+ * Approach 2: Backtracking with used[]
+ * Algorithm:
+ *  - In permuteUtils, when tempList.size() == nums.length add a copy to result.
+ *  - Loop i over all indices, skipping those with used[i] true.
+ *  - Mark used[i], add nums[i] to tempList, and recurse.
+ *  - Unmark used[i] and remove the last element of tempList.
+ * Time: O(n * n!), Space: O(n)
+ *
+ * Method: permuteUnique()
+ * Approach 1: Brute Force: generate all and dedupe (not implemented here)
+ * Algorithm:
+ *  - Generate all n! permutations (ignoring duplicates).
+ *  - Insert each into a Set<List<Integer>> to remove duplicates.
+ *  - Return the set as a list.
+ * Time: O(n * n!), Space: O(n * n!)
+ * Why not enough: it creates duplicate permutations only to discard them; sorting and skipping equal neighbours never generates them.
+ *
+ * Approach 2: Sort + Skip Duplicates
+ * Algorithm:
+ *  - Sort nums so duplicates are adjacent.
+ *  - In backtrack, skip i if used[i], or if nums[i] == nums[i-1] and !used[i-1].
+ *  - Otherwise mark used[i], add nums[i] to tempList, and recurse.
+ *  - Unmark used[i] and remove the last element.
+ * Time: O(n * n!), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Input empty returns [[]] (one empty permutation) in LeetCode; confirm with the interviewer.
+ *  - Without duplicates you can swap in place and avoid the used[] array and tempList copy.
+ *  - Next-permutation gives an iterator-style, O(1)-space way to get the permutations in order.
+ *  - Unique version must sort and skip when nums[i] == nums[i-1] && !used[i-1]; using used[i-1] instead keeps different but equivalent output order.
+ */
 public class Permutations {
 
     public List<List<Integer>> permute(int[] nums) {

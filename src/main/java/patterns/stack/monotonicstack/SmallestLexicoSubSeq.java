@@ -7,6 +7,34 @@ import java.util.Deque;
  * https://leetcode.com/problems/smallest-subsequence-of-distinct-characters/
  * https://leetcode.com/problems/remove-duplicate-letters/
  */
+/**
+ * https://leetcode.com/problems/smallest-subsequence-of-distinct-characters/ and https://leetcode.com/problems/remove-duplicate-letters/
+ *
+ * Problem: Smallest lexicographic subsequence containing every distinct character exactly once.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Generate all subsequences that contain each distinct character exactly once.
+ *  - Check each candidate for validity.
+ *  - Keep the lexicographically smallest.
+ *  - Return it.
+ * Time: O(2^n), Space: O(n)
+ * Why not enough: Exponential; the last-position greedy pops larger letters only when they reappear later.
+ *
+ * Approach 2: Monotonic Stack + Last Position
+ * Algorithm:
+ *  - Record lastPos[c] for each letter and keep a used[] flag.
+ *  - For each char c, skip it if used[c] is already true.
+ *  - While the stack top >= c and lastPos[top] > i (it appears again later), pop it and set used[top] = false.
+ *  - Mark used[c] = true, push c, then build the result from the stack.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Original relative order must be preserved.
+ *  - Lowercase letters are assumed for the lastPos and used arrays.
+ *  - Skipping an already used character is key; forgetting it creates duplicates.
+ *  - Remove Duplicate Letters and Smallest Subsequence of Distinct Characters are the same problem.
+ */
 public class SmallestLexicoSubSeq {
 
     /**

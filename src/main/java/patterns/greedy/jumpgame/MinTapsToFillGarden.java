@@ -3,6 +3,33 @@ package patterns.greedy.jumpgame;
 /**
  * https://leetcode.com/problems/minimum-number-of-taps-to-open-to-water-a-garden/
  */
+/**
+ * https://leetcode.com/problems/minimum-number-of-taps-to-open-to-water-a-garden/
+ * Problem: Find the minimum number of taps to open so the whole garden [0, n] is watered, or -1.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Try all subsets of taps.
+ *  - For each subset check whether the intervals cover [0, n].
+ *  - Return the smallest covering subset size, or -1.
+ * Time: O(2^n * n), Space: O(n)
+ * Why not enough: exponential; converts to jump-game greedy in O(n).
+ *
+ * Approach 2: Greedy Jump Game (Interval Cover)
+ * Algorithm:
+ *  - For each tap i compute start = max(0, i - ranges[i]) and end = i + ranges[i].
+ *  - Store the farthest end for each start: ranges[start] = max(end, ranges[start]).
+ *  - Sweep i from 0 to n-1 updating curFurtherest = max(curFurtherest, ranges[i]).
+ *  - When i == curEnd, open a tap: steps++ and curEnd = curFurtherest.
+ *  - Return steps if curEnd >= n, else -1.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Why convert to jump game? Index start = max(0, i - r) with value end is the farthest reach from that start.
+ *  - Taps with range 0 cover only a point and are mostly useless.
+ *  - Edge cases: n = 0, gap in coverage (-1), a single tap covering all.
+ *  - The code reuses the input array; ask if mutation is fine.
+ */
 public class MinTapsToFillGarden {
     public int minTaps(int n, int[] ranges) {
         /**

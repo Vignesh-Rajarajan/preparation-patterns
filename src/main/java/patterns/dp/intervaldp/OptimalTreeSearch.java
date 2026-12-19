@@ -2,6 +2,32 @@ package patterns.dp.intervaldp;
 /**
  * http://www.geeksforgeeks.org/dynamic-programming-set-24-optimal-binary-search-tree/
  */
+/**
+ * Problem: Minimum search cost of an optimal binary search tree for sorted keys with given access frequencies.
+ * http://www.geeksforgeeks.org/dynamic-programming-set-24-optimal-binary-search-tree/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Try every key as the root of the BST for the key range i..j.
+ *  - Recursively compute the cost of the left and right subtrees.
+ *  - Add the sum of all frequencies in i..j (each key goes one level deeper) and take the minimum root.
+ * Time: O(2^n) / exponential, Space: O(n)
+ * Why not enough: the same key ranges recur; interval DP computes each once.
+ *
+ * Approach 2: Interval Tabulation
+ * Algorithm:
+ *  - State: T[i][j] = min search cost of a BST built from keys i..j.
+ *  - Base: T[i][i] = freq[i].
+ *  - Transition: for length l = 2..n, T[i][j] = min over root k of sum(freq[i..j]) + T[i][k-1] + T[k+1][j].
+ *  - Answer: T[0][n-1].
+ * Time: O(n^3), Space: O(n^2)
+ *
+ * Follow-ups / Watch out:
+ *  - Knuth's optimisation (root[i][j-1] <= root[i][j] <= root[i+1][j]) reduces O(n^3) to O(n^2).
+ *  - Use prefix sums for getSum to avoid recomputing range sums.
+ *  - Follow-up: reconstruct the actual tree from stored roots.
+ *  - Pitfall: input keys must be sorted; empty ranges cost 0.
+ */
 public class OptimalTreeSearch {
 
     public int minCost(int input[], int freq[]){

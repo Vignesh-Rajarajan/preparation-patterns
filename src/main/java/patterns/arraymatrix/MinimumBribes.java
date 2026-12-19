@@ -17,6 +17,31 @@ package patterns.arraymatrix;
  * Input: 2 5 1 3 4
  * Output: Too chaotic
  */
+/**
+ * https://www.hackerrank.com/challenges/new-year-chaos/problem
+ * Problem: Given a queue where each person may bribe the person in front at most twice, print the minimum number of bribes, or "Too Chaotic".
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Check each person: if q[i] - (i + 1) > 2, print "Too Chaotic" and return.
+ *  - For each person i, count j < i with q[j] > q[i] (people who jumped ahead of them).
+ *  - Sum these counts as the total bribes.
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: quadratic; looking back only 2 positions from q[i] - 2 is enough.
+ *
+ * Approach 2: Reverse Swap Simulation
+ * Algorithm:
+ *  - Iterate i from q.length-1 down to 0; skip if q[i] == i + 1.
+ *  - If q[i-1] == i + 1, swap q[i-1] and q[i] and add 1 to bribes.
+ *  - Else if q[i-2] == i + 2, rotate q[i-2], q[i-1], q[i] back into place and add 2 to bribes.
+ *  - Otherwise the person moved more than 2 places: print "Too Chaotic" and return; else print bribes at the end.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Pitfall: check the too-chaotic condition for every person before printing any bribe total.
+ *  - Counting inversions in general (no bribe limit) is a merge sort problem in O(n log n).
+ *  - Indices are 0-based but labels are 1-based; q[i-2] must be guarded for i < 2.
+ */
 public class MinimumBribes {
     //  input is 2 1 5 3 4,
     // when index is at 2(val=>5) we see how many elements lesser than 5 is there

@@ -1,5 +1,79 @@
 package patterns.linkedlist;
 
+/**
+ * Problem: Collection of basic linked list exercises (each method is separate).
+ *
+ * Method: mergeList()
+ * Brute Force (not implemented here):
+ *  - Copy the values of both lists into an array and sort it.
+ *  - Build a new list from the sorted values.
+ * Time: O((m + n) log(m + n)), Space: O(m + n)
+ * Why not enough: ignores that the inputs are sorted.
+ * Approach 1: Recursion (merge two sorted lists)
+ * Algorithm:
+ *  - If a or b is null, return the other.
+ *  - Pick the smaller of a.data / b.data as c.
+ *  - Set c.next to the recursive merge of the remaining nodes.
+ * Time: O(m + n), Space: O(m + n)
+ *
+ * Method: reverseLinkedListPractise()
+ * Brute Force (not implemented here):
+ *  - Push all nodes onto a stack.
+ *  - Pop them one by one and relink next pointers.
+ * Time: O(n), Space: O(n)
+ * Why not enough: extra stack; in-place pointer reversal is O(1) space.
+ * Approach 2: Iterative Reversal
+ * Algorithm:
+ *  - Walk curr from head with prev = null.
+ *  - Store next = curr.next, set curr.next = prev.
+ *  - Advance prev = curr and curr = next.
+ * Time: O(n), Space: O(1)
+ *
+ * Method: findCyclic() / middleOfTheLinkedList()
+ * Brute Force (not implemented here):
+ *  - Store every visited node in a HashSet.
+ *  - A node seen twice means a cycle; null means no cycle.
+ * Time: O(n), Space: O(n)
+ * Why not enough: extra set; Floyd's slow/fast pointers use O(1) space.
+ * Approach 3: Fast-Slow Pointers
+ * Algorithm:
+ *  - Move slowPointer one step and fastPointer two steps.
+ *  - findCyclic() reports a cycle when slowPointer == fastPointer.
+ *  - middleOfTheLinkedList() prints slowPointer when fastPointer reaches the end.
+ * Time: O(n), Space: O(1)
+ *
+ * Method: findNthNode()
+ * Brute Force (not implemented here):
+ *  - Pass 1: count the length L.
+ *  - Pass 2: walk L - n nodes from head.
+ * Time: O(n), Space: O(1)
+ * Why not enough: two passes; the fixed-gap pointers need one.
+ * Approach 4: Two Pointers (Fixed Gap)
+ * Algorithm:
+ *  - Advance temp n - 1 nodes from head.
+ *  - Move temp and nthNode together until temp.getNode() == null.
+ *  - nthNode is the nth node from the end.
+ * Time: O(n), Space: O(1)
+ *
+ * Method: cloneRandomLinkedList()
+ * Brute Force (not implemented here):
+ *  - Map every original node to a new node in a HashMap.
+ *  - Wire next and random through the map.
+ * Time: O(n), Space: O(n)
+ * Why not enough: interleaving clones removes the extra map.
+ * Approach 5: Interleave Cloned Nodes
+ * Algorithm:
+ *  - Insert a clone after each original node.
+ *  - Set the clone's random from the original's random.next.
+ *  - Separate the two lists.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - mergeList() is recursive: depth m + n can overflow the stack on long lists; the iterative dummy-node merge is O(1) space.
+ *  - Cycle follow-up: after Floyd detects a meeting point, reset one pointer to head to find the cycle start.
+ *  - middleOfTheLinkedList(): decide which middle to return for even length (first or second).
+ *  - findNthNode(): n larger than the length and n <= 0 must be validated; random pointers may be null or point to the node itself.
+ */
 public class AllProblems {
 
 	static Node head;

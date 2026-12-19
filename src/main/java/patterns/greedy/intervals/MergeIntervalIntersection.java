@@ -10,6 +10,30 @@ import java.util.List;
  *
  * Output: [[1,2],[5,5],[8,10],[15,23],[24,24],[25,25]]
  */
+/**
+ * https://leetcode.com/problems/interval-list-intersections/
+ * Problem: Return the intersection of two sorted lists of disjoint intervals.
+ *
+ * Approach 1: Brute Force (intervalIntersectionBrute)
+ * Algorithm:
+ *  - Loop over every interval in A and every interval in B.
+ *  - Call findIntersection(a, b), which returns empty if a[1] < b[0] or b[1] < a[0].
+ *  - Otherwise it returns [max(starts), min(ends)]; add non-empty results to list.
+ * Time: O(m * n), Space: O(1) extra
+ *
+ * Approach 2: Two Pointers (intervalIntersection / intervalIntersectionEff)
+ * Algorithm:
+ *  - Use i over A and j over B.
+ *  - Intersection is [max(A[i][0], B[j][0]), min(A[i][1], B[j][1])]; add it if lo <= hi.
+ *  - Advance the pointer whose interval ends first (A[i][1] < B[j][1] moves i, else j).
+ * Time: O(m + n), Space: O(1) extra
+ *
+ * Follow-ups / Watch out:
+ *  - Why advance the pointer with the smaller end? That interval cannot intersect anything further in the other list.
+ *  - Closed intervals: touching endpoints produce a single-point intersection.
+ *  - Edge cases: one list empty, identical lists, one interval covering many of the other list.
+ *  - Brute force O(m * n) ignores the sorted disjoint property.
+ */
 public class MergeIntervalIntersection {
 
     // inorder to find a overlapping part alone between two intervals

@@ -13,6 +13,39 @@ import java.util.Arrays;
  * return false; else we construct the mapping, since m1 and m2 are both initialized as 0,
  * we want to use a new value when i == 0, so i + 1 works here.
  */
+/**
+ * Problem: Check whether two strings are isomorphic (characters of s map one-to-one to characters of t).
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For every pair of positions i and j, compare s[i]==s[j] with t[i]==t[j].
+ *  - If the equality results ever differ, return false.
+ *  - Return true if all pairs agree.
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: quadratic; a character mapping detects conflicts in a single pass.
+ *
+ * Approach 2: Last-Seen Index Arrays (isIsomorphic)
+ * Algorithm:
+ *  - Create map1 and map2 of size 256 filled with -1.
+ *  - For each i, read c1 = s.charAt(i) and c2 = t.charAt(i).
+ *  - If both are unseen, store i in map1[c1] and map2[c2].
+ *  - Else if map1[c1] != map2[c2], return false.
+ *  - Return true after the loop.
+ * Time: O(n), Space: O(1)
+ *
+ * Approach 3: Two-way Mapping (isIsomorphicEff)
+ * Algorithm:
+ *  - Create mappingDictStoT and mappingDictTtoS filled with -1.
+ *  - For each i, if neither c1 nor c2 is mapped, set mappingDictStoT[c1] = c2 and mappingDictTtoS[c2] = c1.
+ *  - Otherwise, return false unless mappingDictStoT[c1] == c2 and mappingDictTtoS[c2] == c1.
+ *  - Return true if all positions are consistent.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Mapping must be bijective: checking only s -> t accepts "ab" and "aa".
+ *  - Arrays of size 256 assume extended ASCII; use a HashMap for unicode.
+ *  - Strings of unequal length are never isomorphic.
+ */
 class IsomorphicString {
     static boolean isIsomorphic(String s, String t) {
         int[] map1 = new int[256];

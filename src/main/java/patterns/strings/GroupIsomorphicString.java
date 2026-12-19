@@ -11,6 +11,32 @@ import java.util.Map;
 /**
  * tricky- string hash
  */
+/**
+ * tricky- string hash
+ * Problem: Group strings that are isomorphic to each other (same character-pattern).
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Compare every string with every other string using an isomorphism check.
+ *  - Put strings into an existing group if isomorphic to the group's first member.
+ *  - Otherwise start a new group.
+ *  - Return all groups.
+ * Time: O(n^2 * L), Space: O(n * L)
+ * Why not enough: pairwise comparison is quadratic in the number of strings; hashing each pattern groups them in one pass.
+ *
+ * Approach 2: Hash Map of Pattern Hash
+ * Algorithm:
+ *  - For each string, build hash(string): assign each new character the next number (count++) in a map.
+ *  - Append the mapped number of every character to a StringBuilder (apple -> 12234).
+ *  - Use the hash as a key in hashToList and add the string to its list.
+ *  - Return hashToList.values() as the groups.
+ * Time: O(n * L), Space: O(n * L)
+ *
+ * Follow-ups / Watch out:
+ *  - The numeric hash "12234" is ambiguous for multi-digit indices (1,12 vs 11,2) - use a delimiter such as commas.
+ *  - Strings of different lengths can never be isomorphic, so they fall in different buckets automatically.
+ *  - Clarify whether the mapping must be one-to-one (it is for isomorphism) and the character set.
+ */
 public class GroupIsomorphicString {
     public Collection<List<String>> groupIsomorphicStrings(List<String> strings) {
         if (strings == null || strings.isEmpty()) {

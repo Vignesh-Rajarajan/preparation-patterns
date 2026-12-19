@@ -5,6 +5,109 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * https://leetcode.com/problems/combination-sum/
+ * Problem: Collection of combination problems: combination sum I/II/III/IV and k-combinations of 1..n.
+ *
+ * Method: combinationSum()
+ * Approach 1: Brute Force: enumerate counts (not implemented here)
+ * Algorithm:
+ *  - Compute the maximum count of each candidate: target / candidate.
+ *  - Enumerate every combination of counts for all candidates (nested loops / odometer).
+ *  - Keep combinations whose weighted sum equals target.
+ * Time: O(prod(target / c_i + 1)), Space: O(n)
+ * Why not enough: it does not stop when the partial sum exceeds target.
+ *
+ * Approach 2: Backtracking (reuse allowed)
+ * Algorithm:
+ *  - In combinationSumUtil, return if target < 0; add a copy of tempList to result when target == 0.
+ *  - For i from start, skip candidates[i] if target - candidates[i] < 0, else add it.
+ *  - Recurse with target - candidates[i] and the same index i (unlimited reuse).
+ *  - Remove the last element of tempList.
+ * Time: O(2^t) for target t, Space: O(t)
+ *
+ * Method: combinationSum2()
+ * Approach 1: Brute Force: all subsets (not implemented here)
+ * Algorithm:
+ *  - Generate all 2^n subsets of candidates.
+ *  - Keep those whose sum equals target.
+ *  - Deduplicate the results with a set after sorting each subset.
+ * Time: O(2^n * n), Space: O(2^n)
+ * Why not enough: it never prunes on the running sum and needs a set to remove duplicates.
+ *
+ * Approach 2: Sort + Backtracking (each used once)
+ * Algorithm:
+ *  - Sort candidates and call combinationSumUtil2.
+ *  - Skip candidates[i] if i > start and candidates[i] == candidates[i - 1] to avoid duplicates.
+ *  - Add candidates[i] and recurse with i + 1 and the reduced target.
+ *  - Remove the last element to backtrack.
+ * Time: O(2^n), Space: O(n)
+ *
+ * Method: combinationSum3()
+ * Approach 1: Brute Force: all subsets (not implemented here)
+ * Algorithm:
+ *  - Generate all subsets of {1..9}.
+ *  - Keep those of size k with sum n.
+ * Time: O(2^9 * 9), Space: O(1)
+ * Why not enough: it builds subsets of every size; DFS stops at size k or when the sum is exceeded.
+ *
+ * Approach 2: Backtracking on digits 1-9
+ * Algorithm:
+ *  - In combinationSumHelper, add a copy when sum == n and tempList.size() == k.
+ *  - For i from start to 9, add i to sum and tempList.
+ *  - Recurse with i + 1.
+ *  - Subtract i from sum and remove the last element.
+ * Time: O(C(9, k) * k), Space: O(k)
+ *
+ * Method: combine()
+ * Approach 1: Brute Force: all subsets (not implemented here)
+ * Algorithm:
+ *  - Generate all 2^n subsets of 1..n.
+ *  - Keep those of size k.
+ * Time: O(2^n * n), Space: O(2^n)
+ * Why not enough: it builds subsets of every size instead of only size k.
+ *
+ * Approach 2: Backtracking
+ * Algorithm:
+ *  - In dfs, add a copy of temp to res when temp.size() == k.
+ *  - For i from start + 1 to n, add i to temp.
+ *  - Recurse with start = i.
+ *  - Remove the last element of temp.
+ * Time: O(C(n, k) * k), Space: O(k)
+ *
+ * Method: combinationSum4BottomUp()
+ * Approach 1: Brute Force: pure recursion (not implemented here)
+ * Algorithm:
+ *  - Plain recursion: f(target) = sum of f(target - num) over every num.
+ *  - f(0) = 1 and f(negative) = 0.
+ *  - Return f(target).
+ * Time: O(n^target), Space: O(target)
+ * Why not enough: it recomputes the same sub-targets exponentially often; dp (or memoization) stores each f(t) once.
+ *
+ * Approach 2: DP (counts permutations)
+ * Algorithm:
+ *  - Create dp[target + 1] with dp[0] = 1.
+ *  - For each i from 1 to target (outer loop), iterate over every num in nums.
+ *  - If i - num >= 0, add dp[i - num] to dp[i].
+ *  - Return dp[target].
+ * Time: O(target * n), Space: O(target)
+ *
+ * Method: combinationSum4()
+ * Approach 3: Top-Down Memoization
+ * Algorithm:
+ *  - recursionHelper(nums, target, pos, cache) returns 1 if target == 0 and 0 when target < 0 or pos runs out.
+ *  - Return cache[target] if already computed.
+ *  - take = recursionHelper(target - nums[pos], 0) and skip = recursionHelper(target, pos + 1).
+ *  - Store take + skip in cache[target] and return it.
+ * Time: O(target * n), Space: O(target)
+ *
+ * Follow-ups / Watch out:
+ *  - combinationSum: sort + break when candidate > target prunes more than continue; candidates are distinct and unlimited reuse is allowed.
+ *  - combinationSum2: duplicates in input require sorting and the i > start skip, otherwise duplicate combinations appear.
+ *  - combinationSum4 counts ordered sequences (permutations) while combinationSum lists unordered combinations; loop order in the DP matters.
+ *  - Negative numbers or zero in candidates would cause infinite recursion in the reuse version; the target < 0 guard assumes positive values.
+ *  - Note combinationSumUtil does not return after adding at target == 0; harmless only because every candidate > 0 makes later calls fail.
+ */
 public class CombinationSum {
 
     Integer[] cache;

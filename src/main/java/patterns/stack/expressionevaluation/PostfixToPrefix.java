@@ -2,6 +2,32 @@ package patterns.stack.expressionevaluation;
 
 import java.util.*;
 
+/**
+ * Problem: Convert a postfix expression to prefix.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Treat the expression as a list of tokens.
+ *  - Find the first operator that has two operands before it.
+ *  - Replace those three tokens with "op a b".
+ *  - Repeat until one token remains.
+ * Time: O(n^2), Space: O(n)
+ * Why not enough: Quadratic list rewrites; a stack is one pass.
+ *
+ * Approach 2: Stack
+ * Algorithm:
+ *  - Scan postExp from left to right.
+ *  - Push operands as strings onto the stack.
+ *  - For an operator pop second, then first, and push ch + first + second.
+ *  - The final stack.peek() is the prefix expression.
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Operand order: pop second first, then first, and build op + first + second.
+ *  - Multi-character operands need tokenization.
+ *  - Invalid expressions cause stack underflow.
+ *  - Result is a string concatenation; use StringBuilder for large inputs.
+ */
 public class PostfixToPrefix {
     // Same as PostfixToInfix, just iterate from end to start
     // add operands to stack

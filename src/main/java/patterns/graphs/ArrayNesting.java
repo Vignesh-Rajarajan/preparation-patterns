@@ -41,6 +41,43 @@ package patterns.graphs;
  * The largest size component is (5, 6, 2, 0)
  * Hence out ans for this test case is 4.
  */
+/**
+ * Problem: Given a permutation nums, find the longest set S[k] = {nums[k], nums[nums[k]], ...} before a duplicate appears.
+ * Link: https://leetcode.com/problems/array-nesting/
+ *
+ * Method: arrayNesting()
+ * Brute Force (not implemented here):
+ *  - For each start index i, walk i -> nums[i] -> nums[nums[i]] ... with no visited tracking.
+ *  - Count elements until the value returns to nums[i].
+ *  - Keep the maximum count over all starts.
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: every element is re-walked once per start of its cycle, so large cycles cost O(n) each.
+ * Approach 1: Cycle Traversal with visited array
+ * Algorithm:
+ *  - Create a boolean[] visited and result = 0.
+ *  - For each index i not yet visited, set start = i and count = 0.
+ *  - While !visited[start], increment count, mark visited[start], and move start = nums[start].
+ *  - Update result = max(result, count) after each cycle ends.
+ * Time: O(n), Space: O(n)
+ *
+ * Method: arrayNestingDFS()
+ * Brute Force (not implemented here):
+ *  - Same idea, but mark the visited cells inside nums so a cycle is only walked from its first index.
+ * Time: O(n), Space: O(1) extra (the visited marks are written into nums)
+ * Why not enough: this already is the optimal idea; it mutates the input.
+ * Approach 2: DFS marking nums in place
+ * Algorithm:
+ *  - For each index i with nums[i] >= 0, call calcLength(nums, i).
+ *  - In calcLength, return 0 if start is out of range or nums[start] is already negative.
+ *  - Save nextValue = nums[start], mark nums[start] = Integer.MIN_VALUE as visited.
+ *  - Return 1 + calcLength(nums, nextValue); track the max over all i.
+ * Time: O(n), Space: O(n) recursion stack
+ *
+ * Follow-ups / Watch out:
+ *  - Input is a permutation of 0..n-1, so the functional graph is a union of disjoint cycles - no tails, no cycle-entry handling needed.
+ *  - arrayNestingDFS destroys the input array; ask whether mutation is allowed and use a visited[] array if not.
+ *  - Recursive DFS depth can reach n (stack overflow for n around 10^5); the iterative method avoids it.
+ */
 public class ArrayNesting {
 
     public int arrayNesting(int[] nums) {

@@ -6,6 +6,34 @@ import java.util.Deque;
 /**
  * https://leetcode.com/problems/asteroid-collision
  */
+/**
+ * https://leetcode.com/problems/asteroid-collision
+ *
+ * Problem: Simulate asteroid collisions (sign = direction, abs = size) and return survivors.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Repeat passes over the array.
+ *  - Find an adjacent pair where the left is positive and the right is negative.
+ *  - Resolve it: smaller explodes, equal both explode.
+ *  - Stop when no such pair remains.
+ * Time: O(n^2), Space: O(n)
+ * Why not enough: Repeated passes are quadratic; a stack resolves all in one pass.
+ *
+ * Approach 2: Stack
+ * Algorithm:
+ *  - Push every positive asteroid onto the stack.
+ *  - For a negative asteroid, pop while the top is positive and smaller in size.
+ *  - If the stack is empty or top is negative, push the asteroid; if sizes are equal, pop the top (both explode).
+ *  - Otherwise the negative one is destroyed. Pop the stack into output from the back.
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Equal sizes destroy each other.
+ *  - Negative asteroids on the left of positives never collide.
+ *  - Same direction asteroids never collide.
+ *  - Use a while loop: one asteroid can destroy many.
+ */
 public class AsteroidCollision {
 
     public int[] asteroidCollision(int[] asteroids) {

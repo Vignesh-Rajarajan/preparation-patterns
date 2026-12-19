@@ -7,6 +7,38 @@ import java.util.Set;
 
 /**
  * https://www.interviewbit.com/problems/first-non-repeating-character-in-a-stream-of-characters/
+ * Problem: For each prefix of the stream return the first non-repeating character, or '#' if none.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For each prefix ending at i, count characters in the prefix.
+ *  - Scan the prefix from the start and pick the first character with count 1.
+ *  - Append it, or '#' if none.
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: recounts the prefix for every character; incremental state is enough.
+ *
+ * Method: solve(String stream)
+ * Approach 2: Doubly Linked List + HashMap + Set
+ * Algorithm:
+ *  - Keep a DoublyLinkedList of unique chars in arrival order, charToNodeMap (char -> Node) and a repeated set.
+ *  - New char: dll.addLast(c) and store its node in charToNodeMap.
+ *  - Seen once: dll.remove(node), drop it from charToNodeMap and add to repeated; already in repeated: ignore.
+ *  - After each char append dll.getHeadValue(), or "#" if dll.isEmpty().
+ * Time: O(n), Space: O(1) (bounded by alphabet)
+ *
+ * Method: solveEfficient(String A)
+ * Approach 3: Count Array with Moving Pointer
+ * Algorithm:
+ *  - Keep counts[26] and a pointer firstUniqueIdx.
+ *  - Increment counts[chars[i] - 'a'] for the new char.
+ *  - While firstUniqueIdx <= i and its count > 1, advance firstUniqueIdx.
+ *  - Append chars[firstUniqueIdx] if firstUniqueIdx <= i, else '#'.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Output uses '#' as the no-answer marker, which can collide with real input; mention it.
+ *  - The pointer approach never moves backwards, giving amortised O(1) per character.
+ *  - For unbounded alphabets, replace the count array with a LinkedHashMap.
  */
 public class FirstNonRepeatingCharacterStream {
     private final Set<Character> repeated = new HashSet<>();

@@ -5,6 +5,32 @@ import java.util.List;
 import java.util.PriorityQueue;
 
 //https://leetcode.com/problems/path-with-maximum-probability/
+/**
+ * https://leetcode.com/problems/path-with-maximum-probability/
+ * Problem: Find the maximum success probability path between start_node and end_node in an undirected graph.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - DFS over all simple paths from start_node to end_node.
+ *  - Multiply edge probabilities along each path.
+ *  - Return the best product or 0.
+ * Time: exponential, Space: O(V)
+ * Why not enough: path enumeration is exponential; a max-heap Dijkstra settles each node once.
+ *
+ * Approach 2: Dijkstra with Max Heap
+ * Algorithm:
+ *  - Build graph of Pair(node, probability) for both directions; maxProb[start_node] = 1.0.
+ *  - Offer Pair(start_node, 1.0) into a max-heap ordered by probability.
+ *  - Poll curr; return curProb if u == end_node, skip if curProb < maxProb[u].
+ *  - If curProb * edgeProb > maxProb[v], update maxProb[v] and offer; finally return maxProb[end_node].
+ * Time: O(E log V), Space: O(V + E)
+ *
+ * Follow-ups / Watch out:
+ *  - Probabilities are in [0, 1], which is what makes the greedy Dijkstra valid.
+ *  - Bellman-Ford style relaxation (n-1 rounds) also works and is simpler for small graphs.
+ *  - Return 0 if unreachable.
+ *  - A 0-probability edge is effectively no edge.
+ */
 public class PathMaxProbability {
 
     public double maxProbability(int n, int[][] edges, double[] succProb, int start_node, int end_node) {

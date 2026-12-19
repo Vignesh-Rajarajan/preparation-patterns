@@ -8,6 +8,50 @@ import java.util.*;
  * Dijkstra: O(V + logV)
  * BF: O(m*k)
  */
+/**
+ * https://leetcode.com/problems/cheapest-flights-within-k-stops/
+ * Problem: Find the cheapest price from src to dst using at most k stops, or -1 if impossible.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Enumerate every path from src using plain DFS/backtracking, tracking the number of flights used.
+ *  - Abandon a path once it uses more than k + 1 flights.
+ *  - Whenever a path reaches dst, update the minimum total price.
+ *  - Return the minimum, or -1 if dst was never reached.
+ * Time: O(n^k), Space: O(k) recursion
+ * Why not enough: exponential in k; findCheapestPriceDFS() only adds a little pruning on top of this.
+ *
+ * Method: findCheapestPrice() - Approach 2: Dijkstra with stops
+ * Algorithm:
+ *  - Build adjList from flights and increment k so the destination hop is counted.
+ *  - Keep costs[] and stops[] arrays; push {src, 0, 0} into a PriorityQueue ordered by cost.
+ *  - Poll {current, cost, stop}; return cost if current == dst, skip if stop == k.
+ *  - For each neighbor, enqueue if cost + costNext < costs[next] OR stop + 1 < stops[next], updating both arrays.
+ *  - Return -1 if the queue empties.
+ * Time: O(E log V) roughly, Space: O(V + E)
+ *
+ * Method: findCheapestPriceBellman() - Approach 3: Bellman-Ford
+ * Algorithm:
+ *  - Initialize cheapestPrices[] to MAX_VALUE with cheapestPrices[src] = 0.
+ *  - Repeat k + 1 times: clone cheapestPrices into prevCheapestPrices.
+ *  - For each flight, if prevCheapestPrices[source] is reachable, relax cheapestPrices[dest] with prevCheapestPrices[source] + price.
+ *  - Return cheapestPrices[dst], or -1 if unreachable.
+ * Time: O(K * E), Space: O(V)
+ *
+ * Method: findCheapestPriceDFS() - Approach 4: DFS with pruning
+ * Algorithm:
+ *  - Build map of source -> {dest, price} and call dfs() with K + 1 hops left.
+ *  - In dfs(), stop if k < 0; if src == dst record cost in ans_dfs.
+ *  - For each outgoing flight, skip if cost + price already exceeds ans_dfs (pruning).
+ *  - Otherwise recurse with k - 1 and the accumulated cost.
+ * Time: O(n^k), Space: O(k) recursion + O(E)
+ *
+ * Follow-ups / Watch out:
+ *  - Stops vs edges: k stops means k + 1 flights, hence the k++ / k + 1 adjustments.
+ *  - Do not use a plain visited array or standard Dijkstra: a pricier path with fewer stops can be the only valid one.
+ *  - In Bellman-Ford, relax from a copy of the previous round, otherwise one round can use several flights.
+ *  - Return the actual itinerary? Store the parent city along with each (cost, stops) state.
+ */
 public class CheapestFlightKStops {
     int ans_dfs;
 

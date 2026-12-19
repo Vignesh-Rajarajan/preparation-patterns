@@ -18,6 +18,32 @@ import java.util.List;
  * under the constraints of flowing through only four(up, down, right, left) directions and flow into channels with same height or less height?
  * If yes you return the coordinate of that point. Else you ignore it.
  */
+/**
+ * https://leetcode.com/problems/pacific-atlantic-water-flow/
+ * Problem: Return all cells from which water can flow to both the Pacific and Atlantic oceans.
+ *
+ * Approach 1: Brute Force DFS (pacificAtlantic)
+ * Algorithm:
+ *  - For every cell (i, j) reset the pacific/atlantic flags.
+ *  - DFS to neighbours with height <= prev, temporarily marking the cell as MAX_VALUE.
+ *  - Going out of bounds on top/left sets pacific; bottom/right sets atlantic.
+ *  - Add the cell to result if both flags are true.
+ * Time: O((m*n)^2) worst case, Space: O(m*n)
+ *
+ * Approach 2: Reverse DFS from oceans (pacificAtlanticEffi)
+ * Algorithm:
+ *  - Create pacific and atlantic boolean matrices.
+ *  - Run dfs from the left/top border cells for pacific and right/bottom border for atlantic.
+ *  - dfs moves to neighbours whose height is >= current (reverse flow) and marks visited.
+ *  - Collect cells where pacific[i][j] && atlantic[i][j].
+ * Time: O(m*n), Space: O(m*n)
+ *
+ * Follow-ups / Watch out:
+ *  - Water flows to cells with height <= current; in the reverse search move to cells with height >= current.
+ *  - Border cells are always adjacent to their own ocean (corners touch both).
+ *  - Return coordinates in any order unless the interviewer wants them sorted.
+ *  - Single row or column grids: every cell touches both oceans.
+ */
 public class PacificAtlantic {
 
     int[][] dir = new int[][]{{0, 1}, {0, -1}, {1, 0}, {-1, 0}};

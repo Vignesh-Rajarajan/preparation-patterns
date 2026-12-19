@@ -5,6 +5,32 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.PriorityQueue;
 
+/**
+ * Problem: Each job takes one unit of time with a deadline and profit; maximize the number of jobs done and total profit.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Try all subsets of jobs and all orderings of each subset.
+ *  - Check every job in an ordering finishes by its deadline.
+ *  - Return the max profit (and job count).
+ * Time: O(n! * n), Space: O(n)
+ * Why not enough: factorial; sort by profit with latest free slot is greedy-optimal.
+ *
+ * Approach 2: Max Heap by Profit + Latest Free Slot
+ * Algorithm:
+ *  - Push every Pair(deadline, profit, id) into maxQueue ordered by profit descending.
+ *  - Keep a days[] array initialised to -1 as free slots.
+ *  - Poll the most profitable job and scan i from temp.deadline - 1 down to 0 for a free slot.
+ *  - On the first free days[i], schedule it: update maxProfit and maxJobs.
+ *  - Return [maxJobs, maxProfit].
+ * Time: O(n log n + n * maxDeadline), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Why schedule at the latest free slot before the deadline? It keeps earlier slots open for tighter jobs.
+ *  - Complexity can drop to O(n log n) with Union-Find on slots.
+ *  - Ties: equal profit jobs any order, but job count objective needs clarity (maximize count vs profit).
+ *  - Edge cases: deadline larger than n, all jobs the same deadline.
+ */
 public class JobSequencing {
     class Pair{
         int deadline;

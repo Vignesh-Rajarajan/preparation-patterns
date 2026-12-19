@@ -4,6 +4,32 @@ import java.util.Comparator;
 import java.util.PriorityQueue;
 
 //https://leetcode.com/problems/minimum-time-to-visit-a-cell-in-a-grid/
+/**
+ * https://leetcode.com/problems/minimum-time-to-visit-a-cell-in-a-grid/
+ * Problem: Find the minimum time to reach the bottom-right cell where each cell can only be entered at or after time grid[row][col].
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - BFS/DFS over states (row, col, time), simulating each second.
+ *  - At every step move to a neighbour if its required time <= time + 1, otherwise wait (or bounce back and forth).
+ *  - Return the earliest time the bottom-right cell is reached.
+ * Time: exponential / O(m*n*maxTime), Space: O(m*n*maxTime)
+ * Why not enough: time is a huge extra dimension; Dijkstra with parity adjustment jumps straight to the earliest feasible time.
+ *
+ * Approach 2: Dijkstra with parity-aware waiting
+ * Algorithm:
+ *  - If both grid[0][1] and grid[1][0] are > 1, return -1 (cannot move at all).
+ *  - Offer {0, 0, 0} (time, row, col) into a min-heap; return time on reaching (r-1, c-1).
+ *  - Skip visited cells; otherwise mark visited and look at 4 neighbours.
+ *  - wait = 1 if |grid[newRow][newCol] - time| is even; newTime = max(grid[newRow][newCol] + wait, time + 1), then offer.
+ * Time: O(r*c log(r*c)), Space: O(r*c)
+ *
+ * Follow-ups / Watch out:
+ *  - You cannot stand still - waiting means moving back and forth, hence the parity adjustment (same parity as the arrival cell).
+ *  - If both cells adjacent to the start have value > 1, the answer is -1 since you can never step off the start.
+ *  - Otherwise the answer always exists (you can oscillate), so no other -1 case.
+ *  - Time values up to 1e5 with a 1000x1000 grid - use int carefully / consider long.
+ */
 public class MinimumTimeToVisitGrid {
     int[][] dirs = new int[][]{{0, 1}, {0, -1}, {1, 0}, {-1, 0}};
 

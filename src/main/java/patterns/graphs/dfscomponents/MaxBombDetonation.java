@@ -5,6 +5,31 @@ import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
 
+/**
+ * Problem: Find the maximum number of bombs that can be detonated by triggering a single bomb (chain reaction by radius).
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For every bomb i, simulate the explosion with a recursive search.
+ *  - To find the bombs triggered by a bomb, scan all other bombs and test the squared distance against radius^2 without prebuilding a graph.
+ *  - Count the bombs reached and keep the maximum.
+ * Time: O(n^3), Space: O(n)
+ * Why not enough: same cubic time, but recomputes distances repeatedly; prebuilt graph here makes each DFS cheaper to follow.
+ *
+ * Approach 2: Directed Graph + DFS from every node
+ * Algorithm:
+ *  - Build graph where edge i -> j exists if distanceSq(i, j) <= radiusSq of bomb i.
+ *  - For each bomb i run performDFS(i, n, graph) with a stack and a visited array.
+ *  - Each popped node increments count; unvisited neighbours are marked and pushed.
+ *  - Track maxDetonated across all start nodes and return it.
+ * Time: O(n^3), Space: O(n^2)
+ *
+ * Follow-ups / Watch out:
+ *  - The graph is directed: bomb A may trigger B while B cannot trigger A.
+ *  - Use long (or squared distance in long) - coordinates and radii up to 1e5 overflow int.
+ *  - Compare dx*dx + dy*dy <= r*r to avoid sqrt and floating point errors.
+ *  - Because of directed edges, one DFS from any single node is not enough; you must try every start.
+ */
 public class MaxBombDetonation {
     public int maximumDetonation(int[][] bombs) {
         int n = bombs.length;

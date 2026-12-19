@@ -2,6 +2,38 @@ package patterns.trees.postorder;
 
 import patterns.trees.TreeNode;
 
+/**
+ * Problem: Trim a BST so all values lie within [L, R].
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Do an inorder traversal and collect the values inside [L, R].
+ *  - Insert them one by one into a new BST (or build from the sorted list).
+ *  - Return the new root.
+ * Time: O(n log n) to O(n^2), Space: O(n)
+ * Why not enough: it rebuilds the tree and loses its original shape; trimming in place reuses nodes.
+ *
+ * Approach 2: Pre-order Recursion (trimBST)
+ * Algorithm:
+ *  - If root.val < L discard root and its left subtree: return trimBST(root.right, L, R).
+ *  - If root.val > R return trimBST(root.left, L, R).
+ *  - Otherwise root.left = trimBST(root.left, L, R) and root.right = trimBST(root.right, L, R).
+ *  - Return root.
+ * Time: O(n), Space: O(h)
+ *
+ * Approach 3: Post-order Recursion (trimBSTPostOrder)
+ * Algorithm:
+ *  - Trim root.left and root.right first.
+ *  - If root.val > R return root.left; if root.val < L return root.right.
+ *  - Otherwise return root.
+ * Time: O(n), Space: O(h)
+ *
+ * Follow-ups / Watch out:
+ *  - Bounds are inclusive.
+ *  - A root outside the range is replaced by the correct child subtree.
+ *  - The whole tree outside the range returns null.
+ *  - Relative structure of kept nodes is preserved; iterative version is possible.
+ */
 public class TrimBst {
 
     public TreeNode trimBST(TreeNode root, int L, int R) {

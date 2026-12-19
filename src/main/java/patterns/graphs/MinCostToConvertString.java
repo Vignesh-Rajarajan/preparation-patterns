@@ -5,6 +5,33 @@ import java.util.*;
 
 //https://leetcode.com/problems/minimum-cost-to-convert-string-i/
 // tricky dijkstra
+/**
+ * Problem: Find the minimum total cost to convert source to target using given character conversion rules (-1 if impossible).
+ * Link: https://leetcode.com/problems/minimum-cost-to-convert-string-i/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For each index i where source[i] != target[i], search all conversion chains from source[i] to target[i] with DFS.
+ *  - Take the cheapest chain for that character.
+ *  - Sum the costs over all indices; return -1 if any is impossible.
+ * Time: O(n * paths), exponential in the worst case, Space: O(26)
+ * Why not enough: chains are recomputed per index; there are only 26 letters, so precompute all pairs once.
+ *
+ * Approach 2: Dijkstra from every character
+ * Algorithm:
+ *  - Build adjacencyList[26] with edges original[i] -> changed[i] of weight cost[i].
+ *  - For each of the 26 characters, run dijkstra(i, adjacencyList) with a PriorityQueue to fill minConversionCosts[i].
+ *  - In dijkstra, skip stale entries and relax each conversion when newTotalCost is smaller than minCosts[targetChar].
+ *  - For each index i where source and target chars differ, add minConversionCosts[src][tgt] to totalCost.
+ *  - Return -1 if any needed conversion cost is -1.
+ * Time: O(26 * (E log 26) + n), Space: O(26^2 + E)
+ *
+ * Follow-ups / Watch out:
+ *  - Conversions are directed (original -> changed) and can have duplicates with different costs; keep the minimum.
+ *  - Use long for the total cost, it can overflow int.
+ *  - With only 26 nodes Floyd Warshall (26^3) is simpler than 26 Dijkstra runs.
+ *  - Chained conversions (a -> b -> c) can be cheaper than a direct one.
+ */
 public class MinCostToConvertString {
 
     public long minimumCost(

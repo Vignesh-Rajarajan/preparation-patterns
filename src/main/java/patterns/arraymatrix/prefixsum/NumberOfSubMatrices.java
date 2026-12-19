@@ -6,6 +6,32 @@ import java.util.Arrays;
  * TODO
  * https://leetcode.com/problems/count-submatrices-with-all-ones/
  */
+/**
+ * Problem: Count sub-matrices that contain all ones.
+ * https://leetcode.com/problems/count-submatrices-with-all-ones/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Enumerate every top-left corner (r1, c1) and every bottom-right corner (r2, c2).
+ *  - Check every cell in the rectangle is 1.
+ *  - Count the rectangle if all cells are ones.
+ * Time: O((m*n)^2 * m*n) = O(m^3 * n^3) naive, Space: O(1)
+ * Why not enough: far too slow; 2D prefix sums cut the check to O(1) and the row-run trick avoids enumerating corners.
+ *
+ * Approach 2: Row Consecutive-Ones Prefix + Downward Min Scan
+ * Algorithm:
+ *  - Build brr[i][j] = number of consecutive 1s ending at column j in row i.
+ *  - For each cell (i, j), add brr[i][j] to ans (rectangles of height 1).
+ *  - Walk down rows ii from i+1, keeping min = min(min, brr[ii][j]).
+ *  - Add min to ans for each taller rectangle; return ans.
+ * Time: O(n^2 * m), Space: O(n*m)
+ *
+ * Follow-ups / Watch out:
+ *  - Optimisation: a monotonic stack over histogram heights per row gives O(n * m).
+ *  - Each cell counts rectangles with that cell as the bottom-right corner; the min over rows going up bounds the width.
+ *  - A 0 cell resets the run length (brr stays 0), so it contributes nothing.
+ *  - Empty matrix would fail on arr[0].length; the method also prints brr rows, which is debug output.
+ */
 public class NumberOfSubMatrices {
     public static int numSubmat(int[][] arr) {
         int n = arr.length;

@@ -3,6 +3,31 @@ package patterns.strings.stringmatching;
 /**
  * revise
  */
+/**
+ * Problem: Find the first index of pattern in text.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For every start index i in text, compare text[i..i+m-1] with the pattern.
+ *  - Stop at the first full match.
+ *  - Return -1 if none.
+ * Time: O(n * m), Space: O(1)
+ * Why not enough: each window is compared fully; hashing lets most windows be rejected in O(1).
+ *
+ * Approach 2: Rabin-Karp Rolling Hash
+ * Algorithm:
+ *  - Compute patternHash and the hash of the first window textHash with createHash (sum of char * prime^i).
+ *  - For each window start i, if patternHash == textHash confirm with checkEqual and return i - 1.
+ *  - Otherwise roll the hash with recalculateHash: remove the old char, divide by prime, add the new char * prime^(m-1).
+ *  - Return -1 if no window matches.
+ * Time: O(n + m) average, O(n * m) worst case, Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Hash collisions: always verify with a direct comparison (done via checkEqual).
+ *  - The rolling formula divides by prime, which is only safe without a modulus; with mod use the modular inverse or the standard polynomial form.
+ *  - Check the index returned (i - 1) against the window convention.
+ *  - Follow-up: multiple patterns at once, or 2D matching.
+ */
 public class RollingHashRabinKarp{
     /**
      * the normal way to calculate an hash from a string would be through the following method

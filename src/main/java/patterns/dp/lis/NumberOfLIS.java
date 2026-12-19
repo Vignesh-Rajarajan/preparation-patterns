@@ -25,6 +25,31 @@ import java.util.Arrays;
  * dp =>  1, 2, 3, 3, 4
  * cnt=>  1, 1, 1, 1, 2  when i at 7 and j at 4 dp[j] + 1 == dp[i]  so count is 2
  */
+/**
+ * Problem: Count the number of longest strictly increasing subsequences in nums.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Enumerate all increasing subsequences recursively (take or skip).
+ *  - Track their lengths and the longest length found.
+ *  - Count how many reach the maximum length.
+ * Time: O(2^n), Space: O(n)
+ * Why not enough: exponential; count[] built alongside lis[] gives O(n^2).
+ *
+ * Approach 2: Tabulation with length and count arrays
+ * Algorithm:
+ *  - State: lis[i] = LIS length ending at i; count[i] = number of such LIS; base case both 1.
+ *  - For j < i with nums[i] > nums[j]: if lis[i] < lis[j] + 1 then lis[i] = lis[j] + 1 and count[i] = count[j].
+ *  - Else if lis[i] == lis[j] + 1 then count[i] += count[j].
+ *  - Let max = max(lis); answer = sum of count[i] where lis[i] == max.
+ * Time: O(n^2), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Counts can overflow int on large inputs; use long if the constraints allow.
+ *  - Use the 'else if equal' branch to add counts; replace the count when a longer length is found.
+ *  - Strictly increasing; equal values do not extend.
+ *  - O(n log n) uses a BIT/segment tree storing (length, count) pairs.
+ */
 public class NumberOfLIS {
     public int findNumberOfLIS(int[] nums) {
         int n = nums.length;

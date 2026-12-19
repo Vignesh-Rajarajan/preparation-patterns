@@ -6,6 +6,33 @@ import java.util.*;
 
 //https://leetcode.com/problems/second-minimum-time-to-reach-destination/
 //https://youtu.be/2F7gwxfy1CU
+/**
+ * Problem: Find the second minimum time to travel from node 1 to node n, with traffic lights that switch every change minutes and each edge taking time.
+ * Link: https://leetcode.com/problems/second-minimum-time-to-reach-destination/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Enumerate all paths from node 1 to n (DFS), computing travel time with the traffic signal waits.
+ *  - Collect all distinct arrival times.
+ *  - Return the second smallest.
+ * Time: exponential, Space: O(n)
+ * Why not enough: paths repeat; BFS storing the first and second distinct distances per node is linear.
+ *
+ * Approach 2: Level-order BFS with two visit times per node
+ * Algorithm:
+ *  - Build an undirected adjacency map adj from edges.
+ *  - Keep dist1[] and dist2[] (first and second distinct arrival time per node) with queue starting at node 1.
+ *  - For each level, poll nodes; on reaching n, set res = curTime the first time and return curTime the second time.
+ *  - For each neighbor: if dist1 is unset, set it to curTime; else if dist2 is unset and dist1 != curTime, set dist2; enqueue in both cases.
+ *  - After each level, if (curTime / change) % 2 == 1 wait until green, then add time to curTime.
+ * Time: O(n + E), Space: O(n + E)
+ *
+ * Follow-ups / Watch out:
+ *  - Every edge costs the same time, so only path length (edges) matters; the second smallest time is derived from the second distinct edge count.
+ *  - The graph can be walked back and forth, so a node can be revisited once for the second answer.
+ *  - Signal waits: if floor(time / change) is odd the light is red, wait until the next multiple of change.
+ *  - Strictly larger: the second minimum must be greater than the minimum, hence the dist1 != curTime check.
+ */
 public class SecondMinimumTime {
     public int secondMinimum(int n, int[][] edges, int time, int change) {
         // 1. Build Adjacency List

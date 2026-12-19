@@ -2,6 +2,32 @@ package patterns.strings;
 
 import java.util.Arrays;
 
+/**
+ * Problem: Find the longest common prefix among an array of strings.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Take the first string as the candidate prefix.
+ *  - For each other string, compare character by character with the candidate.
+ *  - Shorten the candidate to the matching part.
+ *  - Return the candidate when all strings are processed.
+ * Time: O(S), Space: O(1)
+ * Why not enough: this is already linear in total characters; sorting adds a log factor but gives simple first/last logic.
+ *
+ * Approach 2: Sort and Compare First/Last
+ * Algorithm:
+ *  - Return "" for null/empty input and strs[0] when there is only one string.
+ *  - Sort strs so the most different strings end up at the first and last positions.
+ *  - Convert strs[0] to first and the last string to last character arrays.
+ *  - Loop i and j while both are in range, break when first[i] != last[j].
+ *  - Append each matching character to a StringBuilder and return it.
+ * Time: O(S log m), Space: O(L)
+ *
+ * Follow-ups / Watch out:
+ *  - The loop uses two indices i and j - verify they move in lockstep; a single index is enough.
+ *  - Null or empty input must return "".
+ *  - Follow-up: a Trie answers repeated prefix queries cheaply.
+ */
 public class LongestCommonPrefixV2 {
 
     /**

@@ -22,6 +22,55 @@ import java.util.Set;
  * To take course 1 you should have finished course 0, and to take course 0 you should
  * also have finished course 1. So it is impossible.
  */
+/**
+ * Problem: Decide whether courses can be finished and return a valid course order given prerequisites.
+ *
+ * Method: canFinish()
+ *   Brute force idea: Same permutation idea: check whether any valid ordering exists.
+ *   Brute force: Time: O(V! * E), Space: O(V)
+ * Approach 1: Topological Sort (Kahn's BFS)
+ * Algorithm:
+ *  - Build map of prerequisite -> dependents and count indegrees[pre[0]]++.
+ *  - Offer all courses with indegrees 0 to the queue.
+ *  - Poll a course, count it and decrement indegrees of its dependents, offering those that reach 0.
+ *  - Return count == numCourses.
+ * Time: O(V + E), Space: O(V + E)
+ *
+ * Method: findOrder()
+ *   Brute force idea: Try every permutation of the courses and return the first one respecting all prerequisites.
+ *   Brute force: Time: O(V! * E), Space: O(V)
+ * Approach 2: Topological Sort with order array
+ * Algorithm:
+ *  - Build adjList (src -> dest) and indegree[dest]++.
+ *  - Add all zero indegree nodes to q.
+ *  - Remove node, store it in topologicalOrder[i++], and decrement indegree of its neighbours, adding those that reach 0.
+ *  - Return topologicalOrder if i == numCourses, else an empty array.
+ * Time: O(V + E), Space: O(V + E)
+ *
+ * Method: checkIfPrerequisite()
+ * Approach 3: Kahn's BFS with prerequisite sets
+ * Algorithm:
+ *  - Build adj and indegree; initialise prerequisitesMap with an empty set per course.
+ *  - While processing node from q, add node and its prerequisites to each dependent depcrs.
+ *  - Enqueue depcrs when its indegree becomes 0.
+ *  - Answer each query using prerequisitesMap.get(qry[0]).contains(qry[1]).
+ * Time: O(V * (V + E)), Space: O(V^2)
+ *
+ * Method: canFinishDFS() / dfs()
+ * Approach 4: DFS cycle detection with colors
+ * Algorithm:
+ *  - Build adjList (course -> prerequisites) and color[] (1 = in progress, 2 = done).
+ *  - dfs returns true when it reaches a node with color 1 (back edge, cycle).
+ *  - After exploring all children mark color[curr] = 2.
+ *  - Return false if any dfs finds a cycle, otherwise true.
+ * Time: O(V + E), Space: O(V + E)
+ *
+ * Follow-ups / Watch out:
+ *  - The output order is not unique - confirm any valid order is acceptable.
+ *  - Return an empty array when a cycle exists.
+ *  - Zero prerequisites: any order of the courses works.
+ *  - Kahn's order doubles as a cycle detector via the count of processed nodes.
+ */
 public class CourseScheduleII {
     public boolean canFinish(int numCourses, int[][] prerequisites) {
 

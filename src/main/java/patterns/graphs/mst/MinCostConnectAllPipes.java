@@ -6,6 +6,31 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * Problem: Supply water to n houses with minimum cost by either digging a well in a house or laying pipes between houses.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For each house decide to build a well or connect via pipes, trying all 2^n well subsets.
+ *  - For each subset compute the cheapest way to connect the remaining houses to the wells.
+ *  - Return the minimum total cost.
+ * Time: O(2^n * P log P), Space: O(n + P)
+ * Why not enough: exponential; modelling wells as edges from a virtual node 0 turns it into a plain MST.
+ *
+ * Approach 2: Kruskal's MST with virtual node 0
+ * Algorithm:
+ *  - Add an edge {0, i + 1, wells[i]} for every house so wells become normal edges to a virtual node 0.
+ *  - Add all pipes to edges and sort them by cost (index 2).
+ *  - For each edge, skip it if uf.find(x) == uf.find(y).
+ *  - Otherwise uf.union(x, y) and add edge[2] to res; return res.
+ * Time: O((n + P) log(n + P)), Space: O(n + P)
+ *
+ * Follow-ups / Watch out:
+ *  - The virtual node trick: a well in house i is an edge (0, i) with the well cost.
+ *  - At least one well must exist, which is guaranteed because the virtual node must connect to the tree.
+ *  - Pipes are bidirectional and may have duplicate pairs.
+ *  - With one house the answer is just its well cost.
+ */
 public class MinCostConnectAllPipes {
 
     /**

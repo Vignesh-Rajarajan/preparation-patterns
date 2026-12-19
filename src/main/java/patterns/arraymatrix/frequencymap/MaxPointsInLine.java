@@ -61,6 +61,31 @@ import java.util.Map;
  * +--------------------------
  *
  * */
+/**
+ * https://leetcode.com/problems/max-points-on-a-line
+ * Problem: Return the maximum number of points that lie on the same straight line.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For every pair of points (i, j), define the line through them.
+ *  - Count all other points k that satisfy the cross product test (yj - yi)*(xk - xi) == (yk - yi)*(xj - xi).
+ *  - Keep the maximum count.
+ * Time: O(n^3), Space: O(1)
+ * Why not enough: cubic; hashing normalised slopes per anchor makes it O(n^2).
+ *
+ * Approach 2: Slope Hash Map per Anchor Point (GCD-normalised)
+ * Algorithm:
+ *  - For each anchor point i, clear cache and compare with every j > i.
+ *  - Compute dx, dy; if both are 0 count it in duplicate, else divide dx, dy by gcd(dx, dy) to normalise the slope.
+ *  - Count the slope Pair(dx, dy) in cache and track the largest count.
+ *  - Update result = Math.max(result, count + duplicate + 1) and return result.
+ * Time: O(n^2 log m), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Avoid double division for slopes (precision errors); use GCD-reduced Pair(dx, dy) and normalise sign.
+ *  - Vertical lines (dx == 0) and duplicate points must be handled explicitly.
+ *  - Fewer than 3 points: answer is the number of points; cross product can overflow int for large coordinates, use long.
+ */
 public class MaxPointsInLine {
 
     public int maxPoints(int[][] points) {

@@ -7,6 +7,33 @@ import java.util.Arrays;
  *
  * `num1[i] * num2[j]` will be placed at indices `[i + j`, `i + j + 1]`
  */
+/**
+ * https://leetcode.com/problems/multiply-strings/
+ * Problem: Multiply two non-negative numbers given as strings and return the product as a string.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Convert both strings to integers (BigInteger).
+ *  - Multiply them.
+ *  - Convert the product back to a string.
+ * Time: depends on BigInteger, Space: O(m + n)
+ * Why not enough: not allowed by the problem (no big integer libraries) and hides the algorithm.
+ *
+ * Approach 2: Grade-School Multiplication
+ * Algorithm:
+ *  - Create pos = new int[m + n] to hold digits of the product.
+ *  - Loop i from m-1 to 0 and j from n-1 to 0, computing multipliedVal = a * b.
+ *  - Add pos[i + j + 1] to it as sum, then set pos[i + j + 1] = sum % 10 and pos[i + j] += sum / 10.
+ *  - Append all pos digits to a StringBuilder and strip leading zeros.
+ *  - Return "0" if nothing remains.
+ * Time: O(m * n), Space: O(m + n)
+ *
+ * Follow-ups / Watch out:
+ *  - Check for zero input early: "0" times anything is "0", and strip leading zeros of the result.
+ *  - The digit product num1[i]*num2[j] lands in positions i+j and i+j+1.
+ *  - Follow-up: Karatsuba or FFT for very long numbers.
+ *  - The debugging System.out.println calls would hurt performance in a real submission.
+ */
 public class MultiplyTwoNumbers {
 
     public static String multiply(String num1, String num2) {

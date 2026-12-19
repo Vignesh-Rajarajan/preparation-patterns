@@ -2,6 +2,31 @@ package patterns.greedy.sorting;
 
 import java.util.Arrays;
 
+/**
+ * Problem: Maximize value in a knapsack of capacity W where items can be taken fractionally.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Discretize each item into small equal fractions.
+ *  - Try every combination of fractions within capacity (or DP over capacity units).
+ *  - Take the maximum value.
+ * Time: O(huge / exponential), Space: O(W)
+ * Why not enough: impractical; ratio sort is exact for the fractional case.
+ *
+ * Approach 2: Sort by Value/Weight Ratio + Greedy
+ * Algorithm:
+ *  - Build Item objects from value[] and weight[].
+ *  - Sort items by value/weight ratio descending.
+ *  - For each item, if item.weight <= W take it whole: totalValue += item.value, W -= item.weight.
+ *  - Otherwise take the fraction W / item.weight of its value, set W = 0 and stop.
+ * Time: O(n log n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Why greedy works only for fractional: exchange argument on value density; it fails for 0/1 knapsack.
+ *  - Sort by value/weight with a comparator that avoids floating-point errors (cross-multiply).
+ *  - Edge cases: weight 0 items, capacity 0, capacity larger than all weights.
+ *  - Return type double: format output precision.
+ */
 public class FractionalKnapSack {
 
     static class Item {

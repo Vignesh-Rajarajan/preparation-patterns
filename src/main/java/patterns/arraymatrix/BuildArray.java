@@ -7,6 +7,31 @@ import java.util.Arrays;
  * <p>
  * tricky
  */
+/**
+ * https://leetcode.com/problems/build-array-from-permutation/
+ * Problem: Return ans where ans[i] = nums[nums[i]], using O(1) extra space.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Allocate ans = new int[n].
+ *  - For each i, set ans[i] = nums[nums[i]].
+ *  - Return ans.
+ * Time: O(n), Space: O(n)
+ * Why not enough: uses O(n) extra memory while the problem asks for O(1) extra space.
+ *
+ * Approach 2: In-Place Bit Packing (Euclidean division a = q*b + r)
+ * Algorithm:
+ *  - Pack the old value r = nums[i] and new value b = nums[nums[i]] % 1000 into one slot: nums[i] = 1000 * b + r.
+ *  - Use % 1000 when reading nums[nums[i]] so already-packed slots still yield their original value.
+ *  - Run a second pass over the array doing nums[i] /= 1000 to keep only the new value b.
+ *  - Return nums.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Why 1000? It must exceed the max value; with values up to n - 1 a safer pack base is n, but then watch for int overflow when n * n is large.
+ *  - Same idea packs two values in one slot using bit shifts (a | b << 10) when the range is small.
+ *  - The permutation is guaranteed valid (0..n-1, distinct); without that guarantee nums[nums[i]] can go out of bounds.
+ */
 public class BuildArray {
 
     public static int[] buildArray(int[] nums) {

@@ -2,6 +2,27 @@ package patterns.arraymatrix.inplacerotation;
 
 /**
  * https://leetcode.com/problems/rotate-image/description/
+ * Problem: Rotate an n x n matrix by 90 degrees clockwise in place.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Allocate a new n x n matrix rotated.
+ *  - For each cell set rotated[j][n - 1 - i] = matrix[i][j].
+ *  - Copy rotated back into matrix.
+ * Time: O(n^2), Space: O(n^2)
+ * Why not enough: extra matrix; transpose plus reverse is in place.
+ *
+ * Approach 2: Transpose + Reverse Each Row
+ * Algorithm:
+ *  - Transpose: for each i and j from i to matrix[0].length-1, swap matrix[i][j] and matrix[j][i].
+ *  - Starting j at i avoids swapping each pair twice.
+ *  - For each row i, reverse it with j from 0 to matrix.length / 2 - 1, swapping matrix[i][j] and matrix[i][matrix.length - 1 - j].
+ * Time: O(n^2), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Counter-clockwise rotation: transpose then reverse each column (or reverse rows first then transpose).
+ *  - Four-way cell swap by layers is the other O(1) in-place approach.
+ *  - Only square matrices rotate in place; non-square needs a new array.
  */
 class RotateMatrixInPlace {
     /**

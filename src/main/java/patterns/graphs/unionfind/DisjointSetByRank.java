@@ -1,5 +1,12 @@
 package patterns.graphs.unionfind;
 
+/**
+ * Disjoint Set (Union Find) data structure using union by rank and path compression.
+ *  - findParent(n): recursively finds the root and compresses the path to it.
+ *  - union(i, j): attaches the root of the lower rank tree under the higher rank one, incrementing rank on ties.
+ *  - isConnected(i, j): true when both nodes share the same root.
+ * Time: O(alpha(n)) per operation, Space: O(n)
+ */
 public class DisjointSetByRank {
     int[] parent;
     int[] rank;

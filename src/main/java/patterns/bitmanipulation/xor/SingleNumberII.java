@@ -1,6 +1,43 @@
 package patterns.bitmanipulation.xor;
 // https://leetcode.com/problems/single-number-ii/
 // https://leetcode.com/problems/single-number-iii/
+/**
+ * Problem: Find the element appearing once when others appear three times (II), and the two elements appearing once when others appear twice (III).
+ *
+ * Method: singleNumber()
+ * Brute Force (not implemented here):
+ *  - Count occurrences of each number with a HashMap.
+ *  - Return the key whose count is 1.
+ * Time: O(n), Space: O(n)  (or sort and compare neighbours in O(n log n))
+ * Approach 1: Bit Counting
+ * Algorithm:
+ *  - For each bit position i from 0 to 31, set sum = 0.
+ *  - For each num in nums, add (num >> i & 1) to sum.
+ *  - Take sum %= 3 so only the bits of the single number remain.
+ *  - Set that bit in ans with ans |= sum << i.
+ *  - Return ans.
+ * Time: O(32n), Space: O(1)
+ *
+ * Method: singleNumberIII()
+ * Brute Force (not implemented here):
+ *  - Count occurrences with a HashMap.
+ *  - Collect the two keys with count 1 and return them.
+ * Time: O(n), Space: O(n)
+ * Approach 1: XOR Partition
+ * Algorithm:
+ *  - XOR all numbers into allNumXOR, which equals res1 ^ res2.
+ *  - Find the first bitIndex where allNumXOR has a 1 (res1 and res2 differ there).
+ *  - Split nums by whether (num & (1 << bitIndex)) is set.
+ *  - XOR each group separately into res1 and res2 (pairs cancel out).
+ *  - Return [res1, res2].
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Follow-up: constant extra space is the point - HashMap solutions are the brute force; bit counting generalises to "others appear k times" with sum % k.
+ *  - Edge: negative numbers (use all 32 bits and the sign bit), single element array.
+ *  - Pitfall: in III, use allNumXOR & -allNumXOR for the lowest set bit; 1 << 31 case is fine with the loop but watch Integer.MIN_VALUE overflow in other forms.
+ *  - Pitfall: the 2^k bit-count approach for II is O(32n); an O(n) state machine (ones, twos) also exists.
+ */
 public class SingleNumberII {
     public int singleNumber(int[] nums) {
         int ans = 0;

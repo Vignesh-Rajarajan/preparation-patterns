@@ -9,6 +9,41 @@ import java.util.*;
  * tricky level order and dfs traversal
  */
 //https://leetcode.com/problems/maximum-width-of-binary-tree/
+/**
+ * https://leetcode.com/problems/maximum-width-of-binary-tree/
+ * Problem: Find the maximum width of a binary tree (distance between leftmost and rightmost non-null nodes of a level, counting nulls).
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Run a BFS that also enqueues null placeholders for missing children.
+ *  - For each level find the first and last non-null node and count all slots between them.
+ *  - Stop when a level is entirely null.
+ *  - Return the maximum count.
+ * Time: O(2^h) worst case, Space: O(2^h)
+ * Why not enough: null placeholders explode on skewed trees; position indexes give the width without them.
+ *
+ * Approach 2: BFS with Position Map (widthOfBinaryTree)
+ * Algorithm:
+ *  - Store each node's heap-style position in map: root = 1, left = 2 * n, right = 2 * n + 1.
+ *  - Process the queue level by level using width = queue.size().
+ *  - start is the position of the first node and end the position of the last node of the level.
+ *  - maxWidth = max(maxWidth, end - start + 1).
+ * Time: O(n), Space: O(n)
+ *
+ * Approach 3: DFS with Leftmost Index per Depth (widthOfBinaryTreeDFS)
+ * Algorithm:
+ *  - helper(root, depth, index, list) stores the first index seen at each depth in list.
+ *  - currWidth = index - list.get(depth) + 1.
+ *  - Recurse with index * 2 for left and index * 2 + 1 for right.
+ *  - Return the max of currWidth and both recursive results.
+ * Time: O(n), Space: O(h)
+ *
+ * Follow-ups / Watch out:
+ *  - Index overflow: positions double each level; normalise by subtracting the first index of the level or use long.
+ *  - Width counts null slots between the ends.
+ *  - Null root returns 0; a single node has width 1.
+ *  - DFS with the leftmost index per depth gives O(h) space.
+ */
 public class MaxWidthOfBinaryTree {
 
     //Considering nodes are in an array,

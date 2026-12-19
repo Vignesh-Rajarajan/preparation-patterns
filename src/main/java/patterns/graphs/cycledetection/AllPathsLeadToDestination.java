@@ -2,6 +2,33 @@ package patterns.graphs.cycledetection;
 
 import java.util.*;
 
+/**
+ * Problem: Check whether every path starting at source ends only at destination (no dead ends elsewhere, no infinite loops).
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Enumerate every path from source with plain DFS, without any visited memo.
+ *  - If a path hits a node with no outgoing edges that is not destination, return false.
+ *  - If a path revisits a node on the current path (cycle), return false.
+ *  - Return true only if every path ends at destination.
+ * Time: O(number of paths) exponential, Space: O(n)
+ * Why not enough: re-explores shared subpaths; 3-state colouring verifies each node once
+ *
+ * Approach 2: DFS with 3-state colouring
+ * Algorithm:
+ *  - Build graph (node -> neighbors) from edges and set every entry of states[] to UNVISITED.
+ *  - In dfs(), return false if states[node] == VISITING (cycle) and true if VERIFIED.
+ *  - If node has no neighbors, return node == dest.
+ *  - Mark node as VISITING, then require dfs() to be true for every neighbor.
+ *  - Mark node VERIFIED and return true.
+ * Time: O(n + E), Space: O(n + E)
+ *
+ * Follow-ups / Watch out:
+ *  - Destination must have no outgoing edges, otherwise paths can continue past it or loop.
+ *  - Self-loops and parallel edges count as cycles.
+ *  - Source unconnected to destination: a dead end elsewhere returns false.
+ *  - Disconnected nodes not reachable from source are irrelevant.
+ */
 public class AllPathsLeadToDestination {
     public boolean leadsToDestination(int n, int[][] edges, int source, int destination) {
         // 1. Build Graph (Adjacency List)

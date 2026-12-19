@@ -6,6 +6,32 @@ import java.util.Arrays;
 /**
  * https://leetcode.com/problems/most-stones-removed-with-same-row-or-column
  */
+/**
+ * https://leetcode.com/problems/most-stones-removed-with-same-row-or-column
+ * Problem: Find the maximum number of stones that can be removed when a stone can go if another shares its row or column.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Repeatedly scan all pairs of remaining stones.
+ *  - If two stones share a row or column and one of them still has a partner, remove one of them.
+ *  - Stop when no stone can be removed and return the removed count.
+ * Time: O(n^3) or worse, Space: O(n)
+ * Why not enough: the greedy order is hard to justify; the key insight is that each connected component keeps exactly one stone.
+ *
+ * Approach 2: Union Find (connected components)
+ * Algorithm:
+ *  - Create UnionFind(n) over the stone indices.
+ *  - For every pair (i, j) sharing a row (stones[i][0]) or column (stones[i][1]) call uf.union(i, j).
+ *  - Each connected component can be reduced to a single stone.
+ *  - Return n - uf.components.
+ * Time: O(n^2 * alpha(n)), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - The answer is n - number of components; the components are via shared rows/columns.
+ *  - Pairwise union is O(n^2); union rows with columns (row i with column j + offset) to get O(n * alpha(n)).
+ *  - Coordinates can be up to 1e4 - offset column indices to avoid clashes.
+ *  - Stones in a component can be removed down to one, never to zero.
+ */
 public class MatrixStoneRemoval {
     public static void main(String[] args) {
         MatrixStoneRemoval matrixStoneRemoval = new MatrixStoneRemoval();

@@ -5,6 +5,32 @@ import patterns.trees.TreeNode;
 /**
  * tricky BST
  */
+/**
+ * Problem: Find the size of the largest subtree that is a valid BST.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - For every node check whether the subtree rooted there is a valid BST (e.g. isValidBST with bounds).
+ *  - If valid count its nodes.
+ *  - Keep the maximum count over all nodes.
+ * Time: O(n^2), Space: O(h)
+ * Why not enough: it re-validates overlapping subtrees; post-order returns (min, max, size) once per node.
+ *
+ * Approach 2: Post-order with (min, max, size) per Subtree
+ * Algorithm:
+ *  - largestBSTSubtreeHelper() returns NodeValue(minNode, maxNode, maxSize); a null node is (MAX_VALUE, MIN_VALUE, 0).
+ *  - Get left and right NodeValue from the children.
+ *  - If left.maxNode < root.val < right.minNode the subtree is a BST: return (min(root.val, left.minNode), max(root.val, right.maxNode), left.maxSize + right.maxSize + 1).
+ *  - Otherwise return (MIN_VALUE, MAX_VALUE, max(left.maxSize, right.maxSize)) to invalidate ancestors.
+ *  - largestBSTSubtree() returns the root result's maxSize.
+ * Time: O(n), Space: O(h)
+ *
+ * Follow-ups / Watch out:
+ *  - The subtree must include all descendants (not just any connected BST-shaped subset).
+ *  - Duplicates: decide whether equal values are allowed.
+ *  - Sentinels of Integer.MAX_VALUE / MIN_VALUE break if actual values equal them.
+ *  - Null root returns 0; a leaf has size 1.
+ */
 public class LargestBST {
     public int largestBSTSubtree(TreeNode root) {
         if (root == null) return 0;

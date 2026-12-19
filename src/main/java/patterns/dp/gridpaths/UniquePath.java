@@ -4,6 +4,54 @@ import java.util.Arrays;
 
 //https://leetcode.com/problems/unique-paths-ii/
 //https://leetcode.com/problems/unique-paths/
+/**
+ * Problem: Count unique paths from top-left to bottom-right moving right/down, with or without obstacles.
+ * https://leetcode.com/problems/unique-paths/
+ * https://leetcode.com/problems/unique-paths-ii/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - From (0, 0) recursively move right or down.
+ *  - A cell outside the grid or an obstacle contributes 0 paths.
+ *  - Reaching the bottom-right cell contributes 1; sum the right and down counts.
+ * Time: O(2^(m+n)), Space: O(m + n)
+ * Why not enough: cells are reached via many paths; caching gives O(m * n).
+ *
+ * Method: uniquePathI()   (Tabulation)
+ * Algorithm:
+ *  - State: dp[i][j] = paths to (i, j); base: first row and column = 1.
+ *  - Transition: dp[i][j] = dp[i-1][j] + dp[i][j-1].
+ *  - Answer: dp[row-1][col-1].
+ * Time: O(m * n), Space: O(m * n)
+ *
+ * Method: uniquePathII()   (Tabulation with obstacles)
+ * Algorithm:
+ *  - Base: first row/column are 1 until the first obstacle, 0 afterwards.
+ *  - Transition: skip obstacle cells (stay 0); else dp[i][j] = dp[i-1][j] + dp[i][j-1].
+ *  - Answer: dp[m-1][n-1].
+ * Time: O(m * n), Space: O(m * n)
+ *
+ * Method: uniquePathSpaceOptimised() / uniquePathsWithObstaclesSpaceOptimised()   (Space-Optimised DP)
+ * Algorithm:
+ *  - Keep a single row dp[] (init 1, or dp[0] = 1 for obstacles).
+ *  - Transition: dp[j] += dp[j-1]; with obstacles set dp[j] = 0 when row[j] == 1.
+ *  - Answer: dp[n-1].
+ * Time: O(m * n), Space: O(n)
+ *
+ * Method: uniquePathIRecursion() / uniquePathsWithObstaclesRecursion() / uniquePathsWithObstacles()   (Memoization)
+ * Algorithm:
+ *  - State: cache/dp[row][col] = paths to (or from) the cell.
+ *  - Base: out of bounds or obstacle returns 0; target cell returns 1.
+ *  - Transition: sum of the two neighbours (up + left, or right + down).
+ *  - Answer: helper at the end cell (or start cell for the top-down variant).
+ * Time: O(m * n), Space: O(m * n)
+ *
+ * Follow-ups / Watch out:
+ *  - Without obstacles the answer is the combination C(m+n-2, m-1), O(min(m, n)) time and O(1) space.
+ *  - Pitfall: if the start or end cell is an obstacle the answer is 0; initialising dp[0][0] = 1 blindly is wrong.
+ *  - Watch int overflow for big grids (use long or modulo when the problem asks for it).
+ *  - Follow-up: Unique Paths III (visit every cell exactly once) needs backtracking, not DP.
+ */
 public class UniquePath {
     Integer[][] cache;
 

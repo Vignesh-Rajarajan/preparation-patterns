@@ -5,6 +5,46 @@ import java.util.Arrays;
 /**
  * https://leetcode.com/problems/push-dominoes
  */
+/**
+ * https://leetcode.com/problems/push-dominoes
+ * Problem: Return the final state of dominoes after all pushes ('L', 'R') have settled.
+ *
+ * Method: pushDominoes()
+ * Brute Force (not implemented here):
+ * Algorithm:
+ *  - Simulate second by second with a copy of the array.
+ *  - Each second, a '.' with exactly one pushing neighbour falls that way; two opposing neighbours cancel.
+ *  - Repeat until no change.
+ * Time: O(n^2), Space: O(n)
+ * Why not enough: many rounds, each O(n); forces can be computed in one or two linear passes.
+ * Approach 1: Two Pointers over Dot Regions
+ * Algorithm:
+ *  - Add sentinels: dominoes = "L" + dominoes + "R" and convert to char[] dom.
+ *  - Use slow pointer i and fast pointer j to find the next non-dot character after i.
+ *  - If dom[i] == dom[j], fill dom[i..j) with dom[i].
+ *  - If dom[i] == 'R' and dom[j] == 'L', set effect = (j - i - 1) / 2, fill the left part with 'R' and the right part with 'L'.
+ *  - Move i = j and return dom without the sentinels.
+ * Time: O(n), Space: O(n)
+ *
+ * Method: pushDominoesAnother()
+ * Brute Force (not implemented here):
+ * Algorithm:
+ *  - Same naive second-by-second simulation.
+ * Time: O(n^2), Space: O(n)
+ * Why not enough: the nearest-force arrays compute the final state directly.
+ * Approach 2: Nearest Force Arrays
+ * Algorithm:
+ *  - Build leftForce[i] by scanning right to left: nearest 'L' index, reset to -1 on an 'R'.
+ *  - Build rightForce[i] by scanning left to right: nearest 'R' index, reset to -1 on an 'L'.
+ *  - For each '.', compute leftDiff and rightDiff from these indices (MAX_VALUE if -1).
+ *  - Equal distances stay '.', smaller leftDiff gives 'L', otherwise 'R'; non-dots are copied.
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Equal distance to the nearest R on the left and L on the right means the domino stays upright.
+ *  - Sentinels 'L' at the start and 'R' at the end avoid special cases at boundaries.
+ *  - A pair 'R...R' fills all with 'R'; 'L...L' fills with 'L'; 'L...R' leaves dots untouched.
+ */
 public class PushDominoes {
 
     /**

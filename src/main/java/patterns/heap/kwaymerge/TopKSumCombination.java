@@ -2,6 +2,31 @@ package patterns.heap.kwaymerge;
 
 import java.util.*;
 
+/**
+ * Problem: Return the K largest sums a + b taking one element from A and one from B.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Compute every sum A[i] + B[j] (N*N of them).
+ *  - Sort the sums in descending order.
+ *  - Return the first K sums.
+ * Time: O(N^2 log N), Space: O(N^2)
+ * Why not enough: quadratic memory and time; the heap explores only about K neighbors of the current best.
+ *
+ * Approach 2: Sort + Max-Heap with visited set
+ * Algorithm:
+ *  - Sort A and B ascending.
+ *  - Push {A[N-1] + B[N-1], N-1, N-1} into maxHeap and mark it in used.
+ *  - Poll top K times, adding sum to topK.
+ *  - For each polled (i, j), push (i-1, j) and (i, j-1) if the index is valid and not in used.
+ * Time: O(N log N + K log K), Space: O(K)
+ *
+ * Follow-ups / Watch out:
+ *  - Arrays.sort mutates the caller's A and B; copy them if the originals must stay intact.
+ *  - If K > N*N the loop stops when the heap is empty, so fewer than K sums are returned.
+ *  - Duplicate sums from different index pairs are all counted; the used set guards only duplicate (i, j) pairs.
+ *  - The String key in the set is slow; encode the pair as i * N + j (long) for speed.
+ */
 public class TopKSumCombination {
 
     List<Integer> maxCombinations(int N, int K, int[] A, int[] B) {

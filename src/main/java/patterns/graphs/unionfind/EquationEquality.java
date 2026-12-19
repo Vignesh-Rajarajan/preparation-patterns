@@ -24,6 +24,32 @@ package patterns.graphs.unionfind;
  * Second pass all "!=" inequations,
  * Check if there are any contradict happens.
  */
+/**
+ * https://leetcode.com/problems/satisfiability-of-equality-equations/
+ * Problem: Check whether variable equations of the form "a==b" and "a!=b" can all be satisfied.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Try all 2^26 groupings / assignments of values to the letters.
+ *  - Check every equation against the assignment.
+ *  - Return true if one assignment satisfies all of them.
+ * Time: exponential, Space: O(1)
+ * Why not enough: exponential; unioning the == letters and checking != afterwards is near linear.
+ *
+ * Approach 2: Union Find
+ * Algorithm:
+ *  - Create UnionFind(26), one node per lowercase letter.
+ *  - First pass: for each "==" equation union equation.charAt(0) - 'a' with equation.charAt(3) - 'a'.
+ *  - Second pass: for each "!=" equation check uf.isSameComponent of its two letters.
+ *  - If they are in the same component return false; otherwise return true at the end.
+ * Time: O(n * alpha(26)), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Process all '==' first; checking '!=' in the same pass gives wrong answers.
+ *  - 'a!=a' is always unsatisfiable.
+ *  - Only 26 lowercase letters - use an array of size 26 instead of a hash map.
+ *  - Variants with multi-character variables or numeric constants need a map-based DSU.
+ */
 public class EquationEquality {
 
     public boolean equationsPossible(String[] equations) {

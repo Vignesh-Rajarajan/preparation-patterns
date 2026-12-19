@@ -1,6 +1,34 @@
 package patterns.segmenttree.segmenttree;
 
 // https://leetcode.com/problems/range-sum-query-mutable/
+/**
+ * https://leetcode.com/problems/range-sum-query-mutable/
+ * Problem: Support point updates and range sum queries on an array.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Keep the plain array nums.
+ *  - update(index, val): set nums[index] = val.
+ *  - sumRange(i, j): loop k from i to j adding nums[k].
+ *  - Return the sum.
+ * Time: O(1) update, O(n) query, Space: O(1) extra
+ * Why not enough: many queries make O(n) each too slow; a segment tree gives O(log n) for both.
+ *
+ * Approach 2: Iterative Bottom-Up Segment Tree
+ * Algorithm:
+ *  - buildTree(): copy nums into tree[n..2n-1], then for i from n-1 down to 1 set tree[i] = tree[2i] + tree[2i+1].
+ *  - update(): set tree[index + n] = newValue, then walk treeIndex /= 2 recomputing from leftChild and rightChild.
+ *  - sumRange(i, j): shift i += n, j += n.
+ *  - While i <= j, add tree[i] and do i++ if i is odd, add tree[j] and do j-- if j is even.
+ *  - Move both up with i /= 2, j /= 2 and return sum.
+ * Time: O(n) build, O(log n) update/query, Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Follow-up: range updates need lazy propagation.
+ *  - Pitfall: the bottom-up layout needs tree of size 2n and the i <= j loop with odd/even boundary checks; off-by-one errors are common.
+ *  - Edge: n == 1 and queries where i == j.
+ *  - Variation: swap sum for min/max/gcd - only the combine step changes.
+ */
 public class SegmentTree {
     private int[] tree;
     private int n;

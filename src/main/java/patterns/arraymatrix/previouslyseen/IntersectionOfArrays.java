@@ -17,6 +17,51 @@ import java.util.List;
  * Input: nums1 = [4,9,5], nums2 = [9,4,9,8,4]
  * Output: [4,9]
  */
+/**
+ * Problem: Return the intersection of two arrays, counting duplicates (and a 3-array sorted variant).
+ * https://leetcode.com/problems/intersection-of-two-arrays-ii/
+ *
+ * Brute Force (all methods, not implemented here):
+ * Algorithm:
+ *  - For each element a in nums1, scan nums2 for an unused element equal to a.
+ *  - If found, mark that nums2 position as used and add a to the result.
+ *  - For the 3-array variant, check each element of arr1 against arr2 and arr3 the same way.
+ * Time: O(n * m), Space: O(m) for the used flags
+ * Why not enough: quadratic; a hash map or sorted two pointers brings it to linear / near linear.
+ *
+ * Method: intersect()
+ * Approach 1: Hash Map
+ * Algorithm:
+ *  - Store each value of nums1 in map with a count.
+ *  - Iterate nums2; if map has j with count > 0, add j to result.
+ *  - Decrement the count for j in map.
+ *  - Copy result into an int[] and return it.
+ * Time: O(n + m), Space: O(n)
+ *
+ * Method: intersectSorted()
+ * Approach 2: Two Pointers (Sorted)
+ * Algorithm:
+ *  - Sort nums1 and nums2 and start i = 0, j = 0.
+ *  - If nums1[i] == nums2[j], add it to list and advance both.
+ *  - Else advance i when a < b, otherwise advance j.
+ *  - Convert list to an array and return it.
+ * Time: O(n log n + m log m), Space: O(1) extra
+ *
+ * Method: arraysIntersection()
+ * Approach 3: Three Pointers (Sorted)
+ * Algorithm:
+ *  - Keep i, j, k over the three sorted arrays.
+ *  - If arr1[i], arr2[j], arr3[k] are all equal, add to result and advance all three.
+ *  - Otherwise advance the pointer at the smallest value (arr1, then arr2, else arr3).
+ *  - Stop when any array is exhausted.
+ * Time: O(n1 + n2 + n3), Space: O(1) extra
+ *
+ * Follow-ups / Watch out:
+ *  - Fixed: intersect() now increments counts with getOrDefault(j, 0) + 1, so duplicates are kept up to min(count in nums1, count in nums2) (e.g. [4,4,9,5] vs [9,4,9,4] -> [9,4,4]).
+ *  - If one array is much smaller, build the map from the smaller one.
+ *  - If nums2 is on disk and cannot fit in memory, stream it in chunks against the in-memory counts; if both are huge, external sort then two pointers.
+ *  - Return order is not guaranteed; for the unique-element version use a set instead of counts.
+ */
 public class IntersectionOfArrays {
     public static void main(String[] args) {
         IntersectionOfArrays intersectionOfArrays = new IntersectionOfArrays();
@@ -32,7 +77,7 @@ public class IntersectionOfArrays {
         HashMap<Integer, Integer> map = new HashMap<>();
         ArrayList<Integer> result = new ArrayList<>();
         for (int j : nums1) {
-            map.put(j, 1);
+            map.put(j, map.getOrDefault(j, 0) + 1);
         }
 
         for (int j : nums2) {

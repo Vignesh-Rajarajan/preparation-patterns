@@ -4,6 +4,48 @@ import java.util.HashMap;
 
 // https://leetcode.com/problems/climbing-stairs/
 // https://leetcode.com/problems/min-cost-climbing-stairs/
+/**
+ * Problem: Minimum cost to reach the top of the stairs paying cost[i] when stepping on step i (1 or 2 steps at a time).
+ * https://leetcode.com/problems/min-cost-climbing-stairs/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - From step i recursively try climbing 1 or 2 steps.
+ *  - Pay cost[i] when leaving step i.
+ *  - When the index reaches or passes n return 0 and take the minimum of the two branches.
+ * Time: O(2^n), Space: O(n)
+ * Why not enough: step i is reached through many different paths, so subproblems overlap (Fibonacci tree).
+ *
+ * Method: minCostClimbingStairs()   (Tabulation)
+ * Algorithm:
+ *  - State: dp[i] = min cost to reach step i (including cost[i]).
+ *  - Base: dp[0] = cost[0], dp[1] = cost[1].
+ *  - Transition: dp[i] = min(dp[i-1], dp[i-2]) + cost[i].
+ *  - Answer: min(dp[n-1], dp[n-2]).
+ * Time: O(n), Space: O(n)
+ *
+ * Method: minCostClimbingStairsSpaceOptimised()   (Space-Optimised DP)
+ * Algorithm:
+ *  - Keep only twoStepBehind and oneStepBehind (init cost[0], cost[1]).
+ *  - curr = cost[i] + min(twoStepBehind, oneStepBehind).
+ *  - Slide window: twoStepBehind = oneStepBehind; oneStepBehind = curr.
+ *  - Answer: min(twoStepBehind, oneStepBehind).
+ * Time: O(n), Space: O(1)
+ *
+ * Method: minCostClimbingStairsRecursion()   (Memoization)
+ * Algorithm:
+ *  - State: cache[idx] = min cost to reach the top starting from step idx.
+ *  - Base: idx >= cost.length returns 0.
+ *  - Transition: cost[idx] + min(recursionHelper(idx+1), recursionHelper(idx+2)).
+ *  - Answer: min(recursionHelper(0), recursionHelper(1)).
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Follow-up: you may start from step 0 or 1 and the top is one past the last index, so answer is min of the last two dp values.
+ *  - Space optimise to O(1) (already done in the space-optimised method).
+ *  - Generalise to up to k steps (then use a sliding window min).
+ *  - recursionHelper2 is a differently-defined, unused variant; do not mix the two recurrences.
+ */
 public class ClimbStairs {
     private HashMap<Integer, Integer> cache = new HashMap<>();
 

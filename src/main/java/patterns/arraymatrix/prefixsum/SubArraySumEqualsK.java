@@ -6,6 +6,32 @@ import java.util.Map;
 /**
  * https://leetcode.com/problems/subarray-sum-equals-k/
  */
+/**
+ * Problem: Count sub-arrays whose sum equals k.
+ * https://leetcode.com/problems/subarray-sum-equals-k/
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Iterate through the array with an index i from 0 to n-1.
+ *  - For each i, extend j from i to n-1 while maintaining a running sum of nums[i..j].
+ *  - If the running sum equals k, increment the count.
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: negatives rule out a sliding window, so the only fix is to remember earlier prefix sums in a map.
+ *
+ * Approach 2: Prefix Sum + Hash Map
+ * Algorithm:
+ *  - Seed map with {0: 1} for sub-arrays starting at index 0.
+ *  - Iterate with left, adding nums[left] to the running sum.
+ *  - If map has sum - k, add its count to result (each is a start of a valid sub-array).
+ *  - Increment map[sum] and return result.
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Negatives and zeros are allowed, so a sliding window is wrong; the map must store counts, not just presence.
+ *  - Seed map with {0: 1}, otherwise sub-arrays starting at index 0 are missed.
+ *  - Sum can overflow int for large values; use long keys if needed.
+ *  - Variation: longest sub-array with sum k (store first index only), or all-positive input where two pointers work in O(1) space.
+ */
 public class SubArraySumEqualsK {
     public int subarraySum(int[] nums, int k) {
         int left = 0;

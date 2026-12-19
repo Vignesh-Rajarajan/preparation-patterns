@@ -20,6 +20,31 @@ import java.util.Map;
  * Output: 6
  * The longest span with same sum is from index 1 to 6.
  */
+/**
+ * Problem: Given two binary arrays, find the longest span (i, j) where both arrays have the same sum.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Iterate through the arrays with an index i from 0 to n-1.
+ *  - For each i, extend j from i to n-1 while maintaining the running sums of arr1 and arr2.
+ *  - If the two running sums are equal, update max_len with j - i + 1.
+ * Time: O(n^2), Space: O(1)
+ * Why not enough: expected Theta(n); the difference array reduces the check to a repeated prefix sum.
+ *
+ * Approach 2: Difference Array + Prefix Sum Hash Map
+ * Algorithm:
+ *  - Build arr[i] = arr1[i] - arr2[i]; equal sums over a span means arr sums to 0 there.
+ *  - Iterate i, accumulating sum of arr.
+ *  - If sum == 0, the whole prefix qualifies, so max_len = i + 1.
+ *  - If sum is already in hM, update max_len = max(max_len, i - hM.get(sum)); else store hM.put(sum, i).
+ * Time: O(n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Span length is i - firstIndex (exclusive of the first index), and the sum == 0 case covers spans starting at index 0.
+ *  - Never overwrite an existing hash entry, the earliest index gives the longest span.
+ *  - Arrays of different length are invalid; ask or validate n.
+ *  - The same trick works for non-binary arrays, since it only needs the difference to be zero-sum.
+ */
 class LongestSpanWithSameSumArray {
     // Returns largest common subarray with equal
     // number of 0s and 1s

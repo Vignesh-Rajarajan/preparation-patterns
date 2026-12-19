@@ -8,6 +8,32 @@ import java.util.Set;
 /**
  * TODO
  */
+/**
+ * Problem: Design a structure supporting inc(key), dec(key), getMaxKey() and getMinKey() in O(1).
+ *
+ * Approach 1: Brute Force - HashMap of Key -> Count (not implemented here)
+ * Algorithm:
+ *  - Keep a HashMap key -> count.
+ *  - inc(key): put(key, count + 1); dec(key): decrement and remove the key when it reaches 0.
+ *  - getMaxKey()/getMinKey(): scan all entries and track the largest/smallest count.
+ * Time: inc/dec O(1), getMax/getMin O(n), Space: O(n)
+ * Why not enough: every max/min query scans all keys, so it cannot meet the O(1) requirement.
+ *
+ * Approach 2: HashMap + Doubly Linked List of Count Buckets
+ * Algorithm:
+ *  - Keep a sorted doubly linked list of ValueNode (val, set of keys) between dummy valueHead and valueTail, plus map keys: key -> ValueNode.
+ *  - inc(key): find node (or valueHead if new); take node.next if its val == node.val + 1, else insert a new ValueNode; move key into it and remove it from the old node.
+ *  - dec(key): if node.val == 1 remove the key entirely; else move key to node.prev (create a node with val - 1 if needed) and remove from the old node.
+ *  - ValueNode.remove(str) unlinks the node from the list when its key set becomes empty.
+ *  - getMaxKey()/getMinKey(): return any key of valueTail.prev / valueHead.next (empty string if the list is empty).
+ * Time: O(1) per operation, Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Ties for max/min: any key is accepted, so a LinkedHashSet/HashSet per bucket is enough.
+ *  - dec on a missing key must be a no-op; dec at count 1 must remove the key from both the map and the bucket.
+ *  - Always unlink a bucket node when its key set becomes empty, otherwise getMax/getMin return stale or empty buckets.
+ *  - Thread safety: inc/dec touch the map and two buckets, so they need one lock (or a single-threaded executor).
+ */
 public class AllOneDataStructure {
 
     class ValueNode {

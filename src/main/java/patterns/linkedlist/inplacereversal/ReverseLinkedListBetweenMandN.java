@@ -3,6 +3,31 @@ package patterns.linkedlist.inplacereversal;
 import patterns.linkedlist.ListNode;
 
 
+/**
+ * Problem: Reverse the nodes of the list from position m to n.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Copy the node values into an array.
+ *  - Reverse the sub-array from index m - 1 to n - 1.
+ *  - Write the values back into the nodes in order.
+ * Time: O(n), Space: O(n)
+ * Why not enough: uses O(n) extra space and rewrites values; in-place relinking is O(1) space and one pass.
+ *
+ * Approach 2: Iterative In-Place Reversal
+ * Algorithm:
+ *  - Use fakeHead and move prev/curr until i reaches m - 1, then save node = prev.
+ *  - Reverse nodes from i = m to n with tmp, curr.next = prev, prev = curr, curr = tmp.
+ *  - Reconnect the tail of the reversed part: node.next.next = curr.
+ *  - Reconnect the head: node.next = prev; return fakeHead.next.
+ * Time: O(n), Space: O(1)
+ *
+ * Follow-ups / Watch out:
+ *  - Positions are 1-indexed; m == n is a no-op and m == 1 needs the dummy head (fakeHead here).
+ *  - n larger than the length would cause a NullPointerException; clamp or validate.
+ *  - Reconnect both ends: the node before m points to the new sublist head and the old m node points to the node after n.
+ *  - A recursive version exists but uses O(n) stack.
+ */
 public class ReverseLinkedListBetweenMandN {
 
     public ListNode reverseBetween(ListNode head, int m, int n) {

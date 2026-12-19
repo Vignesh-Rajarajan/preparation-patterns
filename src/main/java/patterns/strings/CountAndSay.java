@@ -5,6 +5,33 @@ package patterns.strings;
  * https://leetcode.com/problems/count-and-say/
  * tricky
  */
+/**
+ * https://leetcode.com/problems/count-and-say/
+ * Problem: Return the n-th term of the count-and-say sequence.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Generate the sequence from term 1 up to term n.
+ *  - For each term, scan it and for every run of equal digits record the run length and the digit.
+ *  - Concatenate the counts and digits to form the next term.
+ *  - Return term n.
+ * Time: O(n * L), Space: O(L)
+ * Why not enough: this is effectively the standard solution; memoising earlier terms only helps for repeated queries.
+ *
+ * Approach 2: Iterative Run-Length Build
+ * Algorithm:
+ *  - Start with result = "1" and repeat build(result) n-1 times.
+ *  - In build, walk the string with pointer p and remember val = result.charAt(p).
+ *  - Advance p while the character equals val, counting the run length in count.
+ *  - Append count followed by val to the StringBuilder.
+ *  - Continue until p reaches the end, then return the new string.
+ * Time: O(L) per iteration (L grows ~1.3x each step), Space: O(L)
+ *
+ * Follow-ups / Watch out:
+ *  - The string length grows about 1.3x per step, so n is realistically small (n <= 30) - ask about the bound.
+ *  - For repeated queries cache previously generated terms.
+ *  - Digits never exceed 3 for the standard start "1", so a run count is always a single digit.
+ */
 public class CountAndSay {
     public static void main(String[] args) {
         CountAndSay countAndSay = new CountAndSay();

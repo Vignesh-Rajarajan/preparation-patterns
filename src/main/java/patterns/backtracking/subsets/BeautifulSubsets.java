@@ -5,6 +5,32 @@ import java.util.Arrays;
 import java.util.List;
 
 //https://leetcode.com/problems/the-number-of-beautiful-subsets/
+/**
+ * https://leetcode.com/problems/the-number-of-beautiful-subsets/
+ * Problem: Count non-empty subsets of nums in which no two elements differ by exactly k.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Enumerate all 2^n subsets with a bitmask.
+ *  - For each non-empty subset check every pair for a difference of exactly k.
+ *  - Count the subsets with no bad pair.
+ * Time: O(2^n * n^2), Space: O(n)
+ * Why not enough: the pair check is O(n^2) per subset; backtracking checks only the new element against the current set (and sorting lets you check just num - k).
+ *
+ * Approach 2: Backtracking
+ * Algorithm:
+ *  - Sort nums, then call backtrack(nums, k, 0, current) to build subsets in index order.
+ *  - Each time current is non-empty it is a valid beautiful subset, so increment count.
+ *  - For i from start to n-1, add nums[i] only if isSafe (no x in current with |x - nums[i]| == k).
+ *  - Recurse with start = i + 1, then remove the last element of current (backtrack).
+ * Time: O(2^n * n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Faster: group values by remainder mod k, and for each group run a House Robber style DP; multiplies results.
+ *  - Duplicates in nums count as different subsets (index-based), so equal values are separate choices.
+ *  - Do not forget to subtract the empty subset if it is counted.
+ *  - Sort once and use a frequency map in place of isSafe for O(1) checks.
+ */
 public class BeautifulSubsets {
     int count = 0;
 

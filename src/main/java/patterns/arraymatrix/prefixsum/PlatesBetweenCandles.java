@@ -3,6 +3,41 @@ package patterns.arraymatrix.prefixsum;
 import java.util.TreeSet;
 
 //https://leetcode.com/problems/plates-between-candles/
+/**
+ * Problem: For each query range, count plates ('*') lying between candles ('|') inside that range.
+ * https://leetcode.com/problems/plates-between-candles/
+ *
+ * Brute Force (all methods, not implemented here):
+ *  - For each query [l, r], move l right to the first candle and r left to the last candle.
+ *  - If l >= r there are no enclosing candles, so the answer is 0.
+ *  - Otherwise count the '*' characters between l and r by looping.
+ *  - Time: O(q * n), Space: O(1)
+ *  - Why not enough: n and q go up to 10^5; precomputed star counts and nearest-candle arrays answer each query in O(1).
+ *
+ * Method: platesBetweenCandles()
+ * Approach 1: Prefix Count + Nearest Candle Arrays
+ * Algorithm:
+ *  - Left to right fill nearestLeftCandle[i] and starCount[i] (stars up to i).
+ *  - Right to left fill nearestRightCandle[i].
+ *  - For each query, lw = nearestRightCandle[left] and rw = nearestLeftCandle[right].
+ *  - If lw/rw is -1 or lw >= rw the answer is 0; else starCount[rw] - starCount[lw].
+ * Time: O(n + q), Space: O(n)
+ *
+ * Method: platesBetweenCandlesWithTreeSet()
+ * Approach 2: Prefix Count + TreeSet Binary Search
+ * Algorithm:
+ *  - Scan s, storing candle indices in a TreeSet and plates[i] = plates seen before candle i.
+ *  - For each query find leftCandle = candles.ceiling(query[0]) and rightCandle = candles.floor(query[1]).
+ *  - If both exist and leftCandle < rightCandle, answer plates[rightCandle] - plates[leftCandle].
+ *  - Otherwise the answer stays 0.
+ * Time: O(n + q log n), Space: O(n)
+ *
+ * Follow-ups / Watch out:
+ *  - Plates before the first candle or after the last candle inside the range must not be counted.
+ *  - No candles in range, or a single candle, gives 0.
+ *  - Online updates (strings that change) would need a Fenwick tree plus an ordered set of candles.
+ *  - The TreeSet version stores plates only at candle indices, so non-candle positions are never read.
+ */
 public class PlatesBetweenCandles {
     public int[] platesBetweenCandles(String s, int[][] queries) {
         int n = s.length();

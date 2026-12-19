@@ -3,6 +3,32 @@ package patterns.graphs.dijkstra;
 import java.util.*;
 
 //https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/
+/**
+ * https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/
+ * Problem: Count the number of shortest-time paths from node 0 to node n-1 modulo 1e9+7.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - DFS enumerate all simple paths from 0 to n-1.
+ *  - Sum the travel time of each path.
+ *  - Find the minimum time and count the paths that achieve it.
+ * Time: exponential, Space: O(n)
+ * Why not enough: too many paths; Dijkstra with a ways[] counter counts shortest paths without enumeration.
+ *
+ * Approach 2: Dijkstra with path counting
+ * Algorithm:
+ *  - Build adjList for both directions; dist[0] = 0 and ways[0] = 1.
+ *  - Poll {node, cost} from a min-heap on cost.
+ *  - If cost + nextCost < dist[nextNode]: update dist, offer, and set ways[nextNode] = ways[node].
+ *  - Else if equal: ways[nextNode] = (ways[node] + ways[nextNode]) % mod; return ways[n - 1].
+ * Time: O(E log V), Space: O(V + E)
+ *
+ * Follow-ups / Watch out:
+ *  - Use long for distances (they can reach about 1e12) and take counts modulo 1e9 + 7.
+ *  - Edge weights must be positive; zero-weight edges break the count-in-pop-order logic.
+ *  - Only add to ways[] on equal distance, and ignore stale heap entries.
+ *  - Graph is undirected and connected; for unreachable targets return 0.
+ */
 public class WaysToArriveDestination {
     public int countPaths(int n, int[][] roads) {
         Map<Integer, List<int[]>> adjList = new HashMap<>();

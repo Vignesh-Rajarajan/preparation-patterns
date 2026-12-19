@@ -20,6 +20,40 @@ package patterns.dp.editdistance;
  * - If we reach the end of S and there is still characters from P, the only case when there is a match is that all the remaining characters in P are '*',
  * in this case these stars will be matched with the empty string.
  **/
+/**
+ * Problem: Check whether string s matches pattern p where '?' matches any one char and '*' matches any sequence.
+ *
+ * Approach 1: Brute Force (not implemented here)
+ * Algorithm:
+ *  - Compare the pattern and string from the end (or start) with two pointers.
+ *  - Equal chars or '?' move both pointers; mismatching letters return false.
+ *  - On '*' branch: match zero chars (skip the star) or match one char (consume a char of s and keep the star).
+ *  - Return true if both are exhausted, or the string is exhausted and the rest of the pattern is all '*'.
+ * Time: O(2^(m+n)) worst case, Space: O(m + n)
+ * Why not enough: the star branching revisits the same (i, j) pairs repeatedly.
+ *
+ * Method: isMatch()   (Memoization)
+ * Algorithm:
+ *  - State: cache[idx1][idx2] = does s[0..idx1] match p[0..idx2].
+ *  - Base: idx2 < 0 -> idx1 < 0; idx1 < 0 -> true only if remaining p is all '*'.
+ *  - Transition: chars equal or '?' -> recurse (idx1-1, idx2-1); '*' -> recurse (idx1, idx2-1) || (idx1-1, idx2); else false.
+ *  - Answer: recursionHelper(s, p, m-1, n-1, cache).
+ * Time: O(m * n), Space: O(m * n)
+ *
+ * Method: isMatchBottomUp()   (Tabulation)
+ * Algorithm:
+ *  - State: dp[i][j] = first i chars of s match first j chars of t.
+ *  - Base: dp[0][0] = true; dp[0][i] = dp[0][i-1] if t[i-1] is '*'.
+ *  - Transition: '?' or equal chars -> dp[i-1][j-1]; '*' -> dp[i-1][j] || dp[i][j-1].
+ *  - Answer: dp[s.length()][t.length()].
+ * Time: O(m * n), Space: O(m * n)
+ *
+ * Follow-ups / Watch out:
+ *  - Greedy two-pointer with star backtracking solves it in O(m * n) worst case but O(1) space, a common follow-up.
+ *  - Space optimise the tabulation to a single row (O(n)).
+ *  - Pitfall: dp[0][j] must stay true only for a prefix of all '*'; '*' at the start matches the empty string.
+ *  - Edge cases: empty string with pattern '*', empty pattern, and consecutive stars (can be collapsed to one).
+ */
 public class WildCardMatching {
 
     public static void main(String args[]) {
